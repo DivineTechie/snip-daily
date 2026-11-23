@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 100" role="img" aria-labelledby="wordmark-title">
+  <title id="wordmark-title">SNIP</title>
+  <!-- Four sheets of ink paper. Every letter is a rectangle plus straight snips:
+       S and N are two V-notches each, I is an uncut strip, P is one L-cut,
+       one diamond cut on a fold, and the signature 45 degree corner. -->
+  <g id="letters" fill="#1B2330" fill-rule="evenodd">
+    <path id="letter-s" d="M0 1 66 0V24H20L66 60V100H0V76L46 75 0 40Z"/>
+    <path id="letter-n" d="M77 0H102L131 52V0H155V100H130L101 48V100H77Z"/>
+    <path id="letter-i" d="M168 0H193L191 100H166Z"/>
+    <path id="letter-p" d="M203 0H245L269 24V58L228 59V100H203ZM243 18 232 31 243 44 254 31Z"/>
+  </g>
+  <!-- the corner snipped off the P, falling away -->
+  <path id="offcut" fill="#E4553B" d="M270.4 13.5 292 24 281.5 45.6Z"/>
+</svg>

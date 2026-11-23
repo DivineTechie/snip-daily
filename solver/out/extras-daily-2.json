@@ -1,0 +1,3096 @@
+[
+ {
+  "id": "w01-mon",
+  "weekday": "mon",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.61,
+    0
+   ],
+   [
+    -0.61,
+    0
+   ],
+   [
+    0.0037,
+    -0.0029
+   ]
+  ],
+  "pins": [
+   [
+    0.3436,
+    -0.0351
+   ],
+   [
+    0.9446,
+    0.6347
+   ]
+  ],
+  "folds": [
+   {
+    "id": "quarter",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": "quarter",
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g0_2",
+     "g1_0"
+    ],
+    [
+     "g2_0",
+     "g3_2"
+    ],
+    [
+     "g3_2",
+     "g3_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 3,
+   "pins": 2,
+   "par": 3,
+   "designedFold": "quarter",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 3,
+   "minLampMargin": 0.0484,
+   "minPinMargin": 0.0204,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 249,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "quarter": 0
+   },
+   "proofMs": 202
+  },
+  "proven": true,
+  "seed": 943596
+ },
+ {
+  "id": "w01-tue",
+  "weekday": "tue",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.6537,
+    -0.3829
+   ],
+   [
+    -0.6537,
+    0.3829
+   ]
+  ],
+  "pins": [
+   [
+    0.5494,
+    -0.0729
+   ],
+   [
+    -0.8308,
+    0.9429
+   ],
+   [
+    -0.3829,
+    0.6537
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 4,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g3_1",
+     "g3_3"
+    ],
+    [
+     "g3_3",
+     "g1_0"
+    ],
+    [
+     "g1_0",
+     "g3_1"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 3,
+   "par": 3,
+   "designedFold": "quarter",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 1,
+   "holesInSolution": 4,
+   "minLampMargin": 0.0463,
+   "minPinMargin": 0.0221,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 281,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 1,
+   "proofNodes": {
+    "half": 13001,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 512
+  },
+  "proven": true,
+  "seed": 532599
+ },
+ {
+  "id": "w01-wed",
+  "weekday": "wed",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.0354,
+    -0.6405
+   ],
+   [
+    -0.0354,
+    0.6405
+   ],
+   [
+    0.5724,
+    0.2896
+   ],
+   [
+    0.5724,
+    -0.2896
+   ]
+  ],
+  "pins": [
+   [
+    0.4611,
+    0.0465
+   ],
+   [
+    0.2277,
+    0.3197
+   ],
+   [
+    -0.2634,
+    0.6201
+   ],
+   [
+    0.4625,
+    0.4083
+   ],
+   [
+    0.1087,
+    0.6323
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p5_3",
+     "p2_1"
+    ],
+    [
+     "p2_1",
+     "p4_1"
+    ],
+    [
+     "p4_1",
+     "p5_3"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 5,
+   "par": 3,
+   "designedFold": "sixth",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 6,
+   "minLampMargin": 0.0323,
+   "minPinMargin": 0.0203,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 117,
+   "tight": false,
+   "guardPins": 3,
+   "crossFoldPins": 2,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0,
+    "twelfth": 0
+   },
+   "proofMs": 313
+  },
+  "proven": true,
+  "seed": 2739827
+ },
+ {
+  "id": "w01-thu",
+  "weekday": "thu",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.4437,
+    -0.2971
+   ],
+   [
+    0.0037,
+    0.6429
+   ]
+  ],
+  "pins": [
+   [
+    0.2683,
+    0.064
+   ],
+   [
+    0.4132,
+    -0.5578
+   ],
+   [
+    0.2848,
+    -0.5582
+   ],
+   [
+    0.0649,
+    0.7864
+   ],
+   [
+    -0.4437,
+    0.2971
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "half",
+   "snips": [
+    [
+     "g0_-2",
+     "g3_-2"
+    ],
+    [
+     "g3_-2",
+     "g0_1"
+    ],
+    [
+     "g0_2",
+     "g2_2"
+    ],
+    [
+     "g2_2",
+     "g0_3"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 5,
+   "par": 4,
+   "designedFold": "half",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 2,
+   "minLampMargin": 0.0231,
+   "minPinMargin": 0.0228,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": true,
+   "guardPins": 4,
+   "crossFoldPins": 0,
+   "clashPins": 1,
+   "proofNodes": {
+    "half": 0,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 1277
+  },
+  "proven": true,
+  "seed": 862624
+ },
+ {
+  "id": "w01-fri",
+  "weekday": "fri",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.0637,
+    0.0229
+   ],
+   [
+    -0.6867,
+    0.2523
+   ],
+   [
+    0.6867,
+    0.2523
+   ]
+  ],
+  "pins": [
+   [
+    -0.3162,
+    0.2257
+   ],
+   [
+    -0.4331,
+    0.3081
+   ],
+   [
+    -0.5907,
+    -0.6788
+   ],
+   [
+    0.0657,
+    -0.4328
+   ],
+   [
+    -0.7578,
+    -0.0757
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 4,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p2_1",
+     "p2_0"
+    ],
+    [
+     "p3_1",
+     "p5_3"
+    ],
+    [
+     "p5_3",
+     "p5_1"
+    ],
+    [
+     "p5_1",
+     "p3_1"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 3,
+   "pins": 5,
+   "par": 4,
+   "designedFold": "twelfth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 13,
+   "minLampMargin": 0.0281,
+   "minPinMargin": 0.0232,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 64,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 3,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 14052,
+    "twelfth": 0
+   },
+   "proofMs": 2003
+  },
+  "proven": true,
+  "seed": 3384039
+ },
+ {
+  "id": "w01-sat",
+  "weekday": "sat",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.2237,
+    0.2329
+   ],
+   [
+    -0.0637,
+    -0.5871
+   ],
+   [
+    -0.2237,
+    0.2329
+   ]
+  ],
+  "pins": [
+   [
+    -0.4269,
+    -0.1683
+   ],
+   [
+    0.0918,
+    -0.2783
+   ],
+   [
+    -0.1383,
+    0.5637
+   ],
+   [
+    0.1221,
+    -0.9273
+   ],
+   [
+    0.0557,
+    0.2659
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "half",
+   "snips": [
+    [
+     "g3_0",
+     "g1_3"
+    ],
+    [
+     "g1_3",
+     "g0_-1"
+    ],
+    [
+     "g0_-1",
+     "g3_0"
+    ],
+    [
+     "g0_-3",
+     "g1_-2"
+    ],
+    [
+     "g1_-2",
+     "g0_-2"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 3,
+   "pins": 5,
+   "par": 5,
+   "designedFold": "half",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 3,
+   "minLampMargin": 0.0201,
+   "minPinMargin": 0.0209,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": true,
+   "guardPins": 5,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 0,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 3622
+  },
+  "proven": true,
+  "seed": 4648706
+ },
+ {
+  "id": "w02-mon",
+  "weekday": "mon",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.266,
+    0.4665
+   ],
+   [
+    -0.271,
+    -0.4636
+   ]
+  ],
+  "pins": [
+   [
+    -0.0156,
+    -0.1077
+   ],
+   [
+    0.34,
+    0.3586
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 2,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": "sixth",
+  "ghosts": true,
+  "par": 2,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p5_0",
+     "p3_2"
+    ],
+    [
+     "p3_2",
+     "p2_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 2,
+   "par": 2,
+   "designedFold": "sixth",
+   "designedSnips": 2,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 3,
+   "minLampMargin": 0.1198,
+   "minPinMargin": 0.0219,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 212,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0
+   },
+   "proofMs": 159
+  },
+  "proven": true,
+  "seed": 258007
+ },
+ {
+  "id": "w02-tue",
+  "weekday": "tue",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.32,
+    0.5543
+   ],
+   [
+    0.64,
+    0
+   ],
+   [
+    -0.32,
+    -0.5543
+   ],
+   [
+    -0.0317,
+    0.0091
+   ]
+  ],
+  "pins": [
+   [
+    -0.1577,
+    0.3654
+   ],
+   [
+    0.0642,
+    0.7144
+   ],
+   [
+    0.3913,
+    -0.4973
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 6
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p4_4",
+     "p2_0"
+    ],
+    [
+     "p5_0",
+     "p4_3"
+    ],
+    [
+     "p4_3",
+     "p3_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 3,
+   "par": 3,
+   "designedFold": "sixth",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 4,
+   "minLampMargin": 0.09,
+   "minPinMargin": 0.0207,
+   "parGap": null,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0,
+    "twelfth": 49293
+   },
+   "proofMs": 1779
+  },
+  "proven": true,
+  "seed": 370655
+ },
+ {
+  "id": "w02-wed",
+  "weekday": "wed",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.2437,
+    0.4129
+   ],
+   [
+    0.2437,
+    0.4129
+   ],
+   [
+    0.2437,
+    -0.4129
+   ],
+   [
+    0.0637,
+    0.0029
+   ]
+  ],
+  "pins": [
+   [
+    -0.1205,
+    -0.2551
+   ],
+   [
+    0.3222,
+    -0.9441
+   ],
+   [
+    -0.1847,
+    -0.7497
+   ],
+   [
+    0.4815,
+    0.311
+   ],
+   [
+    0.5045,
+    -0.1282
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 7
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g1_1",
+     "g0_2"
+    ],
+    [
+     "g0_2",
+     "g3_3"
+    ],
+    [
+     "g3_3",
+     "g1_1"
+    ],
+    [
+     "g0_1",
+     "g2_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 5,
+   "par": 4,
+   "designedFold": "quarter",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 5,
+   "minLampMargin": 0.0607,
+   "minPinMargin": 0.0209,
+   "parGap": 1,
+   "legalFolds": 3,
+   "parFolds": 1,
+   "solutionSetsAtPar": 150,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 3,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 129950,
+    "quarter": 0,
+    "eighth": 2869
+   },
+   "proofMs": 5010
+  },
+  "proven": true,
+  "seed": 1635322
+ },
+ {
+  "id": "w02-thu",
+  "weekday": "thu",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.3291,
+    0.19
+   ],
+   [
+    0.305,
+    0.5283
+   ],
+   [
+    -0.305,
+    0.5283
+   ]
+  ],
+  "pins": [
+   [
+    -0.2474,
+    0.3063
+   ],
+   [
+    0.5002,
+    -0.2447
+   ],
+   [
+    0.0966,
+    -0.5439
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p1_1",
+     "p3_1"
+    ],
+    [
+     "p3_1",
+     "p3_2"
+    ],
+    [
+     "p3_0",
+     "p5_2"
+    ],
+    [
+     "p5_2",
+     "p5_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 3,
+   "pins": 3,
+   "par": 4,
+   "designedFold": "twelfth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 12,
+   "minLampMargin": 0.0281,
+   "minPinMargin": 0.02,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 68,
+   "tight": true,
+   "guardPins": 2,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 3403,
+    "twelfth": 0
+   },
+   "proofMs": 286
+  },
+  "proven": true,
+  "seed": 4680382
+ },
+ {
+  "id": "w02-fri",
+  "weekday": "fri",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.2237,
+    -0.1171
+   ],
+   [
+    0.2237,
+    -0.1171
+   ],
+   [
+    -0.6637,
+    0.6729
+   ],
+   [
+    0.6637,
+    0.6729
+   ]
+  ],
+  "pins": [
+   [
+    -0.2505,
+    0.3473
+   ],
+   [
+    -0.038,
+    -0.7107
+   ],
+   [
+    -0.4339,
+    0.2577
+   ],
+   [
+    0.673,
+    0.2935
+   ],
+   [
+    -0.7021,
+    -0.741
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "half",
+   "snips": [
+    [
+     "g0_2",
+     "g3_-2"
+    ],
+    [
+     "g3_-2",
+     "g0_-1"
+    ],
+    [
+     "g2_1",
+     "g4_4"
+    ],
+    [
+     "g4_4",
+     "g2_3"
+    ],
+    [
+     "g2_3",
+     "g2_1"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 5,
+   "par": 5,
+   "designedFold": "half",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 3,
+   "minLampMargin": 0.0484,
+   "minPinMargin": 0.0311,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": null,
+   "tight": false,
+   "guardPins": 3,
+   "crossFoldPins": 2,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 0,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 21605
+  },
+  "proven": true,
+  "seed": 184954
+ },
+ {
+  "id": "w02-sat",
+  "weekday": "sat",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.0201,
+    0.2005
+   ],
+   [
+    0.1837,
+    0.0829
+   ],
+   [
+    -0.38,
+    -0.6582
+   ],
+   [
+    0.33,
+    -0.5716
+   ]
+  ],
+  "pins": [
+   [
+    0.2512,
+    -0.2535
+   ],
+   [
+    0.1941,
+    -0.4589
+   ],
+   [
+    0.6294,
+    0.0417
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p2_0",
+     "p2_2"
+    ],
+    [
+     "p3_3",
+     "p5_4"
+    ],
+    [
+     "p5_4",
+     "p5_5"
+    ],
+    [
+     "p4_0",
+     "p5_1"
+    ],
+    [
+     "p5_1",
+     "p5_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 3,
+   "par": 5,
+   "designedFold": "sixth",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 4,
+   "holesInSolution": 7,
+   "minLampMargin": 0.0209,
+   "minPinMargin": 0.0204,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": true,
+   "guardPins": 3,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0,
+    "twelfth": 0
+   },
+   "proofMs": 2109
+  },
+  "proven": true,
+  "seed": 611789
+ },
+ {
+  "id": "w03-mon",
+  "weekday": "mon",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.59,
+    0
+   ],
+   [
+    0,
+    -0.59
+   ]
+  ],
+  "pins": [
+   [
+    -0.0863,
+    -0.0358
+   ],
+   [
+    -0.2799,
+    -0.7219
+   ]
+  ],
+  "folds": [
+   {
+    "id": "eighth",
+    "par": 2,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": "eighth",
+  "ghosts": true,
+  "par": 2,
+  "solution": {
+   "fold": "eighth",
+   "snips": [
+    [
+     "g3_0",
+     "g4_2"
+    ],
+    [
+     "g4_2",
+     "g4_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 2,
+   "par": 2,
+   "designedFold": "eighth",
+   "designedSnips": 2,
+   "lampSpotsOnParFold": 1,
+   "holesInSolution": 4,
+   "minLampMargin": 0.0267,
+   "minPinMargin": 0.0202,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 265,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "eighth": 0
+   },
+   "proofMs": 79
+  },
+  "proven": true,
+  "seed": 410250
+ },
+ {
+  "id": "w03-tue",
+  "weekday": "tue",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.0437,
+    0.0229
+   ],
+   [
+    0,
+    0.66
+   ]
+  ],
+  "pins": [
+   [
+    -0.0811,
+    -0.2553
+   ],
+   [
+    -0.3733,
+    0.9447
+   ],
+   [
+    0.0414,
+    0.3554
+   ],
+   [
+    -0.6218,
+    0.0358
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 4,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g1_0",
+     "g0_1"
+    ],
+    [
+     "g0_2",
+     "g1_3"
+    ],
+    [
+     "g1_3",
+     "g0_3"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 4,
+   "par": 3,
+   "designedFold": "quarter",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 3,
+   "minLampMargin": 0.04,
+   "minPinMargin": 0.0203,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 148,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 2,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 201,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 129
+  },
+  "proven": true,
+  "seed": 4188413
+ },
+ {
+  "id": "w03-wed",
+  "weekday": "wed",
+  "sheet": "round",
+  "lamps": [
+   [
+    0.08,
+    -0.1386
+   ],
+   [
+    -0.16,
+    0
+   ],
+   [
+    -0.08,
+    -0.1386
+   ],
+   [
+    0.5142,
+    0.2998
+   ],
+   [
+    -0.5142,
+    -0.2998
+   ]
+  ],
+  "pins": [
+   [
+    0.0387,
+    -0.448
+   ],
+   [
+    -0.1629,
+    -0.9303
+   ],
+   [
+    -0.3372,
+    0.2806
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 4,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p3_0",
+     "p2_1"
+    ],
+    [
+     "p4_2",
+     "p4_1"
+    ],
+    [
+     "p4_1",
+     "p3_2"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 5,
+   "pins": 3,
+   "par": 3,
+   "designedFold": "twelfth",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 7,
+   "minLampMargin": 0.0205,
+   "minPinMargin": 0.0204,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 105,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 10977,
+    "twelfth": 0
+   },
+   "proofMs": 452
+  },
+  "proven": true,
+  "seed": 2101752
+ },
+ {
+  "id": "w03-thu",
+  "weekday": "thu",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.2404,
+    0.2404
+   ],
+   [
+    0,
+    0.42
+   ],
+   [
+    -0.42,
+    0
+   ],
+   [
+    0.42,
+    0
+   ]
+  ],
+  "pins": [
+   [
+    -0.2605,
+    0.1087
+   ],
+   [
+    0.9442,
+    0.2907
+   ],
+   [
+    0.6992,
+    0.3175
+   ],
+   [
+    0.067,
+    0.1505
+   ],
+   [
+    -0.0373,
+    0.2636
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 7
+   },
+   {
+    "id": "quarter",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 7
+   },
+   {
+    "id": "eighth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "eighth",
+   "snips": [
+    [
+     "g2_2",
+     "g2_1"
+    ],
+    [
+     "g2_1",
+     "g1_1"
+    ],
+    [
+     "g3_0",
+     "g3_2"
+    ],
+    [
+     "g3_2",
+     "g2_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 5,
+   "par": 4,
+   "designedFold": "eighth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 8,
+   "minLampMargin": 0.0237,
+   "minPinMargin": 0.0208,
+   "parGap": null,
+   "legalFolds": 3,
+   "parFolds": 1,
+   "solutionSetsAtPar": 286,
+   "tight": true,
+   "guardPins": 2,
+   "crossFoldPins": 3,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 6,
+    "quarter": 853,
+    "eighth": 0
+   },
+   "proofMs": 1342
+  },
+  "proven": true,
+  "seed": 2738045
+ },
+ {
+  "id": "w03-fri",
+  "weekday": "fri",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.27,
+    0.4677
+   ],
+   [
+    0.0007,
+    -0.0047
+   ],
+   [
+    0.295,
+    -0.511
+   ],
+   [
+    0.295,
+    0.511
+   ],
+   [
+    -0.59,
+    0
+   ]
+  ],
+  "pins": [
+   [
+    0.2299,
+    -0.0366
+   ],
+   [
+    0.1116,
+    0.9374
+   ],
+   [
+    0.2601,
+    -0.3318
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 8
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p4_0",
+     "p5_4"
+    ],
+    [
+     "p5_4",
+     "p2_0"
+    ],
+    [
+     "p5_5",
+     "p3_2"
+    ],
+    [
+     "p3_2",
+     "p3_3"
+    ],
+    [
+     "p1_0",
+     "p2_2"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 5,
+   "pins": 3,
+   "par": 5,
+   "designedFold": "sixth",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 4,
+   "holesInSolution": 7,
+   "minLampMargin": 0.04,
+   "minPinMargin": 0.0201,
+   "parGap": null,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0,
+    "twelfth": 322344
+   },
+   "proofMs": 14547
+  },
+  "proven": true,
+  "seed": 232468
+ },
+ {
+  "id": "w03-sat",
+  "weekday": "sat",
+  "sheet": "square",
+  "lamps": [
+   [
+    0,
+    0.65
+   ],
+   [
+    0.6037,
+    0.0829
+   ],
+   [
+    -0.6037,
+    0.0829
+   ],
+   [
+    -0.6037,
+    -0.0829
+   ],
+   [
+    0.0637,
+    0.0629
+   ],
+   [
+    -0.0637,
+    -0.0629
+   ]
+  ],
+  "pins": [
+   [
+    0.7397,
+    0.1531
+   ],
+   [
+    -0.2538,
+    -0.4389
+   ],
+   [
+    0.1084,
+    0.4439
+   ],
+   [
+    -0.4351,
+    -0.0786
+   ],
+   [
+    0.0347,
+    -0.8043
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 6,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 8
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g1_0",
+     "g0_1"
+    ],
+    [
+     "g2_0",
+     "g2_2"
+    ],
+    [
+     "g2_2",
+     "g3_0"
+    ],
+    [
+     "g0_2",
+     "g1_2"
+    ],
+    [
+     "g1_2",
+     "g0_3"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 6,
+   "pins": 5,
+   "par": 5,
+   "designedFold": "quarter",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 5,
+   "minLampMargin": 0.0207,
+   "minPinMargin": 0.0211,
+   "parGap": 1,
+   "legalFolds": 3,
+   "parFolds": 1,
+   "solutionSetsAtPar": 201,
+   "tight": true,
+   "guardPins": 4,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 249358,
+    "quarter": 0,
+    "eighth": 146
+   },
+   "proofMs": 7100
+  },
+  "proven": true,
+  "seed": 3696444
+ },
+ {
+  "id": "w04-mon",
+  "weekday": "mon",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.3637,
+    0.3129
+   ],
+   [
+    0.3637,
+    0.3129
+   ]
+  ],
+  "pins": [
+   [
+    0.1129,
+    0.2906
+   ],
+   [
+    0.5552,
+    0.4784
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": "half",
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "half",
+   "snips": [
+    [
+     "g0_-1",
+     "g2_0"
+    ],
+    [
+     "g2_0",
+     "g2_3"
+    ],
+    [
+     "g2_3",
+     "g0_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 2,
+   "par": 3,
+   "designedFold": "half",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 1,
+   "holesInSolution": 1,
+   "minLampMargin": 0.0791,
+   "minPinMargin": 0.0202,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 0
+   },
+   "proofMs": 291
+  },
+  "proven": true,
+  "seed": 981409
+ },
+ {
+  "id": "w04-tue",
+  "weekday": "tue",
+  "sheet": "round",
+  "lamps": [
+   [
+    0.375,
+    0.6495
+   ],
+   [
+    -0.375,
+    -0.6495
+   ],
+   [
+    0.75,
+    0
+   ],
+   [
+    -0.75,
+    0
+   ],
+   [
+    -0.0173,
+    0.01
+   ]
+  ],
+  "pins": [
+   [
+    0.1546,
+    -0.1572
+   ],
+   [
+    -0.9362,
+    -0.1065
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p1_0",
+     "p1_1"
+    ],
+    [
+     "p4_0",
+     "p5_2"
+    ],
+    [
+     "p5_2",
+     "p5_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 5,
+   "pins": 2,
+   "par": 3,
+   "designedFold": "twelfth",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 7,
+   "minLampMargin": 0.0271,
+   "minPinMargin": 0.022,
+   "parGap": 2,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 44,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 5262,
+    "twelfth": 0
+   },
+   "proofMs": 155
+  },
+  "proven": true,
+  "seed": 1722431
+ },
+ {
+  "id": "w04-wed",
+  "weekday": "wed",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.7637,
+    0.3629
+   ],
+   [
+    -0.7637,
+    0.3629
+   ]
+  ],
+  "pins": [
+   [
+    -0.8102,
+    -0.9423
+   ],
+   [
+    -0.9426,
+    -0.5374
+   ],
+   [
+    0.7637,
+    -0.3629
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "half",
+   "snips": [
+    [
+     "g2_2",
+     "g3_0"
+    ],
+    [
+     "g3_0",
+     "g4_2"
+    ],
+    [
+     "g4_2",
+     "g2_2"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 3,
+   "par": 3,
+   "designedFold": "half",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 1,
+   "holesInSolution": 2,
+   "minLampMargin": 0.0871,
+   "minPinMargin": 0.0224,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 1,
+   "proofNodes": {
+    "half": 0,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 364
+  },
+  "proven": true,
+  "seed": 264144
+ },
+ {
+  "id": "w04-thu",
+  "weekday": "thu",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.2943,
+    0.3039
+   ],
+   [
+    0.2359,
+    0.4946
+   ]
+  ],
+  "pins": [
+   [
+    0.0735,
+    -0.375
+   ],
+   [
+    -0.29,
+    0.0354
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p2_2",
+     "p3_2"
+    ],
+    [
+     "p3_2",
+     "p5_5"
+    ],
+    [
+     "p5_0",
+     "p4_2"
+    ],
+    [
+     "p4_2",
+     "p1_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 2,
+   "par": 4,
+   "designedFold": "sixth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 6,
+   "minLampMargin": 0.0236,
+   "minPinMargin": 0.0202,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": true,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0,
+    "twelfth": 0
+   },
+   "proofMs": 1051
+  },
+  "proven": true,
+  "seed": 690979
+ },
+ {
+  "id": "w04-fri",
+  "weekday": "fri",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.497,
+    -0.0229
+   ],
+   [
+    0.0229,
+    -0.497
+   ],
+   [
+    0.0229,
+    0.497
+   ],
+   [
+    -0.497,
+    -0.0229
+   ],
+   [
+    0.5445,
+    -0.5445
+   ],
+   [
+    -0.5445,
+    -0.5445
+   ]
+  ],
+  "pins": [
+   [
+    0.0996,
+    0.0318
+   ],
+   [
+    -0.3034,
+    0.4214
+   ],
+   [
+    0.753,
+    0.374
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 4,
+  "solution": {
+   "fold": "eighth",
+   "snips": [
+    [
+     "g4_4",
+     "g5_3"
+    ],
+    [
+     "g5_3",
+     "g2_2"
+    ],
+    [
+     "g4_0",
+     "g3_1"
+    ],
+    [
+     "g3_1",
+     "g2_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 6,
+   "pins": 3,
+   "par": 4,
+   "designedFold": "eighth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 8,
+   "minLampMargin": 0.0495,
+   "minPinMargin": 0.0212,
+   "parGap": 1,
+   "legalFolds": 3,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 305883,
+    "quarter": 5390,
+    "eighth": 0
+   },
+   "proofMs": 8806
+  },
+  "proven": true,
+  "seed": 279982
+ },
+ {
+  "id": "w04-sat",
+  "weekday": "sat",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.255,
+    -0.4417
+   ],
+   [
+    0.51,
+    0
+   ],
+   [
+    0.255,
+    0.4417
+   ],
+   [
+    -0.0693,
+    0.04
+   ],
+   [
+    0.0693,
+    -0.04
+   ],
+   [
+    0.5167,
+    0.2954
+   ]
+  ],
+  "pins": [
+   [
+    -0.2057,
+    -0.5937
+   ],
+   [
+    -0.1381,
+    -0.1682
+   ],
+   [
+    -0.2902,
+    -0.8976
+   ],
+   [
+    -0.8374,
+    0.04
+   ],
+   [
+    -0.3576,
+    -0.1316
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 6,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p2_0",
+     "p3_1"
+    ],
+    [
+     "p3_1",
+     "p4_0"
+    ],
+    [
+     "p3_2",
+     "p4_1"
+    ],
+    [
+     "p4_1",
+     "p4_2"
+    ],
+    [
+     "p1_1",
+     "p1_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 6,
+   "pins": 5,
+   "par": 5,
+   "designedFold": "twelfth",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 4,
+   "holesInSolution": 13,
+   "minLampMargin": 0.0206,
+   "minPinMargin": 0.0206,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 80,
+   "tight": true,
+   "guardPins": 3,
+   "crossFoldPins": 2,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 59642,
+    "twelfth": 0
+   },
+   "proofMs": 2224
+  },
+  "proven": true,
+  "seed": 17253999
+ },
+ {
+  "id": "w05-mon",
+  "weekday": "mon",
+  "sheet": "round",
+  "lamps": [
+   [
+    0,
+    0.56
+   ],
+   [
+    -0.485,
+    0.28
+   ]
+  ],
+  "pins": [
+   [
+    0.0332,
+    -0.1205
+   ],
+   [
+    0.4547,
+    -0.6027
+   ]
+  ],
+  "folds": [
+   {
+    "id": "twelfth",
+    "par": 2,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": "twelfth",
+  "ghosts": true,
+  "par": 2,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p2_1",
+     "p5_1"
+    ],
+    [
+     "p5_1",
+     "p4_2"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 2,
+   "par": 2,
+   "designedFold": "twelfth",
+   "designedSnips": 2,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 6,
+   "minLampMargin": 0.0566,
+   "minPinMargin": 0.0202,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 52,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "twelfth": 0
+   },
+   "proofMs": 42
+  },
+  "proven": true,
+  "seed": 924194
+ },
+ {
+  "id": "w05-tue",
+  "weekday": "tue",
+  "sheet": "square",
+  "lamps": [
+   [
+    -0.6537,
+    0.3929
+   ],
+   [
+    -0.6537,
+    -0.3929
+   ]
+  ],
+  "pins": [
+   [
+    0.5302,
+    0.0829
+   ],
+   [
+    -0.9442,
+    0.8534
+   ],
+   [
+    -0.3929,
+    -0.6537
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 4,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 3,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g3_1",
+     "g4_3"
+    ],
+    [
+     "g4_3",
+     "g1_1"
+    ],
+    [
+     "g1_1",
+     "g3_1"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 3,
+   "par": 3,
+   "designedFold": "quarter",
+   "designedSnips": 3,
+   "lampSpotsOnParFold": 1,
+   "holesInSolution": 4,
+   "minLampMargin": 0.055,
+   "minPinMargin": 0.0208,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 271,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 1,
+   "proofNodes": {
+    "half": 15123,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 429
+  },
+  "proven": true,
+  "seed": 408468
+ },
+ {
+  "id": "w05-wed",
+  "weekday": "wed",
+  "sheet": "round",
+  "lamps": [
+   [
+    -0.4698,
+    0.3679
+   ],
+   [
+    0.5535,
+    0.2229
+   ],
+   [
+    -0.06,
+    0
+   ]
+  ],
+  "pins": [
+   [
+    0.3574,
+    -0.0948
+   ],
+   [
+    -0.4838,
+    -0.0857
+   ],
+   [
+    -0.3297,
+    -0.5024
+   ],
+   [
+    -0.0542,
+    0.4406
+   ],
+   [
+    0.0558,
+    -0.4872
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 7
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "sixth",
+   "snips": [
+    [
+     "p2_2",
+     "p2_0"
+    ],
+    [
+     "p5_0",
+     "p3_1"
+    ],
+    [
+     "p3_1",
+     "p4_3"
+    ],
+    [
+     "p4_3",
+     "p5_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 3,
+   "pins": 5,
+   "par": 4,
+   "designedFold": "sixth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 7,
+   "minLampMargin": 0.0326,
+   "minPinMargin": 0.0262,
+   "parGap": null,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": false,
+   "guardPins": 4,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 0,
+    "twelfth": 9
+   },
+   "proofMs": 775
+  },
+  "proven": true,
+  "seed": 1673135
+ },
+ {
+  "id": "w05-thu",
+  "weekday": "thu",
+  "sheet": "square",
+  "lamps": [
+   [
+    0,
+    -0.1
+   ],
+   [
+    0,
+    0.65
+   ]
+  ],
+  "pins": [
+   [
+    0.1971,
+    0.3637
+   ],
+   [
+    0.0722,
+    0.1025
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": false,
+    "unsolvable": true,
+    "parAtLeast": null
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": true,
+  "par": 4,
+  "solution": {
+   "fold": "half",
+   "snips": [
+    [
+     "g0_3",
+     "g1_2"
+    ],
+    [
+     "g1_2",
+     "g0_1"
+    ],
+    [
+     "g0_0",
+     "g2_1"
+    ],
+    [
+     "g2_1",
+     "g0_-2"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 2,
+   "pins": 2,
+   "par": 4,
+   "designedFold": "half",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 2,
+   "holesInSolution": 2,
+   "minLampMargin": 0.0207,
+   "minPinMargin": 0.024,
+   "parGap": null,
+   "legalFolds": 1,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": true,
+   "guardPins": 2,
+   "crossFoldPins": 0,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 0,
+    "quarter": 0,
+    "eighth": 0
+   },
+   "proofMs": 2205
+  },
+  "proven": true,
+  "seed": 843222
+ },
+ {
+  "id": "w05-fri",
+  "weekday": "fri",
+  "sheet": "round",
+  "lamps": [
+   [
+    0.5716,
+    -0.33
+   ],
+   [
+    0,
+    0.66
+   ],
+   [
+    0,
+    -0.66
+   ],
+   [
+    -0.2027,
+    0.3568
+   ],
+   [
+    0.2027,
+    -0.3568
+   ]
+  ],
+  "pins": [
+   [
+    0.2302,
+    0.0878
+   ],
+   [
+    -0.8765,
+    -0.3508
+   ],
+   [
+    0.2141,
+    0.7149
+   ],
+   [
+    0.7863,
+    0.3381
+   ],
+   [
+    -0.1801,
+    -0.5335
+   ]
+  ],
+  "folds": [
+   {
+    "id": "sixth",
+    "par": 5,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "twelfth",
+    "par": 4,
+    "role": "par",
+    "legal": true
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 4,
+  "solution": {
+   "fold": "twelfth",
+   "snips": [
+    [
+     "p3_2",
+     "p4_1"
+    ],
+    [
+     "p4_1",
+     "p5_3"
+    ],
+    [
+     "p1_0",
+     "p3_1"
+    ],
+    [
+     "p3_1",
+     "p3_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 5,
+   "pins": 5,
+   "par": 4,
+   "designedFold": "twelfth",
+   "designedSnips": 4,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 12,
+   "minLampMargin": 0.0385,
+   "minPinMargin": 0.02,
+   "parGap": 1,
+   "legalFolds": 2,
+   "parFolds": 1,
+   "solutionSetsAtPar": 9,
+   "tight": false,
+   "guardPins": 2,
+   "crossFoldPins": 3,
+   "clashPins": 0,
+   "proofNodes": {
+    "sixth": 3062,
+    "twelfth": 0
+   },
+   "proofMs": 505
+  },
+  "proven": true,
+  "seed": 3155179
+ },
+ {
+  "id": "w05-sat",
+  "weekday": "sat",
+  "sheet": "square",
+  "lamps": [
+   [
+    0.0437,
+    0.1029
+   ],
+   [
+    -0.0437,
+    -0.1029
+   ],
+   [
+    0,
+    0.63
+   ],
+   [
+    0.59,
+    0
+   ]
+  ],
+  "pins": [
+   [
+    0.4405,
+    0.1447
+   ],
+   [
+    -0.094,
+    0.4419
+   ],
+   [
+    -0.4411,
+    -0.0718
+   ],
+   [
+    -0.0389,
+    0.8219
+   ]
+  ],
+  "folds": [
+   {
+    "id": "half",
+    "par": 6,
+    "role": "decoy",
+    "legal": true
+   },
+   {
+    "id": "quarter",
+    "par": 5,
+    "role": "par",
+    "legal": true
+   },
+   {
+    "id": "eighth",
+    "par": null,
+    "role": "trap",
+    "legal": true,
+    "unsolvable": false,
+    "parAtLeast": 8
+   }
+  ],
+  "fixedFold": null,
+  "ghosts": false,
+  "par": 5,
+  "solution": {
+   "fold": "quarter",
+   "snips": [
+    [
+     "g0_1",
+     "g1_0"
+    ],
+    [
+     "g0_3",
+     "g1_2"
+    ],
+    [
+     "g1_2",
+     "g0_2"
+    ],
+    [
+     "g3_0",
+     "g2_2"
+    ],
+    [
+     "g2_2",
+     "g2_0"
+    ]
+   ]
+  },
+  "features": {
+   "lamps": 4,
+   "pins": 4,
+   "par": 5,
+   "designedFold": "quarter",
+   "designedSnips": 5,
+   "lampSpotsOnParFold": 3,
+   "holesInSolution": 5,
+   "minLampMargin": 0.0231,
+   "minPinMargin": 0.0231,
+   "parGap": 1,
+   "legalFolds": 3,
+   "parFolds": 1,
+   "solutionSetsAtPar": 300,
+   "tight": true,
+   "guardPins": 3,
+   "crossFoldPins": 1,
+   "clashPins": 0,
+   "proofNodes": {
+    "half": 155757,
+    "quarter": 0,
+    "eighth": 310
+   },
+   "proofMs": 18644
+  },
+  "proven": true,
+  "seed": 6409697
+ }
+]

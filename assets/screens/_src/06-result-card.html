@@ -1,0 +1,59 @@
+{{head 06 Result card}}
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <button class="iconbtn" aria-label="Back to the post">{{ic close}}</button>
+    <button class="btn btn--quiet">Subscribe</button>
+  </header>
+
+  <!-- THE end screen. Everything a screenshot needs is on the one sheet of label paper. -->
+  <article class="card result" aria-label="Your result for No. 41">
+    <header class="result__head">
+      <img src="../brand/wordmark.svg" alt="SNIP">
+      <p class="t-caps">No. 41 · Thu 3 Dec</p>
+    </header>
+
+    <figure class="pane result__pane">
+      <img src="art/today-final.svg" alt="Your finished sage flake: five lamps shining through, four pins holding.">
+      <figcaption class="note result__by">cut by u/quietscissors</figcaption>
+    </figure>
+    <!-- slot: the 3-second par replay. It plays in the pane above; this sill is its control. -->
+    <button class="replay">{{ic replay}} Par replay <span class="replay__track"></span><span class="replay__time">0:03</span></button>
+
+    <div class="score">
+      <p class="num score__n" aria-label="4 snips">4</p>
+      <div>
+        <h1 class="t-title">On par, second sheet.</h1>
+        <div class="score__rows">
+          <p class="score__row"><span class="t-caps">You</span>
+            <span class="marks" role="img" aria-label="4 snips, plus 2 free ones">{{ic snip-mark}}{{ic snip-mark}}{{ic snip-mark}}{{ic snip-mark}}{{ic snip-mark is-free}}{{ic snip-mark is-free}}</span>
+            <span class="soft">+2 for show</span></p>
+          <p class="score__row"><span class="t-caps">Par</span>
+            <span class="marks" role="img" aria-label="Par is 4 snips">{{ic snip-mark}}{{ic snip-mark}}{{ic snip-mark}}{{ic snip-mark}}</span></p>
+        </div>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li>{{ic fold-eighth}} Eighth fold</li>
+      <li>{{ic sheet-stack-2}} Sheet 2 of 3</li>
+      <li>{{ic streak}} 12 days</li>
+    </ul>
+
+    <p class="t-body crowd"><span class="num">41%</span> of 212 reached par. You’re one of them.</p>
+    <p class="yest">
+      <span class="pane"><img src="art/f-star-poppy.svg" alt="Yesterday's poppy flake"></span>
+      <span>Yesterday’s flake: 38 tried · 12 matched your 3 · 2 beat you</span>
+    </p>
+  </article>
+
+  <div class="actions">
+    <button class="btn btn--lg btn--block">{{ic one-more}} One more <span class="note">cut by u/papermoth</span></button>
+    <div class="pair">
+      <button class="btn btn--paper">{{ic comment}} Comment my score</button>
+      <button class="btn btn--paper">{{ic gallery}} Today’s flakes</button>
+    </div>
+  </div>
+</main>
+</body>
+</html>

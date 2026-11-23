@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <title>Fold in half: one mirror</title>
+  <path d="M12.75 3L21 3L21 21L12.75 21L12.75 12Z"/>
+  <path opacity=".35" d="M3 3L11.25 3L11.25 21L3 21Z"/>
+</svg>

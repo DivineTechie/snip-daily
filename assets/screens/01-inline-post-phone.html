@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP · 01 Inline post, on a phone</title>
+<!-- Preview only: the shipped post bundles these three families as woff2 (see ../brand/README.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body class="phonefeed">
+<!-- Device test page: the post takes the full feed width of whatever phone opens it.
+     ?state=wedge shows Monday's folded sheet. -->
+<main class="phonefeed__col">
+<div data-state="sheet">
+  <section class="feed__col" style="width:0px">
+    <h2 class="feed__label">0 × 512 <span>phone</span></h2>
+    <article class="post post--sheet" aria-label="SNIP No. 41">
+      <div class="post__in">
+
+        <ol class="strip" aria-label="The Window: recent days">
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-compass-poppy.svg" alt="Wednesday's flake"></div><span class="strip__date">25</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-fern-sage.svg" alt="Thursday's flake"></div><span class="strip__date">26</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-kite-sky.svg" alt="Friday's flake"></div><span class="strip__date">27</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-sunburst-blush.svg" alt="Saturday's flake"></div><span class="strip__date">28</span></li>
+          <li class="strip__day"><div class="pane pane--snip strip__pane"><img src="art/f-fern-sage.svg" alt="Sunday's Snip"></div><span class="strip__date">29</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-rosette-oat.svg" alt="Monday's flake"></div><span class="strip__date">30</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-star-marigold.svg" alt="Tuesday's flake"></div><span class="strip__date">1 Dec</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-mask-poppy.svg" alt="Yesterday's flake"></div><span class="strip__date">2</span></li>
+          <li class="strip__day strip__day--today"><div class="pane pane--today strip__pane" role="img" aria-label="Today's pane, empty"></div><span class="strip__date">Today</span></li>
+        </ol>
+
+        <header class="card post__head">
+          <h1 class="post__title num"><span class="post__no">No. 41</span><span class="vh"> · </span><span class="post__date"><span class="post__long">Thursday</span><span class="post__short" aria-hidden="true">Thu</span> 3 December</span></h1>
+          <img class="post__mark" src="../brand/wordmark.svg" alt="SNIP">
+          <p class="post__credit">by u/deckle_edge</p>
+          <p class="post__headstat"><b class="num">41%</b> of 212 at par</p>
+          <p class="post__desc">Light the lamps. Keep the pins.</p>
+        </header>
+
+        <div class="post__stage">
+          <div class="post__paper">
+            <img src="art/today-sheet.svg" alt="Today's sage sheet, uncut. Five lamps glow under it and four pins go through it.">
+          </div>
+        </div>
+
+        <aside class="post__yours" aria-label="Your flake from yesterday, and today's crowd">
+          <p class="post__yours-h">yours, yesterday</p>
+          <div class="pane post__yours-pane"><img src="art/f-mask-poppy.svg" alt=""></div>
+          <ul class="post__yours-list">
+            <li><b class="num">38</b> tried it</li>
+            <li><b class="num">12</b> matched</li>
+            <li><b class="num">2</b> beat you</li>
+          </ul>
+          <div class="post__crowd">
+            <p class="post__stat"><span class="num">41%</span> <span class="post__stat-t">of 212 reached par</span></p>
+            <p class="post__you"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M13 2 17.6 8.6 19.2 14 17 18.6 12.2 21.6 7.2 19 5 14.2 6.6 9.4 9.2 11.6 10 6.4ZM12.2 12.4 14.6 15.8 12.3 18.8 9.8 16Z"/></svg><span><b class="num">12</b> <span class="post__you-t">days</span></span></p>
+          </div>
+        </aside>
+
+        <!-- The day's real question, asked in the feed. A tile both picks the fold and opens the
+             game (the tap is the trusted click expanded mode needs). Nothing is spent until the first snip. -->
+        <div class="post__folds" role="group" aria-label="Pick a fold">
+          <p class="post__ask" aria-hidden="true">pick a<br>fold</p>
+          <button class="btn fold-tile" aria-label="Fold in half. Each snip cuts 2 layers."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.75 3L21 3L21 21L12.75 21L12.75 12Z"/><path opacity=".35" d="M3 3L11.25 3L11.25 21L3 21Z"/></svg><span class="num">×2</span></button>
+          <button class="btn fold-tile" aria-label="Fold in quarters. Each snip cuts 4 layers."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.75 3L21 3L21 11.25L12.75 11.25Z"/><path opacity=".35" d="M21 12.75L21 21L12.75 21L12.75 12.75ZM11.25 12.75L11.25 21L3 21L3 12.75ZM3 3L11.25 3L11.25 11.25L3 11.25Z"/></svg><span class="num">×4</span></button>
+          <button class="btn fold-tile" aria-label="Fold in eighths. Each snip cuts 8 layers."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.7 3L20.01 3L12.7 10.31Z"/><path opacity=".35" d="M21 3.99L21 11.3L13.69 11.3ZM21 12.7L21 20.01L13.69 12.7ZM20.01 21L12.7 21L12.7 13.69ZM11.3 13.69L11.3 21L3.99 21ZM10.31 12.7L3 20.01L3 12.7ZM10.31 11.3L3 11.3L3 3.99ZM3.99 3L11.3 3L11.3 10.31Z"/></svg><span class="num">×8</span></button>
+        </div>
+
+        <p class="post__foot"><span>by u/deckle_edge</span><span>Yours yesterday: 2 beat you</span></p>
+      </div>
+    </article>
+  </section>
+</div>
+<div data-state="wedge" hidden>
+  <section class="feed__col" style="width:0px">
+    <h2 class="feed__label">0 × 512 <span>phone</span></h2>
+    <article class="post post--wedge" aria-label="SNIP No. 38">
+      <div class="post__in">
+
+        <ol class="strip" aria-label="The Window: recent days">
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-window-marigold.svg" alt="Sunday's flake"></div><span class="strip__date">22</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-lantern-oat.svg" alt="Monday's flake"></div><span class="strip__date">23</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-gear-marigold.svg" alt="Tuesday's flake"></div><span class="strip__date">24</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-compass-poppy.svg" alt="Wednesday's flake"></div><span class="strip__date">25</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-fern-sage.svg" alt="Thursday's flake"></div><span class="strip__date">26</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-kite-sky.svg" alt="Friday's flake"></div><span class="strip__date">27</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-sunburst-blush.svg" alt="Saturday's flake"></div><span class="strip__date">28</span></li>
+          <li class="strip__day"><div class="pane pane--snip strip__pane"><img src="art/f-trefoil-sage.svg" alt="Sunday's Snip"></div><span class="strip__date">29</span></li>
+          <li class="strip__day strip__day--today"><div class="pane pane--today strip__pane" role="img" aria-label="Today's pane, empty"></div><span class="strip__date">Today</span></li>
+        </ol>
+
+        <header class="card post__head">
+          <h1 class="post__title num"><span class="post__no">No. 38</span><span class="vh"> · </span><span class="post__date"><span class="post__long">Monday</span><span class="post__short" aria-hidden="true">Mon</span> 30 November</span></h1>
+          <img class="post__mark" src="../brand/wordmark.svg" alt="SNIP">
+          <p class="post__credit">by u/deckle_edge</p>
+          <p class="post__desc">Light the lamps. Keep the pins.</p>
+        </header>
+
+        <div class="post__stage">
+          <div class="post__paper">
+            <img src="art/monday-wedge-fresh.svg" alt="Today's oat sheet, already folded in eighths. Two marks show where a first snip could go.">
+            <button class="tick tick--pulse" style="left:35.83%;top:21.67%" aria-label="First point of the opening snip"></button>
+            <button class="tick tick--pulse" style="left:64.17%;top:50%" aria-label="Second point of the opening snip"></button>
+            <svg class="post__arrow" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M33 71 C42 73 52 68 58.5 57.5"/><path d="M52.6 58.6 L59 56.6 L59.4 63.4"/></svg>
+            <p class="post__hint">tap two marks.<br>that’s a snip.</p>
+          </div>
+        </div>
+
+        <aside class="post__yours" aria-label="Your flake from yesterday">
+          <p class="post__yours-h">yours, yesterday</p>
+          <div class="pane post__yours-pane"><img src="art/f-trefoil-sage.svg" alt=""></div>
+          <ul class="post__yours-list">
+            <li><b class="num">38</b> tried it</li>
+            <li><b class="num">12</b> matched</li>
+            <li><b class="num">2</b> beat you</li>
+          </ul>
+        </aside>
+
+        <div class="post__act">
+          <button class="btn post__fold">Snip</button>
+          <p class="post__stat"><span class="num">88%</span> <span class="post__stat-t">of 97 <span class="post__long">reached</span><span class="post__short" aria-hidden="true">at</span> par</span></p>
+          <p class="post__you"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M13 2 17.6 8.6 19.2 14 17 18.6 12.2 21.6 7.2 19 5 14.2 6.6 9.4 9.2 11.6 10 6.4ZM12.2 12.4 14.6 15.8 12.3 18.8 9.8 16Z"/></svg><span><b class="num">9</b> <span class="post__you-t">days</span></span></p>
+        </div>
+
+        <p class="post__foot">Yesterday’s flake: 38 tried · 2 beat you</p>
+      </div>
+    </article>
+  </section>
+</div>
+</main>
+<script>
+  const s = new URLSearchParams(location.search).get('state') === 'wedge' ? 'wedge' : 'sheet';
+  document.querySelectorAll('[data-state]').forEach((d) => { d.hidden = d.dataset.state !== s; });
+  document.querySelectorAll('.feed__col').forEach((c) => { c.style.width = '100%'; });
+</script>
+</body>
+</html>

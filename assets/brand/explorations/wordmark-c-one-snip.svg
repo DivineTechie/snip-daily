@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="wm-c-title">
+  <title id="wm-c-title">SNIP wordmark, direction C: one snip</title>
+  <!-- Runner-up. A single straight cut passes through all four letters and the
+       top piece swings open from the left, as one snip cuts every layer.
+       Not chosen: the cut costs the N and P their legibility below 80px wide. -->
+  <defs>
+    <path id="letters" fill-rule="evenodd"
+          d="M0 1 66 0V24H20L66 60V100H0V76L46 75 0 40ZM77 0H102L131 52V0H155V100H130L101 48V100H77ZM168 0H193L191 100H166ZM203 0H269V58L228 59V100H203ZM243 18 232 31 243 44 254 31Z"/>
+    <clipPath id="above-cut"><path d="M-10 -40H300V26L-10 76Z"/></clipPath>
+    <clipPath id="below-cut"><path d="M-10 76 300 26V140H-10Z"/></clipPath>
+  </defs>
+  <rect id="paper" width="320" height="150" fill="#F6F1E7"/>
+  <g id="word" fill="#1B2330" transform="translate(24 30)">
+    <use id="piece-below" href="#letters" clip-path="url(#below-cut)"/>
+    <g id="piece-above" transform="rotate(-2.4 -10 76)">
+      <use href="#letters" clip-path="url(#above-cut)"/>
+    </g>
+  </g>
+</svg>

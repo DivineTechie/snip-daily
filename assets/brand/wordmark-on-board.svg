@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 100" role="img" aria-labelledby="wordmark-board-title">
+  <title id="wordmark-board-title">SNIP</title>
+  <defs>
+    <!-- the only gradient the identity allows: lamp light, and only inside a hole -->
+    <radialGradient id="lamp-glow" gradientUnits="userSpaceOnUse" cx="243" cy="31" r="15">
+      <stop offset=".3" stop-color="#FF9F1C" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FF9F1C" stop-opacity=".3"/>
+    </radialGradient>
+  </defs>
+  <!-- label paper on the board; a lamp shines through the hole in the P -->
+  <g id="letters" fill="#F6F1E7" fill-rule="evenodd">
+    <path id="letter-s" d="M0 1 66 0V24H20L66 60V100H0V76L46 75 0 40Z"/>
+    <path id="letter-n" d="M77 0H102L131 52V0H155V100H130L101 48V100H77Z"/>
+    <path id="letter-i" d="M168 0H193L191 100H166Z"/>
+    <path id="letter-p" d="M203 0H245L269 24V58L228 59V100H203ZM243 18 232 31 243 44 254 31Z"/>
+  </g>
+  <path id="offcut" fill="#E4553B" d="M270.4 13.5 292 24 281.5 45.6Z"/>
+  <g id="lamp">
+    <path id="lamp-halo" fill="url(#lamp-glow)" d="M243 18 232 31 243 44 254 31Z"/>
+    <path id="lamp-ring" fill="#FFD166" fill-rule="evenodd" d="M243 25a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM243 28.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/>
+  </g>
+</svg>

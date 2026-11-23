@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" role="img" aria-labelledby="wm-b-title">
+  <title id="wm-b-title">SNIP wordmark, direction B: one piece</title>
+  <!-- Runner-up. The word is stencilled out of a single accordion-folded strip,
+       so the name obeys the rule of the game: the flake stays in one piece.
+       Not chosen: it needs its own ground and the P loses its counter. -->
+  <rect id="board" width="360" height="160" fill="#1B2330"/>
+  <g id="strip" fill-rule="evenodd">
+    <path id="panel-s" fill="#F6F1E7" transform="translate(20 16) skewY(5.71)"
+          d="M0 0H80V120H0ZM15 23 65 22V40H30L65 68V98H15V80L50 79 15 53Z"/>
+    <path id="panel-n" fill="#E4DCCB" transform="translate(100 24) skewY(-5.71)"
+          d="M0 0H80V120H0ZM11 22H30L52 62V22H70V98H51L29 58V98H11Z"/>
+    <path id="panel-i" fill="#F6F1E7" transform="translate(180 16) skewY(5.71)"
+          d="M0 0H80V120H0ZM32 22H51L49 98H30Z"/>
+    <path id="panel-p" fill="#E4DCCB" transform="translate(260 24) skewY(-5.71)"
+          d="M0 0H62L80 18V120H0ZM16 22H47L65 40V66L35 67V98H16Z"/>
+  </g>
+  <g id="pins">
+    <circle cx="32" cy="29" r="5" fill="#101622"/>
+    <circle cx="30.4" cy="27.4" r="1.4" fill="#FFF" fill-opacity=".3"/>
+    <circle cx="326" cy="142" r="5" fill="#101622"/>
+    <circle cx="324.4" cy="140.4" r="1.4" fill="#FFF" fill-opacity=".3"/>
+  </g>
+</svg>

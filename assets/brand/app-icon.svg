@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="app-icon-title">
+  <title id="app-icon-title">SNIP</title>
+  <defs>
+    <radialGradient id="lamp-glow" gradientUnits="userSpaceOnUse" cx="-2" cy="2" r="88">
+      <stop offset=".25" stop-color="#FF9F1C" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FF9F1C" stop-opacity=".5"/>
+    </radialGradient>
+  </defs>
+  <rect id="board" width="512" height="512" fill="#1B2330"/>
+  <g id="table" transform="translate(246 266) rotate(-5)">
+    <path id="contact-shadow" fill="#0B0F17" fill-opacity=".55" transform="translate(0 7)" d="M-160 -160L82 -160L160 -82L160 160L-160 160Z"/>
+    <path id="sheet" fill="#F6F1E7" fill-rule="evenodd" d="M-160 -160L82 -160L160 -82L160 160L-160 160ZM60.2 -60.2L41.8 45.8L-64.2 64.2L-45.8 -41.8Z"/>
+    <path id="crease-shade" fill="#E4DCCB" fill-opacity=".7" d="M121 -121L160 -82L160 160L-160 160Z"/>
+    <path id="hole-glow" fill="url(#lamp-glow)" d="M60.2 -60.2L41.8 45.8L-64.2 64.2L-45.8 -41.8Z"/>
+    <path id="lamp" fill="#FFD166" fill-rule="evenodd" transform="translate(-2 2)" d="M-31 0a31 31 0 1 0 62 0a31 31 0 1 0 -62 0ZM-15.5 0a15.5 15.5 0 1 0 31 0a15.5 15.5 0 1 0 -31 0ZM-6.8 -38.4L0 -52L6.8 -38.4ZM23.2 -31.4L32.5 -32.5L31.4 -23.2ZM38.4 -6.8L52 0L38.4 6.8ZM31.4 23.2L32.5 32.5L23.2 31.4ZM6.8 38.4L0 52L-6.8 38.4ZM-23.2 31.4L-32.5 32.5L-31.4 23.2ZM-38.4 6.8L-52 0L-38.4 -6.8ZM-31.4 -23.2L-32.5 -32.5L-23.2 -31.4Z"/>
+    <g id="pin">
+      <circle id="pin-shadow" cx="-93.2" cy="110.6" r="22" fill="#1B2330" fill-opacity=".28"/>
+      <circle id="pin-head" cx="-98" cy="104" r="22" fill="#101622"/>
+      <circle id="pin-specular" cx="-105.5" cy="96.5" r="5.3" fill="#FFF" fill-opacity=".3"/>
+    </g>
+    <path id="offcut" fill="#E4553B" d="M128.7 -176.7L202 -150L175.3 -76.7Z"/>
+  </g>
+</svg>

@@ -1,0 +1,393 @@
+/* ==========================================================================
+   SNIP — design tokens and paper primitives
+   Source of truth: SNIP-design-spec.md §6. Colour values, the three typefaces
+   and the snipped corner are fixed. Do not add hues here.
+
+   CONTRAST (WCAG 2.x relative luminance, computed, 2 dp)
+   --------------------------------------------------------------------------
+   TEXT PAIRS IN USE (all >= 4.5:1)
+   foreground            background              ratio   use
+   --ink        1B2330   --label        F6F1E7   14.03   body text on tags, cards
+   --ink        1B2330   --label-shade  E4DCCB   11.58   text on dividers, disabled-on-paper rows
+   --ink-soft   585D63   --label        F6F1E7    5.90   secondary text on paper
+   --ink-soft   585D63   --label-shade  E4DCCB    4.87   secondary text on shade
+   --label      F6F1E7   --board        1B2330   14.03   body text on board
+   --label      F6F1E7   --board-raised 26303F   11.83   text on rails and board panels
+   --label-soft ACABA9   --board        1B2330    6.88   secondary text on board
+   --label-soft ACABA9   --board-raised 26303F    5.80   secondary text on rails
+   --pin        101622   --accent       E4553B    4.88   PRIMARY BUTTON LABEL (see note 1)
+   --pin        101622   --brass        C9A227    7.48   text on a brass chip
+   --pin        101622   --ok           3E8E6A    4.55   text on an ok chip
+   #FFFFFF               --warn         C2452D    5.02   text on a warn chip (white only)
+   --lamp-core  FFD166   --board        1B2330   10.95   lit counts, highlighted numerals on board
+   --lamp-core  FFD166   --board-raised 26303F    9.24   same, on rails
+   --brass      C9A227   --board        1B2330    6.53   snip tally, par numerals on board
+   --brass      C9A227   --board-raised 26303F    5.50   same, on rails
+   --ink        1B2330   sheet oat      EFE6D2   12.72   pencil notes written on a sheet
+   --ink        1B2330   sheet marigold F0B63A    8.62
+   --ink        1B2330   sheet sage     9DB89A    7.34
+   --ink        1B2330   sheet sky      8FC1DC    8.14
+   --ink        1B2330   sheet blush    F2B5B0    9.03
+   --ink        1B2330   sheet lilac    B9A7DD    7.25
+   --pin        101622   sheet poppy    E4553B    4.88   on Poppy use --pin, not --ink
+
+   FAILS 4.5:1 — NEVER SET TEXT IN THESE PAIRS
+   --ink        on --accent / sheet poppy         4.26   large display only (>= 24px); else --pin
+   --label      on --accent                       3.30   no light text on Poppy, ever
+   #FFFFFF      on --accent                       3.71
+   --accent     on --label                        3.30   Poppy is a fill, not a text colour
+   --accent     on --board                        4.26   shapes and >= 24px display only
+   --warn       on --label                        4.46   just short; shapes only, word it in --ink
+   --label      on --warn                         4.46   use #FFFFFF on warn
+   --warn       on --board                        3.15   shapes only
+   --ok         on --label                        3.53   shapes only
+   --ok         on --board                        3.97   shapes only
+   --ink        on --ok                           3.97   use --pin on ok
+   --brass      on --label                        2.15   NO brass on paper: tally in --ink there
+   --lamp-core  on --label                        1.28   lamp colours never touch paper
+   --lamp-halo  on --label                        1.82
+   --ink-soft   on any sheet but oat           3.05-3.80 no soft text on coloured sheets
+
+   NON-TEXT (needs >= 3:1 against its neighbour)
+   every sheet colour on --board          4.26 (poppy) to 12.72 (oat)   pass
+   --pin head on every sheet colour       4.88 (poppy) to 14.59 (oat)   pass
+   --ok   on --board 3.97, on --board-raised 3.35                        pass, shapes
+   --warn on --board 3.15                                                pass, shapes
+   --warn on --board-raised 2.65                                         FAIL: no warn marks on rails
+   --ok / --warn on any coloured sheet    1.07 to 2.87                   FAIL: state marks sit on the
+                                                                         board or on a label tag,
+                                                                         never straight on a sheet
+   --lamp-core on any sheet               1.16 to 2.57                   FAIL: a lamp is only ever
+                                                                         seen through a hole (on
+                                                                         board). A covered lamp is
+                                                                         drawn as an --ink ring.
+   --board-raised on --board              1.19                           decorative separation only;
+                                                                         never the sole cue
+   focus ring: --lamp-core on board 10.95, --ink on label 14.03          pass
+
+   Note 1. No token reaches 4.5:1 on Poppy except --pin. The primary button
+   label is therefore --pin on --accent, and the pressed state must not darken
+   the face (ink would fall to 3.4:1). Pressed is a shape change instead.
+   ========================================================================== */
+
+:root {
+  /* ---- colour: fixed by spec ------------------------------------------- */
+  --board:        #1B2330;
+  --board-raised: #26303F;
+  --ink:          #1B2330;
+  --label:        #F6F1E7;
+  --label-shade:  #E4DCCB;
+  --lamp-core:    #FFD166;
+  --lamp-halo:    #FF9F1C;
+  --pin:          #101622;
+  --pin-specular: rgb(255 255 255 / .3);
+  --accent:       #E4553B;
+  --brass:        #C9A227;
+  --ok:           #3E8E6A;
+  --warn:         #C2452D;
+
+  /* ---- colour: derived (flat mixes of the above, no new hue) ----------- */
+  --ink-soft:   #585D63;  /* --ink at 72% over --label   */
+  --label-soft: #ACABA9;  /* --label at 66% over --board */
+
+  /* ---- daily sheets (spec order; Mon to Sun is assumed from that order) - */
+  --sheet-oat:      #EFE6D2;
+  --sheet-marigold: #F0B63A;
+  --sheet-poppy:    #E4553B;
+  --sheet-sage:     #9DB89A;
+  --sheet-sky:      #8FC1DC;
+  --sheet-blush:    #F2B5B0;
+  --sheet-lilac:    #B9A7DD;
+  --sheet:          var(--sheet-oat);
+  --on-sheet:       var(--ink);
+
+  /* ---- type ------------------------------------------------------------ */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-ui:      "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  --font-note:    "Caveat", "Bradley Hand", "Segoe Print", cursive;
+
+  /* fluid between a 288px and an 880px wide surface, clamped at both ends */
+  --fs-numeral: clamp(40px, calc(24.43px + 5.405vw), 72px);  /* score, "No. 41" hero   */
+  --fs-display: clamp(28px, calc(20.22px + 2.703vw), 44px);  /* screen titles          */
+  --fs-title:   clamp(20px, calc(16.11px + 1.351vw), 28px);  /* card titles            */
+  --fs-lead:    clamp(17px, calc(15.54px + 0.507vw), 20px);  /* one-line description   */
+  --fs-body:    clamp(15px, calc(14.03px + 0.338vw), 17px);  /* UI and body            */
+  --fs-small:   clamp(13px, calc(12.51px + 0.169vw), 14px);  /* stats, attribution     */
+  --fs-micro:   12px;                                        /* caps tags only         */
+  --fs-note:    clamp(18px, calc(15.08px + 1.014vw), 24px);  /* Caveat; never below 18 */
+
+  --lh-tight: 1.05;
+  --lh-snug:  1.25;
+  --lh-body:  1.45;
+  --track-caps: .08em;
+
+  /* ---- space (4px base) ------------------------------------------------ */
+  --s-1: 2px;
+  --s-2: 4px;
+  --s-3: 8px;
+  --s-4: 12px;
+  --s-5: 16px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 48px;
+  --gutter: clamp(12px, 4vw, 24px);
+
+  /* ---- shape ----------------------------------------------------------- */
+  --radius: 0;            /* paper has no rounded corners. Ever.                */
+  --snip-sm: 6px;         /* tags                                               */
+  --snip:    10px;        /* buttons, default                                   */
+  --snip-lg: 16px;        /* cards                                              */
+  --snip-press: 4px;      /* how much deeper the cut bites while pressed        */
+  /* one corner, always the top right */
+  --snip-path: polygon(0 0, calc(100% - var(--snip)) 0, 100% var(--snip), 100% 100%, 0 100%);
+
+  /* ---- shadow: contact only -------------------------------------------- */
+  /* drop-shadow filters, because clip-path discards box-shadow.
+     Nothing floats: max offset 2px, max blur 2px.                             */
+  --contact-board: drop-shadow(0 1px 0 rgb(8 12 20 / .55)) drop-shadow(0 2px 2px rgb(8 12 20 / .35));
+  --contact-paper: drop-shadow(0 1px 0 rgb(27 35 48 / .16)) drop-shadow(0 1px 1.5px rgb(27 35 48 / .14));
+  --contact: var(--contact-board);
+  --edge: inset 0 -2px 0 rgb(16 22 34 / .14);   /* paper thickness on a face  */
+
+  /* ---- interaction ----------------------------------------------------- */
+  --tap: 44px;
+  --ring-w: 2.5px;
+  --ring-gap: 2.5px;
+  --focus-ring: var(--lamp-core);   /* on board. On paper it flips to --ink.   */
+  --disabled-face: var(--board-raised);
+  --disabled-on:   var(--label-soft);
+
+  --ease-paper: cubic-bezier(.2, .7, .2, 1);
+  --t-press: 90ms;
+}
+
+/* ---- grounds ------------------------------------------------------------ */
+.on-board {
+  background: var(--board);
+  color: var(--label);
+  --contact: var(--contact-board);
+  --focus-ring: var(--lamp-core);
+  --disabled-face: var(--board-raised);
+  --disabled-on: var(--label-soft);
+}
+/* Paper context. For a card it starts at the card's children: the card itself
+   still lies on the board, so its own shadow and focus ring stay board-side.  */
+.on-paper,
+.card:not(.card--board) > * {
+  --contact: var(--contact-paper);
+  --focus-ring: var(--ink);
+  --disabled-face: var(--label-shade);
+  --disabled-on: var(--ink-soft);
+}
+.on-paper { background: var(--label); color: var(--ink); }
+
+/* ---- sheets -------------------------------------------------------------- */
+[data-sheet="oat"]      { --sheet: var(--sheet-oat); }
+[data-sheet="marigold"] { --sheet: var(--sheet-marigold); }
+[data-sheet="poppy"]    { --sheet: var(--sheet-poppy); --on-sheet: var(--pin); }
+[data-sheet="sage"]     { --sheet: var(--sheet-sage); }
+[data-sheet="sky"]      { --sheet: var(--sheet-sky); }
+[data-sheet="blush"]    { --sheet: var(--sheet-blush); }
+[data-sheet="lilac"]    { --sheet: var(--sheet-lilac); }
+
+/* ---- type roles ---------------------------------------------------------- */
+.t-numeral, .t-display, .t-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.01em;
+}
+.t-numeral { font-size: var(--fs-numeral); font-weight: 600; line-height: var(--lh-tight); }
+.t-display { font-size: var(--fs-display); font-weight: 600; line-height: var(--lh-tight); }
+.t-title   { font-size: var(--fs-title);   font-weight: 600; line-height: var(--lh-snug); }
+.t-lead    { font: 400 var(--fs-lead)/var(--lh-snug) var(--font-ui); }
+.t-body    { font: 400 var(--fs-body)/var(--lh-body) var(--font-ui); }
+.t-small   { font: 400 var(--fs-small)/var(--lh-body) var(--font-ui); }
+.t-caps    { font: 700 var(--fs-micro)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; }
+.t-note    { font: 500 var(--fs-note)/1.1 var(--font-note); }
+.t-tabular { font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---- the snipped corner -------------------------------------------------- */
+/* Utility: clips the element itself. Use on images, swatches, static tags.
+   It also clips outlines and shadows, so interactive things use .paper.      */
+.snipped { clip-path: var(--snip-path); border-radius: var(--radius); }
+
+/* Primitive: the paper face is a clipped ::before, so the element can still
+   cast a contact shadow and carry a focus ring that follows the cut.         */
+.paper,
+.tag,
+.btn,
+.card {
+  --face: var(--label);
+  --on-face: var(--ink);
+  position: relative;
+  isolation: isolate;
+  color: var(--on-face);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  filter: var(--contact);
+}
+.paper::before,
+.tag::before,
+.btn::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--face);
+  box-shadow: var(--edge);
+  clip-path: var(--snip-path);
+}
+
+/* ---- tag ----------------------------------------------------------------- */
+.tag {
+  --snip: var(--snip-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 24px;
+  padding: 3px 12px 4px 8px;
+  font: 700 var(--fs-micro)/1.2 var(--font-ui);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag--board { --face: var(--board-raised); --on-face: var(--label); --edge: none; }
+.tag--sheet { --face: var(--sheet); --on-face: var(--on-sheet); }
+.tag--brass { --face: var(--brass); --on-face: var(--pin); }
+.tag--ok    { --face: var(--ok);    --on-face: var(--pin); }
+.tag--warn  { --face: var(--warn);  --on-face: #FFFFFF; }
+.tag--note  { font: 500 18px/1 var(--font-note); letter-spacing: 0; text-transform: none; padding-block: 2px 3px; }
+
+/* ---- button -------------------------------------------------------------- */
+.btn {
+  --face: var(--accent);
+  --on-face: var(--pin);
+  --edge: inset 0 -2px 0 rgb(16 22 34 / .2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--s-6) 1px var(--s-5);
+  font: 700 var(--fs-body)/1 var(--font-ui);
+  letter-spacing: .01em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--t-press) var(--ease-paper);
+}
+.btn--paper { --face: var(--label); --on-face: var(--ink); --edge: inset 0 -2px 0 var(--label-shade); }
+.btn--quiet { --face: var(--board-raised); --on-face: var(--label); --edge: none; }
+.btn--icon  { padding: 0; width: var(--tap); }
+.btn > svg  { width: 20px; height: 20px; flex: none; }
+
+/* pressed: the sheet is pushed flat (shadow closes) and the cut bites deeper.
+   The face colour does not change, so the label keeps its contrast.          */
+.btn:active,
+.btn.is-pressed {
+  --snip: calc(10px + var(--snip-press));
+  --edge: none;
+  transform: translateY(1px);
+  filter: none;
+}
+
+/* disabled: an offcut-coloured blank, no shadow, hatched so it is not colour alone */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.btn.is-disabled {
+  --face: var(--disabled-face);
+  --on-face: var(--disabled-on);
+  --edge: none;
+  filter: none;
+  cursor: default;
+  pointer-events: none;
+}
+.btn:disabled::before,
+.btn[aria-disabled="true"]::before,
+.btn.is-disabled::before {
+  background:
+    repeating-linear-gradient(135deg, rgb(127 127 127 / .16) 0 1px, transparent 1px 6px),
+    var(--face);
+}
+
+/* ---- card ---------------------------------------------------------------- */
+.card {
+  --snip: var(--snip-lg);
+  display: block;
+  padding: var(--s-5);
+}
+.card--board { --face: var(--board-raised); --on-face: var(--label); --edge: none; }
+.card--sheet { --face: var(--sheet); --on-face: var(--on-sheet); }
+a.card, button.card { cursor: pointer; text-align: left; }
+a.card:active, button.card:active, .card.is-pressed {
+  --snip: calc(var(--snip-lg) + var(--snip-press));
+  transform: translateY(1px);
+  filter: none;
+}
+.card.is-disabled, .card[aria-disabled="true"] {
+  --face: var(--disabled-face);
+  --on-face: var(--disabled-on);
+  --edge: none;
+  filter: none;
+  pointer-events: none;
+}
+
+/* ---- focus --------------------------------------------------------------- */
+/* A ring that follows the cut corner. 0.586 = 2 - sqrt(2): how much a 45 degree
+   cut grows per pixel of parallel offset.                                     */
+.paper:focus-visible,
+.tag:focus-visible,
+.btn:focus-visible,
+.card:focus-visible,
+.is-focus {
+  outline: 2px solid transparent;   /* kept for forced-colors mode */
+  outline-offset: var(--ring-gap);
+}
+.paper:focus-visible::after,
+.tag:focus-visible::after,
+.btn:focus-visible::after,
+.card:focus-visible::after,
+.is-focus::after {
+  --o: calc(var(--ring-gap) + var(--ring-w));
+  --so: calc(var(--snip) + 0.586 * var(--o));
+  --si: calc(var(--snip) + 0.586 * var(--ring-gap));
+  --w: var(--ring-w);
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--o));
+  z-index: -2;
+  background: var(--focus-ring);
+  clip-path: polygon(evenodd,
+    0 0, calc(100% - var(--so)) 0, 100% var(--so), 100% 100%, 0 100%, 0 0,
+    var(--w) var(--w),
+    calc(100% - var(--w) - var(--si)) var(--w),
+    calc(100% - var(--w)) calc(var(--w) + var(--si)),
+    calc(100% - var(--w)) calc(100% - var(--w)),
+    var(--w) calc(100% - var(--w)),
+    var(--w) var(--w));
+}
+/* plain controls that are not paper (links in text, canvas wrapper) */
+.focusable:focus-visible {
+  outline: var(--ring-w) solid var(--focus-ring);
+  outline-offset: var(--ring-gap);
+}
+
+/* ---- icons --------------------------------------------------------------- */
+/* assets/icons/*.svg are 24-unit, single colour, fill: currentColor.         */
+.icon    { width: 24px; height: 24px; flex: none; fill: currentColor; }
+.icon-16 { width: 16px; height: 16px; }
+.icon-48 { width: 48px; height: 48px; }
+/* any icon that is the only content of a control gets a 44px hit area */
+.hit { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); }
+
+/* ---- motion preference --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card { transition: none; }
+  .btn:active, .btn.is-pressed, .card.is-pressed { transform: none; }
+}

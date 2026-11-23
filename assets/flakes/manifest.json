@@ -1,0 +1,1047 @@
+{
+  "generatedBy": "assets/materials/export-flakes.mjs",
+  "size": 800,
+  "units": "sheet units: origin at centre, y down, sheet spans [-1,1]",
+  "flakes": [
+    {
+      "file": "01-oat-half-lantern.svg",
+      "name": "oat-half-lantern",
+      "fold": "half",
+      "sheet": "oat",
+      "sheetColour": "#EFE6D2",
+      "seed": 11,
+      "snips": [
+        [
+          "g0_-1",
+          "g1_0"
+        ],
+        [
+          "g1_0",
+          "g0_1"
+        ],
+        [
+          "g0_-3",
+          "g2_-2"
+        ],
+        [
+          "g2_-2",
+          "g0_-2"
+        ],
+        [
+          "g0_3",
+          "g2_2"
+        ],
+        [
+          "g2_2",
+          "g0_2"
+        ],
+        [
+          "g4_-2",
+          "g2_-4"
+        ],
+        [
+          "g4_2",
+          "g2_4"
+        ],
+        [
+          "g4_-1",
+          "g3_0"
+        ],
+        [
+          "g3_0",
+          "g4_1"
+        ]
+      ],
+      "lamps": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -0.5833
+        ],
+        [
+          0,
+          0.5833
+        ]
+      ],
+      "pins": [
+        [
+          -0.583,
+          -0.649
+        ],
+        [
+          -0.883,
+          0.311
+        ],
+        [
+          0.857,
+          -0.289
+        ]
+      ],
+      "maker": "u/sample_maker_01",
+      "bytes": 23481
+    },
+    {
+      "file": "02-oat-sixth-daisy.svg",
+      "name": "oat-sixth-daisy",
+      "fold": "sixth",
+      "sheet": "oat",
+      "sheetColour": "#EFE6D2",
+      "seed": 12,
+      "snips": [
+        [
+          "p2_1",
+          "p4_1"
+        ],
+        [
+          "p4_1",
+          "p4_3"
+        ],
+        [
+          "p4_3",
+          "p2_1"
+        ],
+        [
+          "p5_0",
+          "p6_1"
+        ],
+        [
+          "p5_5",
+          "p6_5"
+        ],
+        [
+          "p1_0",
+          "p1_1"
+        ]
+      ],
+      "lamps": [
+        [
+          -0.468,
+          -0.2702
+        ],
+        [
+          0.468,
+          0.2702
+        ],
+        [
+          0.468,
+          -0.2702
+        ],
+        [
+          -0.468,
+          0.2702
+        ]
+      ],
+      "pins": [
+        [
+          0.737,
+          0.431
+        ],
+        [
+          0.017,
+          -0.889
+        ],
+        [
+          0.017,
+          0.851
+        ]
+      ],
+      "maker": "u/sample_maker_02",
+      "bytes": 37699
+    },
+    {
+      "file": "03-marigold-quarter-window.svg",
+      "name": "marigold-quarter-window",
+      "fold": "quarter",
+      "sheet": "marigold",
+      "sheetColour": "#F0B63A",
+      "seed": 21,
+      "snips": [
+        [
+          "g1_0",
+          "g0_1"
+        ],
+        [
+          "g2_0",
+          "g3_1"
+        ],
+        [
+          "g3_1",
+          "g3_0"
+        ],
+        [
+          "g0_2",
+          "g1_3"
+        ],
+        [
+          "g1_3",
+          "g0_3"
+        ],
+        [
+          "g2_2",
+          "g3_2"
+        ],
+        [
+          "g3_2",
+          "g2_3"
+        ],
+        [
+          "g2_3",
+          "g2_2"
+        ],
+        [
+          "g4_3",
+          "g3_4"
+        ]
+      ],
+      "lamps": [
+        [
+          0,
+          0
+        ],
+        [
+          -0.6667,
+          0
+        ],
+        [
+          0,
+          -0.6667
+        ],
+        [
+          0.6667,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          -0.163,
+          -0.229
+        ],
+        [
+          -0.343,
+          0.851
+        ],
+        [
+          0.557,
+          0.851
+        ]
+      ],
+      "maker": "u/sample_maker_03",
+      "bytes": 29459
+    },
+    {
+      "file": "04-marigold-twelfth-gear.svg",
+      "name": "marigold-twelfth-gear",
+      "fold": "twelfth",
+      "sheet": "marigold",
+      "sheetColour": "#F0B63A",
+      "seed": 22,
+      "snips": [
+        [
+          "p3_1",
+          "p5_1"
+        ],
+        [
+          "p5_1",
+          "p5_2"
+        ],
+        [
+          "p5_2",
+          "p3_1"
+        ],
+        [
+          "p2_0",
+          "p2_1"
+        ],
+        [
+          "p5_0",
+          "p6_1"
+        ],
+        [
+          "p5_3",
+          "p6_2"
+        ]
+      ],
+      "lamps": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          0.017,
+          -0.589
+        ],
+        [
+          -0.643,
+          0.371
+        ],
+        [
+          0.737,
+          -0.049
+        ]
+      ],
+      "maker": "u/sample_maker_04",
+      "bytes": 39220
+    },
+    {
+      "file": "05-poppy-eighth-compass.svg",
+      "name": "poppy-eighth-compass",
+      "fold": "eighth",
+      "sheet": "poppy",
+      "sheetColour": "#E4553B",
+      "seed": 31,
+      "snips": [
+        [
+          "g1_0",
+          "g1_1"
+        ],
+        [
+          "g2_0",
+          "g3_1"
+        ],
+        [
+          "g3_1",
+          "g4_0"
+        ],
+        [
+          "g3_3",
+          "g5_3"
+        ],
+        [
+          "g5_3",
+          "g5_5"
+        ]
+      ],
+      "lamps": [
+        [
+          0.6667,
+          -0.6667
+        ],
+        [
+          -0.6667,
+          0.6667
+        ],
+        [
+          -0.6667,
+          -0.6667
+        ],
+        [
+          0.6667,
+          0.6667
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          0.257,
+          0.071
+        ],
+        [
+          -0.883,
+          0.011
+        ],
+        [
+          0.017,
+          -0.889
+        ],
+        [
+          0.017,
+          0.851
+        ]
+      ],
+      "maker": "u/sample_maker_05",
+      "bytes": 37106
+    },
+    {
+      "file": "06-poppy-half-mask.svg",
+      "name": "poppy-half-mask",
+      "fold": "half",
+      "sheet": "poppy",
+      "sheetColour": "#E4553B",
+      "seed": 32,
+      "snips": [
+        [
+          "g4_-1",
+          "g1_-4"
+        ],
+        [
+          "g4_2",
+          "g2_4"
+        ],
+        [
+          "g1_-1",
+          "g3_-1"
+        ],
+        [
+          "g3_-1",
+          "g2_0"
+        ],
+        [
+          "g2_0",
+          "g1_-1"
+        ],
+        [
+          "g0_0",
+          "g1_1"
+        ],
+        [
+          "g1_1",
+          "g0_2"
+        ],
+        [
+          "g0_3",
+          "g1_4"
+        ]
+      ],
+      "lamps": [
+        [
+          0,
+          0.25
+        ],
+        [
+          -0.5,
+          -0.1667
+        ],
+        [
+          0.5,
+          -0.1667
+        ]
+      ],
+      "pins": [
+        [
+          -0.583,
+          0.371
+        ],
+        [
+          0.017,
+          -0.889
+        ],
+        [
+          0.737,
+          0.611
+        ]
+      ],
+      "maker": "u/sample_maker_06",
+      "bytes": 22937
+    },
+    {
+      "file": "07-sage-eighth-tile.svg",
+      "name": "sage-eighth-tile",
+      "fold": "eighth",
+      "sheet": "sage",
+      "sheetColour": "#9DB89A",
+      "seed": 41,
+      "snips": [
+        [
+          "g5_5",
+          "g6_4"
+        ],
+        [
+          "g5_0",
+          "g6_1"
+        ],
+        [
+          "g2_1",
+          "g4_1"
+        ],
+        [
+          "g4_1",
+          "g4_3"
+        ],
+        [
+          "g4_3",
+          "g2_1"
+        ],
+        [
+          "g1_0",
+          "g1_1"
+        ]
+      ],
+      "lamps": [
+        [
+          -0.2778,
+          -0.5556
+        ],
+        [
+          0.2778,
+          0.5556
+        ],
+        [
+          0.5556,
+          -0.2778
+        ],
+        [
+          -0.5556,
+          0.2778
+        ]
+      ],
+      "pins": [
+        [
+          -0.103,
+          0.731
+        ],
+        [
+          0.317,
+          -0.889
+        ],
+        [
+          -0.883,
+          -0.289
+        ],
+        [
+          0.857,
+          0.311
+        ]
+      ],
+      "maker": "u/sample_maker_07",
+      "bytes": 35711
+    },
+    {
+      "file": "08-sage-sixth-fern.svg",
+      "name": "sage-sixth-fern",
+      "fold": "sixth",
+      "sheet": "sage",
+      "sheetColour": "#9DB89A",
+      "seed": 42,
+      "snips": [
+        [
+          "p1_0",
+          "p1_1"
+        ],
+        [
+          "p2_0",
+          "p3_1"
+        ],
+        [
+          "p3_1",
+          "p4_0"
+        ],
+        [
+          "p2_2",
+          "p3_2"
+        ],
+        [
+          "p3_2",
+          "p4_4"
+        ],
+        [
+          "p6_2",
+          "p4_2"
+        ],
+        [
+          "p4_2",
+          "p6_4"
+        ]
+      ],
+      "lamps": [
+        [
+          -0.245,
+          0.4243
+        ],
+        [
+          0.245,
+          -0.4243
+        ],
+        [
+          -0.245,
+          -0.4243
+        ],
+        [
+          0.245,
+          0.4243
+        ]
+      ],
+      "pins": [
+        [
+          0.797,
+          -0.049
+        ],
+        [
+          -0.883,
+          0.011
+        ],
+        [
+          0.617,
+          -0.649
+        ]
+      ],
+      "maker": "u/sample_maker_08",
+      "bytes": 38489
+    },
+    {
+      "file": "09-sky-quarter-kite.svg",
+      "name": "sky-quarter-kite",
+      "fold": "quarter",
+      "sheet": "sky",
+      "sheetColour": "#8FC1DC",
+      "seed": 51,
+      "snips": [
+        [
+          "g4_2",
+          "g2_4"
+        ],
+        [
+          "g1_0",
+          "g2_1"
+        ],
+        [
+          "g2_1",
+          "g3_0"
+        ],
+        [
+          "g0_1",
+          "g1_2"
+        ],
+        [
+          "g1_2",
+          "g0_3"
+        ],
+        [
+          "g2_2",
+          "g3_2"
+        ],
+        [
+          "g3_2",
+          "g2_3"
+        ],
+        [
+          "g2_3",
+          "g2_2"
+        ]
+      ],
+      "lamps": [
+        [
+          0.5,
+          0
+        ],
+        [
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5
+        ],
+        [
+          0,
+          0.5
+        ]
+      ],
+      "pins": [
+        [
+          -0.283,
+          -0.709
+        ],
+        [
+          0.497,
+          0.851
+        ],
+        [
+          -0.883,
+          -0.469
+        ]
+      ],
+      "maker": "u/sample_maker_09",
+      "bytes": 29198
+    },
+    {
+      "file": "10-sky-twelfth-rosette.svg",
+      "name": "sky-twelfth-rosette",
+      "fold": "twelfth",
+      "sheet": "sky",
+      "sheetColour": "#8FC1DC",
+      "seed": 52,
+      "snips": [
+        [
+          "p1_0",
+          "p1_1"
+        ],
+        [
+          "p2_0",
+          "p3_1"
+        ],
+        [
+          "p3_1",
+          "p4_0"
+        ],
+        [
+          "p4_2",
+          "p5_2"
+        ],
+        [
+          "p5_2",
+          "p6_3"
+        ],
+        [
+          "p5_0",
+          "p6_1"
+        ]
+      ],
+      "lamps": [
+        [
+          0.718,
+          -0.4146
+        ],
+        [
+          -0.718,
+          0.4146
+        ],
+        [
+          -0.2472,
+          -0.4281
+        ],
+        [
+          0.2472,
+          0.4281
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          0.377,
+          -0.229
+        ],
+        [
+          0.857,
+          0.191
+        ],
+        [
+          0.257,
+          -0.829
+        ]
+      ],
+      "maker": "u/sample_maker_10",
+      "bytes": 49755
+    },
+    {
+      "file": "11-blush-eighth-star.svg",
+      "name": "blush-eighth-star",
+      "fold": "eighth",
+      "sheet": "blush",
+      "sheetColour": "#F2B5B0",
+      "seed": 61,
+      "snips": [
+        [
+          "g6_2",
+          "g3_3"
+        ],
+        [
+          "g3_0",
+          "g4_1"
+        ],
+        [
+          "g4_1",
+          "g5_0"
+        ],
+        [
+          "g1_1",
+          "g2_1"
+        ],
+        [
+          "g2_1",
+          "g2_2"
+        ],
+        [
+          "g5_1",
+          "g4_2"
+        ]
+      ],
+      "lamps": [
+        [
+          0,
+          -0.6667
+        ],
+        [
+          0,
+          0.6667
+        ],
+        [
+          -0.6667,
+          0
+        ],
+        [
+          0.6667,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          0.017,
+          -0.409
+        ],
+        [
+          0.077,
+          0.131
+        ],
+        [
+          0.437,
+          0.431
+        ]
+      ],
+      "maker": "u/sample_maker_11",
+      "bytes": 34355
+    },
+    {
+      "file": "12-blush-twelfth-sunburst.svg",
+      "name": "blush-twelfth-sunburst",
+      "fold": "twelfth",
+      "sheet": "blush",
+      "sheetColour": "#F2B5B0",
+      "seed": 62,
+      "snips": [
+        [
+          "p6_1",
+          "p3_2"
+        ],
+        [
+          "p2_0",
+          "p3_1"
+        ],
+        [
+          "p3_1",
+          "p4_0"
+        ],
+        [
+          "p1_0",
+          "p1_1"
+        ]
+      ],
+      "lamps": [
+        [
+          0.2472,
+          -0.4281
+        ],
+        [
+          -0.2472,
+          0.4281
+        ],
+        [
+          -0.2472,
+          -0.4281
+        ],
+        [
+          0.2472,
+          0.4281
+        ]
+      ],
+      "pins": [
+        [
+          0.197,
+          -0.169
+        ],
+        [
+          -0.883,
+          0.011
+        ],
+        [
+          0.857,
+          0.071
+        ]
+      ],
+      "maker": "u/sample_maker_12",
+      "bytes": 42440
+    },
+    {
+      "file": "13-lilac-sixth-trefoil.svg",
+      "name": "lilac-sixth-trefoil",
+      "fold": "sixth",
+      "sheet": "lilac",
+      "sheetColour": "#B9A7DD",
+      "seed": 71,
+      "snips": [
+        [
+          "p6_1",
+          "p4_4"
+        ],
+        [
+          "p3_0",
+          "p4_1"
+        ],
+        [
+          "p4_1",
+          "p5_0"
+        ],
+        [
+          "p1_0",
+          "p1_1"
+        ],
+        [
+          "p2_2",
+          "p3_2"
+        ],
+        [
+          "p3_2",
+          "p3_3"
+        ]
+      ],
+      "lamps": [
+        [
+          -0.3295,
+          -0.5708
+        ],
+        [
+          -0.3295,
+          0.5708
+        ],
+        [
+          0.6591,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          0.617,
+          -0.289
+        ],
+        [
+          0.077,
+          0.611
+        ],
+        [
+          0.077,
+          -0.589
+        ]
+      ],
+      "maker": "u/sample_maker_13",
+      "bytes": 34154
+    },
+    {
+      "file": "14-lilac-quarter-scallop.svg",
+      "name": "lilac-quarter-scallop",
+      "fold": "quarter",
+      "sheet": "lilac",
+      "sheetColour": "#B9A7DD",
+      "seed": 72,
+      "snips": [
+        [
+          "g4_1",
+          "g3_2"
+        ],
+        [
+          "g3_2",
+          "g4_3"
+        ],
+        [
+          "g1_4",
+          "g2_3"
+        ],
+        [
+          "g2_3",
+          "g3_4"
+        ],
+        [
+          "g2_0",
+          "g0_2"
+        ],
+        [
+          "g3_1",
+          "g2_1"
+        ]
+      ],
+      "lamps": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pins": [
+        [
+          -0.823,
+          0.791
+        ],
+        [
+          -0.883,
+          -0.889
+        ],
+        [
+          0.857,
+          -0.889
+        ],
+        [
+          0.857,
+          0.851
+        ]
+      ],
+      "maker": "u/sample_maker_14",
+      "bytes": 24107
+    }
+  ],
+  "wedges": [
+    {
+      "file": "wedge-1-half.svg",
+      "fold": "half",
+      "layers": 2,
+      "from": "oat-half-lantern",
+      "bytes": 18609
+    },
+    {
+      "file": "wedge-2-quarter.svg",
+      "fold": "quarter",
+      "layers": 4,
+      "from": "marigold-quarter-window",
+      "bytes": 19682
+    },
+    {
+      "file": "wedge-3-eighth.svg",
+      "fold": "eighth",
+      "layers": 8,
+      "from": "poppy-eighth-compass",
+      "bytes": 20066
+    },
+    {
+      "file": "wedge-4-sixth.svg",
+      "fold": "sixth",
+      "layers": 6,
+      "from": "oat-sixth-daisy",
+      "bytes": 18020
+    },
+    {
+      "file": "wedge-5-twelfth.svg",
+      "fold": "twelfth",
+      "layers": 12,
+      "from": "marigold-twelfth-gear",
+      "bytes": 17812
+    }
+  ],
+  "contactSheet": {
+    "file": "contact-sheet.svg",
+    "bytes": 406570
+  },
+  "tokens": {
+    "board": "#1B2330",
+    "boardRaised": "#26303F",
+    "ink": "#1B2330",
+    "label": "#F6F1E7",
+    "labelShade": "#E4DCCB",
+    "lampCore": "#FFD166",
+    "lampHalo": "#FF9F1C",
+    "pin": "#101622",
+    "accent": "#E4553B",
+    "brass": "#C9A227",
+    "ok": "#3E8E6A",
+    "warn": "#C2452D"
+  },
+  "sheets": {
+    "oat": "#EFE6D2",
+    "marigold": "#F0B63A",
+    "poppy": "#E4553B",
+    "sage": "#9DB89A",
+    "sky": "#8FC1DC",
+    "blush": "#F2B5B0",
+    "lilac": "#B9A7DD"
+  }
+}

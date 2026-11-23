@@ -1,0 +1,10 @@
+{
+  "name": "snip-materials",
+  "private": true,
+  "type": "module",
+  "description": "SNIP paper geometry + cut-paper renderer. No dependencies.",
+  "scripts": {
+    "test": "node flake-geometry.js --test",
+    "export": "node export-flakes.mjs"
+  }
+}

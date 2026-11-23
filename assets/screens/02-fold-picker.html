@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP · 02 Fold picker</title>
+<!-- Preview only: the shipped post bundles these three families as woff2 (see ../brand/README.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <img class="bar__mark" src="../brand/wordmark-on-board.svg" alt="SNIP">
+    <div class="bar__side">
+      <span class="tag tag--sheet">No. 41 · Thursday</span>
+      <button class="iconbtn" aria-label="Sound is on. Turn it off"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9H6.5L11.5 4.5V19.5L6.5 15H2.5ZM15.79 8.4A5.6 5.6 0 0 1 15.79 15.6L14.18 14.25A3.5 3.5 0 0 0 14.18 9.75ZM18.78 5.44A9.8 9.8 0 0 1 18.78 18.56L17.22 17.15A7.7 7.7 0 0 0 17.22 6.85Z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="lede">
+    <h1 class="t-display">Pick a fold.</h1>
+    <p class="t-body soft">One snip goes through every layer. You get three sheets. The fold is yours to change until the first snip.</p>
+  </section>
+
+  <!-- the board, read before any scissors: lamps under the sheet, pins through it -->
+  <figure class="sheetview">
+    <img src="art/today-sheet.svg" alt="Today's sage sheet, uncut. Five lamps lie under it, drawn as ink rings. Four pins go through it.">
+    <figcaption>
+      <ul class="legend">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/></svg> 5 lamps want holes</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5.4 11a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM7.7 8.7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"/><path opacity=".45" d="M9.39 17.5A5.6 5.6 0 0 0 17.61 9.89A6.7 6.7 0 0 1 9.39 17.5Z"/></svg> 4 pins want paper</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <div class="folds">
+      <button class="card fold" aria-label="Fold in half, 2 layers">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.75 3L21 3L21 21L12.75 21L12.75 12Z"/><path opacity=".35" d="M3 3L11.25 3L11.25 21L3 21Z"/></svg>
+        <span class="fold__count"><span class="num">2</span> layers</span>
+        <span class="t-caps fold__name">Half</span>
+      </button>
+      <button class="card fold" aria-label="Fold in quarters, 4 layers">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.75 3L21 3L21 11.25L12.75 11.25Z"/><path opacity=".35" d="M21 12.75L21 21L12.75 21L12.75 12.75ZM11.25 12.75L11.25 21L3 21L3 12.75ZM3 3L11.25 3L11.25 11.25L3 11.25Z"/></svg>
+        <span class="fold__count"><span class="num">4</span> layers</span>
+        <span class="t-caps fold__name">Quarter</span>
+      </button>
+      <button class="card fold" aria-label="Fold in eighths, 8 layers">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.7 3L20.01 3L12.7 10.31Z"/><path opacity=".35" d="M21 3.99L21 11.3L13.69 11.3ZM21 12.7L21 20.01L13.69 12.7ZM20.01 21L12.7 21L12.7 13.69ZM11.3 13.69L11.3 21L3.99 21ZM10.31 12.7L3 20.01L3 12.7ZM10.31 11.3L3 11.3L3 3.99ZM3.99 3L11.3 3L11.3 10.31Z"/></svg>
+        <span class="fold__count"><span class="num">8</span> layers</span>
+        <span class="t-caps fold__name">Eighth</span>
+      </button>
+  </div>
+</main>
+</body>
+</html>

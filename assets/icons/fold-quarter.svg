@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <title>Fold in quarters: two mirrors</title>
+  <path d="M12.75 3L21 3L21 11.25L12.75 11.25Z"/>
+  <path opacity=".35" d="M21 12.75L21 21L12.75 21L12.75 12.75ZM11.25 12.75L11.25 21L3 21L3 12.75ZM3 3L11.25 3L11.25 11.25L3 11.25Z"/>
+</svg>

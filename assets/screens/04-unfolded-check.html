@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP · 04 Unfolded check</title>
+<!-- Preview only: the shipped post bundles these three families as woff2 (see ../brand/README.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <img class="bar__mark" src="../brand/wordmark-on-board.svg" alt="SNIP">
+    <div class="bar__side">
+      <p class="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9H12L15 12V21H3ZM6 6H15L18 9V18H16V11.59L12.41 8H6ZM9 3H18L21 6V15H19V8.59L15.41 5H9Z"/></svg> Sheet 1 of 3</p>
+      <button class="iconbtn" aria-label="Sound is on. Turn it off"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9H6.5L11.5 4.5V19.5L6.5 15H2.5ZM15.79 8.4A5.6 5.6 0 0 1 15.79 15.6L14.18 14.25A3.5 3.5 0 0 0 14.18 9.75ZM18.78 5.44A9.8 9.8 0 0 1 18.78 18.56L17.22 17.15A7.7 7.7 0 0 0 17.22 6.85Z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Sheet 1, four snips in. The triangle let four lamps through; the greedy corner cut
+       took the paper out from under one pin. The middle lamp is still under paper. -->
+  <div class="flakeview">
+    <img src="art/today-check.svg" alt="The flake unfolded on the board. Four lamps shine through holes. The middle lamp is still covered and shows as an ink ring. One pin at the lower right has fallen off the paper.">
+    <span class="tag callout" style="left:50%;top:57%;transform:translateX(-50%)"><svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/></svg> Still covered</span>
+    <span class="tag tag--warn callout" style="right:10px;top:80.5%"><svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.7 9.4a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0 -7.8 0ZM6.26 10.29L22 15.4L6.94 8.51Z"/><path opacity=".45" d="M4.4 16.6 19.6 19.4 20 21 4 18.4Z"/></svg> Pin dropped</span>
+  </div>
+
+  <ul class="readout" aria-label="Where this sheet stands">
+    <li>
+      <span class="readout__marks" aria-hidden="true"><span class="is-lit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/><path d="M10.67 4.82L12 0.4L13.33 4.82ZM16.29 6.09L19 5L17.91 7.71ZM19.18 10.67L23.6 12L19.18 13.33ZM17.91 16.29L19 19L16.29 17.91ZM13.33 19.18L12 23.6L10.67 19.18ZM7.71 17.91L5 19L6.09 16.29ZM4.82 13.33L0.4 12L4.82 10.67ZM6.09 7.71L5 5L7.71 6.09Z"/></svg></span><span class="is-lit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/><path d="M10.67 4.82L12 0.4L13.33 4.82ZM16.29 6.09L19 5L17.91 7.71ZM19.18 10.67L23.6 12L19.18 13.33ZM17.91 16.29L19 19L16.29 17.91ZM13.33 19.18L12 23.6L10.67 19.18ZM7.71 17.91L5 19L6.09 16.29ZM4.82 13.33L0.4 12L4.82 10.67ZM6.09 7.71L5 5L7.71 6.09Z"/></svg></span><span class="is-lit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/><path d="M10.67 4.82L12 0.4L13.33 4.82ZM16.29 6.09L19 5L17.91 7.71ZM19.18 10.67L23.6 12L19.18 13.33ZM17.91 16.29L19 19L16.29 17.91ZM13.33 19.18L12 23.6L10.67 19.18ZM7.71 17.91L5 19L6.09 16.29ZM4.82 13.33L0.4 12L4.82 10.67ZM6.09 7.71L5 5L7.71 6.09Z"/></svg></span><span class="is-lit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/><path d="M10.67 4.82L12 0.4L13.33 4.82ZM16.29 6.09L19 5L17.91 7.71ZM19.18 10.67L23.6 12L19.18 13.33ZM17.91 16.29L19 19L16.29 17.91ZM13.33 19.18L12 23.6L10.67 19.18ZM7.71 17.91L5 19L6.09 16.29ZM4.82 13.33L0.4 12L4.82 10.67ZM6.09 7.71L5 5L7.71 6.09Z"/></svg></span><span class="is-dim"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/></svg></span></span>
+      4 of 5 lamps through
+    </li>
+    <li>
+      <span class="readout__marks" aria-hidden="true"><span class="is-held"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5.4 11a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM7.7 8.7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"/><path opacity=".45" d="M9.39 17.5A5.6 5.6 0 0 0 17.61 9.89A6.7 6.7 0 0 1 9.39 17.5Z"/></svg></span><span class="is-held"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5.4 11a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM7.7 8.7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"/><path opacity=".45" d="M9.39 17.5A5.6 5.6 0 0 0 17.61 9.89A6.7 6.7 0 0 1 9.39 17.5Z"/></svg></span><span class="is-held"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5.4 11a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM7.7 8.7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"/><path opacity=".45" d="M9.39 17.5A5.6 5.6 0 0 0 17.61 9.89A6.7 6.7 0 0 1 9.39 17.5Z"/></svg></span><span class="is-dropped"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.7 9.4a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0 -7.8 0ZM6.26 10.29L22 15.4L6.94 8.51Z"/><path opacity=".45" d="M4.4 16.6 19.6 19.4 20 21 4 18.4Z"/></svg></span></span>
+      3 of 4 pins holding
+    </li>
+  </ul>
+
+  <section class="verdict">
+    <h1 class="t-title">Four lamps through. One pin let go.</h1>
+    <p class="t-body soft">Paper doesn’t grow back, so that pin stays dropped on this sheet. Start clean, or keep cutting for the look of it.</p>
+  </section>
+
+  <div class="actions">
+    <button class="btn btn--lg btn--block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7H13L17 11V21H3ZM17.45 2.5L19.55 2.5L19.55 4.45L21.5 4.45L21.5 6.55L19.55 6.55L19.55 8.5L17.45 8.5L17.45 6.55L15.5 6.55L15.5 4.45L17.45 4.45Z"/></svg> Fresh sheet <span class="btn__sub">· 2 left</span></button>
+    <button class="btn btn--quiet btn--block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.13 1.63L10.5 10.64L10.62 16.9L12.7 17.22L14.53 12.13ZM13.6 13.24L7.41 14.21L6.74 12.22L11.43 9.53L21.49 6.13Z"/><path fill-rule="evenodd" d="M7.56 19.73a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0ZM9.51 19.73a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM0.82 14.07a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0ZM2.77 14.07a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z"/></svg> Keep cutting</button>
+  </div>
+</main>
+</body>
+</html>

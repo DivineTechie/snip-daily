@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP identity sheet</title>
+<!-- Preview only: the build bundles these three families as local woff2 (see README.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  /* Page layout only. Every colour, size and component comes from tokens.css. */
+  html { background: var(--board); }
+  body { margin: 0; color: var(--label); font: 400 16px/var(--lh-body) var(--font-ui); -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; max-width: 100%; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  code { font: 400 12px/1.3 ui-monospace, "SF Mono", Menlo, monospace; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  section, .mast { padding: 76px 0; }
+  .band-raised { background: var(--board-raised); }
+  .band-paper { background: var(--label); color: var(--ink); }
+  .soft { color: var(--label-soft); }
+  .band-paper .soft, .card:not(.card--board) .soft { color: var(--ink-soft); }
+  .note { font: 500 21px/1.15 var(--font-note); display: inline-block; transform: rotate(-1.6deg); }
+
+  .head { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; margin-bottom: 40px; }
+  .head .num { font: 600 44px/1 var(--font-display); font-variation-settings: "SOFT" 0, "WONK" 1; color: var(--lamp-core); }
+  .band-paper .head .num { color: var(--ink); }
+  .head h2 { margin: 0; font: 600 32px/1.1 var(--font-display); font-variation-settings: "SOFT" 0, "WONK" 1; letter-spacing: -.01em; }
+  .head p { grid-column: 2; margin: 8px 0 0; max-width: 62ch; }
+  h3 { margin: 0 0 14px; font: 700 12px/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; }
+  .cols { display: grid; gap: 28px; }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stack > * + * { margin-top: 28px; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
+  .cap { display: block; margin-top: 8px; font: 400 13px/1.35 var(--font-ui); }
+
+  /* masthead */
+  .mast { padding-top: 40px; }
+  .mast__top { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1.5px solid var(--board-raised); }
+  .mast__body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-top: 72px; }
+  .mast__mark { width: 100%; }
+  .mast__line { margin: 0 0 18px; }
+  .mast p { margin: 0; }
+  .mast__chips { display: flex; gap: 6px; margin-top: 28px; }
+  .mast__note { display: block; margin: 14px 4% 0 0; text-align: right; }
+  .mast__chips i { --snip: 7px; width: 28px; height: 28px; background: var(--sheet); }
+
+  /* 01 wordmark */
+  .plate { --snip: 22px; display: grid; place-items: center; aspect-ratio: 16 / 8; padding: 12%; }
+  .plate--paper { background: var(--label); }
+  .plate--board { background: var(--board); }
+  .plate img { width: 100%; }
+  .sizes img:nth-child(1) { width: 160px; } .sizes img:nth-child(2) { width: 96px; } .sizes img:nth-child(3) { width: 64px; } .sizes img:nth-child(4) { width: 40px; }
+  .explore img { --snip: 12px; width: 100%; }
+  .rules li { padding: 9px 0; border-top: 1.5px solid rgb(246 241 231 / .12); font-size: 15px; }
+
+  /* 02 icons and banner */
+  .tiles { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; padding: 24px; background: var(--board-raised); --snip: 18px; }
+  .round { border-radius: 50%; }   /* the platform's crop, not ours */
+  .banner { position: relative; }
+  .banner::after { content: ""; position: absolute; top: 0; bottom: 0; left: 40.3125%; width: 19.375%; border-inline: 1.5px dashed rgb(255 209 102 / .7); pointer-events: none; }
+
+  /* 03 palette */
+  .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; }
+  .sw { display: grid; gap: 1px; font-size: 13px; line-height: 1.3; filter: var(--contact-paper); }
+  .sw__chip { --snip: 14px; display: flex; align-items: flex-end; height: 84px; margin-bottom: 9px; padding: 8px 10px; font: 600 22px/1 var(--font-display); box-shadow: inset 0 0 0 1px rgb(27 35 48 / .08); }
+  .sw b { font-size: 14px; } .sw span, .sw i { color: var(--ink-soft); font-style: normal; } .sw em { font-style: normal; font-weight: 700; }
+  .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; margin-top: 52px; }
+  .pairs li { display: grid; grid-template-columns: 148px 44px 20px 1fr; align-items: center; gap: 12px; padding: 7px 0; border-top: 1.5px solid var(--label-shade); font-size: 13px; }
+  .pairs li > span:first-child { --snip: 7px; padding: 7px 10px; font-weight: 700; font-size: 14px; }
+  .pairs b { font-variant-numeric: tabular-nums; }
+  .sheets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+  .sheets li { display: grid; align-content: start; gap: 1px; font-size: 13px; line-height: 1.3; }
+  .sheets svg { margin-bottom: 8px; filter: var(--contact-board); }
+  .sheets span { color: var(--label-soft); }
+
+  /* 04 icons */
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 6px 10px; }
+  .icons li { display: grid; grid-template-columns: 48px 24px 16px 1fr; align-items: center; gap: 10px; padding: 9px 0; }
+  .icons span { font-size: 11.5px; line-height: 1.15; opacity: .72; overflow-wrap: anywhere; }
+  .panel { padding: 26px 28px; }
+  .grey { filter: grayscale(1); }
+  .probe { display: grid; grid-template-columns: 56px repeat(6, 44px); align-items: center; justify-items: center; gap: 6px 0; padding: 18px 20px; }
+  .probe > span { justify-self: start; font-size: 12px; opacity: .75; }
+  .probe .icon-12 { width: 12px; height: 12px; }
+  .probe--sheet { background: var(--sheet-sage); color: var(--ink); }
+  .probe--board { background: var(--board); color: var(--label); }
+  .probe i { font: 400 11px/1.1 var(--font-ui); font-style: normal; opacity: .7; text-align: center; }
+
+  /* 05 type */
+  .spec { padding-top: 16px; border-top: 1.5px solid var(--ink); }
+  .spec p { margin: 0 0 12px; }
+  .scale { width: 100%; margin-top: 48px; border-collapse: collapse; font-size: 13px; }
+  .scale td, .scale th { padding: 8px 12px 8px 0; border-top: 1.5px solid var(--label-shade); text-align: left; vertical-align: baseline; }
+  .scale th { font: 700 12px/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; border-top: 0; }
+
+  /* 06 components */
+  .ground { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px 44px; padding: 34px 32px 40px; }
+  .ground + .ground { margin-top: 28px; }
+  .ground--board { background: var(--board); }
+  .ground--paper { background: var(--label); --snip: 22px; }
+  .states { display: grid; grid-template-columns: repeat(4, max-content); gap: 12px 14px; align-items: center; margin-top: 28px; }
+  .states small { font-size: 12px; opacity: .72; }
+  .traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
+  .traps .card { padding: 14px 16px 12px; font: 400 14px/1.5 var(--font-ui); }
+  .t-small .icon { display: inline-block; vertical-align: -3px; }
+  .tally { display: inline-flex; gap: 1px; vertical-align: -3px; }
+  .tally .icon { width: 16px; height: 16px; }
+  .result { display: grid; gap: 14px; max-width: 360px; }
+  .result__score { display: flex; align-items: baseline; gap: 12px; }
+  .result hr { width: 100%; margin: 0; border: 0; border-top: 1.5px solid var(--label-shade); }
+
+  /* 07 do / don't */
+  .rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
+  .rule { display: grid; gap: 10px; align-content: start; }
+  .rule figure { margin: 0; }
+  .demo { display: grid; place-items: center; height: 104px; background: var(--board-raised); }
+  .demo--paper { background: var(--label); color: var(--ink); }
+  .rule figcaption { display: grid; grid-template-columns: 18px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.35; }
+  .rule figcaption .icon { width: 16px; height: 16px; margin-top: 1px; }
+  .yes figcaption > .icon { color: var(--ok); } .no figcaption > .icon { color: var(--warn); }
+  .rule figcaption b { display: block; }
+  .blank { width: 96px; height: 60px; background: var(--label); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; }
+
+  footer { padding: 36px 0 64px; border-top: 1.5px solid var(--board-raised); font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .cols-2, .cols-3, .mast__body, .pairs { grid-template-columns: minmax(0, 1fr); }
+    .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ground { grid-template-columns: minmax(0, 1fr); }
+    .head { grid-template-columns: 56px minmax(0, 1fr); }
+    .states { grid-template-columns: repeat(2, max-content); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fold-half" viewBox="0 0 24 24"><path d="M12.75 3L21 3L21 21L12.75 21L12.75 12Z"/><path opacity=".35" d="M3 3L11.25 3L11.25 21L3 21Z"/></symbol>
+    <symbol id="i-fold-quarter" viewBox="0 0 24 24"><path d="M12.75 3L21 3L21 11.25L12.75 11.25Z"/><path opacity=".35" d="M21 12.75L21 21L12.75 21L12.75 12.75ZM11.25 12.75L11.25 21L3 21L3 12.75ZM3 3L11.25 3L11.25 11.25L3 11.25Z"/></symbol>
+    <symbol id="i-fold-eighth" viewBox="0 0 24 24"><path d="M12.7 3L20.01 3L12.7 10.31Z"/><path opacity=".35" d="M21 3.99L21 11.3L13.69 11.3ZM21 12.7L21 20.01L13.69 12.7ZM20.01 21L12.7 21L12.7 13.69ZM11.3 13.69L11.3 21L3.99 21ZM10.31 12.7L3 20.01L3 12.7ZM10.31 11.3L3 11.3L3 3.99ZM3.99 3L11.3 3L11.3 10.31Z"/></symbol>
+    <symbol id="i-fold-sixth" viewBox="0 0 24 24"><path d="M12.7 10.79L12.7 2.43A9.6 9.6 0 0 1 19.94 6.61Z"/><path opacity=".35" d="M13.4 12L20.64 7.82A9.6 9.6 0 0 1 20.64 16.18ZM12.7 13.21L19.94 17.39A9.6 9.6 0 0 1 12.7 21.57ZM11.3 13.21L11.3 21.57A9.6 9.6 0 0 1 4.06 17.39ZM10.6 12L3.36 16.18A9.6 9.6 0 0 1 3.36 7.82ZM11.3 10.79L4.06 6.61A9.6 9.6 0 0 1 11.3 2.43Z"/></symbol>
+    <symbol id="i-fold-twelfth" viewBox="0 0 24 24"><path d="M12.6 9.76L12.6 2.42A9.6 9.6 0 0 1 16.27 3.4Z"/><path opacity=".35" d="M13.64 10.36L17.31 4A9.6 9.6 0 0 1 20 6.69ZM14.24 11.4L20.6 7.73A9.6 9.6 0 0 1 21.58 11.4ZM14.24 12.6L21.58 12.6A9.6 9.6 0 0 1 20.6 16.27ZM13.64 13.64L20 17.31A9.6 9.6 0 0 1 17.31 20ZM12.6 14.24L16.27 20.6A9.6 9.6 0 0 1 12.6 21.58ZM11.4 14.24L11.4 21.58A9.6 9.6 0 0 1 7.73 20.6ZM10.36 13.64L6.69 20A9.6 9.6 0 0 1 4 17.31ZM9.76 12.6L3.4 16.27A9.6 9.6 0 0 1 2.42 12.6ZM9.76 11.4L2.42 11.4A9.6 9.6 0 0 1 3.4 7.73ZM10.36 10.36L4 6.69A9.6 9.6 0 0 1 6.69 4ZM11.4 9.76L7.73 3.4A9.6 9.6 0 0 1 11.4 2.42Z"/></symbol>
+    <symbol id="i-lamp-lit" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/><path d="M10.67 4.82L12 0.4L13.33 4.82ZM16.29 6.09L19 5L17.91 7.71ZM19.18 10.67L23.6 12L19.18 13.33ZM17.91 16.29L19 19L16.29 17.91ZM13.33 19.18L12 23.6L10.67 19.18ZM7.71 17.91L5 19L6.09 16.29ZM4.82 13.33L0.4 12L4.82 10.67ZM6.09 7.71L5 5L7.71 6.09Z"/></symbol>
+    <symbol id="i-lamp-dim" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 12a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"/></symbol>
+    <symbol id="i-lamp-ghost" viewBox="0 0 24 24"><path d="M13.03 6.7A5.4 5.4 0 0 1 16.08 8.46L14.64 9.7A3.5 3.5 0 0 0 12.67 8.56ZM17.11 10.24A5.4 5.4 0 0 1 17.11 13.76L15.31 13.14A3.5 3.5 0 0 0 15.31 10.86ZM16.08 15.54A5.4 5.4 0 0 1 13.03 17.3L12.67 15.44A3.5 3.5 0 0 0 14.64 14.3ZM10.97 17.3A5.4 5.4 0 0 1 7.92 15.54L9.36 14.3A3.5 3.5 0 0 0 11.33 15.44ZM6.89 13.76A5.4 5.4 0 0 1 6.89 10.24L8.69 10.86A3.5 3.5 0 0 0 8.69 13.14ZM7.92 8.46A5.4 5.4 0 0 1 10.97 6.7L11.33 8.56A3.5 3.5 0 0 0 9.36 9.7Z"/></symbol>
+    <symbol id="i-pin-holding" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.4 11a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM7.7 8.7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"/><path opacity=".45" d="M9.39 17.5A5.6 5.6 0 0 0 17.61 9.89A6.7 6.7 0 0 1 9.39 17.5Z"/></symbol>
+    <symbol id="i-pin-dropped" viewBox="0 0 24 24"><path d="M2.7 9.4a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0 -7.8 0ZM6.26 10.29L22 15.4L6.94 8.51Z"/><path opacity=".45" d="M4.4 16.6 19.6 19.4 20 21 4 18.4Z"/></symbol>
+    <symbol id="i-pin-ghost" viewBox="0 0 24 24"><path d="M8.04 8.04L8.04 8.04A5.6 5.6 0 0 1 12.62 6.43L6.43 12.62A5.6 5.6 0 0 1 8.04 8.04ZM6.76 13.98L13.98 6.76A5.6 5.6 0 0 1 15.51 7.64L7.64 15.51A5.6 5.6 0 0 1 6.76 13.98ZM8.49 16.36L16.36 8.49A5.6 5.6 0 0 1 17.24 10.02L10.02 17.24A5.6 5.6 0 0 1 8.49 16.36ZM11.38 17.57L17.57 11.38A5.6 5.6 0 0 1 15.96 15.96L15.96 15.96A5.6 5.6 0 0 1 11.38 17.57Z"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><path d="M16.13 1.63L10.5 10.64L10.62 16.9L12.7 17.22L14.53 12.13ZM13.6 13.24L7.41 14.21L6.74 12.22L11.43 9.53L21.49 6.13Z"/><path fill-rule="evenodd" d="M7.56 19.73a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0ZM9.51 19.73a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM0.82 14.07a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0ZM2.77 14.07a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z"/></symbol>
+    <symbol id="i-snip-mark" viewBox="0 0 24 24"><path d="M4.5 6.5L17.5 6.5L17.5 19.5Z"/></symbol>
+    <symbol id="i-par-mark" viewBox="0 0 24 24"><path d="M5.5 3H7.8V3.6H19.6L7.8 15.4V21H5.5Z"/></symbol>
+    <symbol id="i-sheet-stack-3" viewBox="0 0 24 24"><path d="M3 9H12L15 12V21H3ZM6 6H15L18 9V18H16V11.59L12.41 8H6ZM9 3H18L21 6V15H19V8.59L15.41 5H9Z"/></symbol>
+    <symbol id="i-sheet-stack-2" viewBox="0 0 24 24"><path d="M3 9H12L15 12V21H3ZM6 6H15L18 9V18H16V11.59L12.41 8H6Z"/><path opacity=".3" d="M9 3H18L21 6V15H19V8.59L15.41 5H9Z"/></symbol>
+    <symbol id="i-sheet-stack-1" viewBox="0 0 24 24"><path d="M3 9H12L15 12V21H3Z"/><path opacity=".3" d="M6 6H15L18 9V18H16V11.59L12.41 8H6ZM9 3H18L21 6V15H19V8.59L15.41 5H9Z"/></symbol>
+    <symbol id="i-streak" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M13 2 17.6 8.6 19.2 14 17 18.6 12.2 21.6 7.2 19 5 14.2 6.6 9.4 9.2 11.6 10 6.4ZM12.2 12.4 14.6 15.8 12.3 18.8 9.8 16Z"/></symbol>
+    <symbol id="i-unfold" viewBox="0 0 24 24"><path d="M4.65 18.07L4.65 3.51A17 17 0 0 1 11.93 5.46Z"/><path opacity=".6" d="M5.78 18.72L13.06 6.11A17 17 0 0 1 18.39 11.44Z"/><path opacity=".3" d="M6.43 19.85L19.04 12.57A17 17 0 0 1 20.99 19.85Z"/></symbol>
+    <symbol id="i-fresh-sheet" viewBox="0 0 24 24"><path d="M3 7H13L17 11V21H3ZM17.45 2.5L19.55 2.5L19.55 4.45L21.5 4.45L21.5 6.55L19.55 6.55L19.55 8.5L17.45 8.5L17.45 6.55L15.5 6.55L15.5 4.45L17.45 4.45Z"/></symbol>
+    <symbol id="i-one-more" viewBox="0 0 24 24"><path d="M5.65 8.9L7.95 8.9L7.95 11.45L10.5 11.45L10.5 13.75L7.95 13.75L7.95 16.3L5.65 16.3L5.65 13.75L3.1 13.75L3.1 11.45L5.65 11.45ZM15.4 4H18.3V20H15.4V8L12.2 10.2V7Z"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 4H17L21 8V17H11L6 21.5V17H3ZM6.5 8H14.5V9.8H6.5ZM6.5 11.6H17.5V13.4H6.5Z"/></symbol>
+    <symbol id="i-gallery" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3H8.8L11.2 5.4V11.2H3ZM7.1 5.6L8.6 7.1L7.1 8.6L5.6 7.1ZM12.8 7.1a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0ZM16.9 5.6L18.4 7.1L16.9 8.6L15.4 7.1ZM3 16.9a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0ZM7.1 15.4L8.6 16.9L7.1 18.4L5.6 16.9ZM12.8 12.8H18.6L21 15.2V21H12.8ZM16.9 15.4L18.4 16.9L16.9 18.4L15.4 16.9Z"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2.5H20V19H21.5V21.5H2.5V19H4ZM5.8 4.3V10H11.2V4.3ZM12.8 4.3V10H18.2V4.3ZM5.8 11.6V17.2H11.2V11.6ZM12.8 11.6V17.2H18.2V11.6ZM15.5 5.15L17.2 7.15L15.5 9.15L13.8 7.15Z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M19.05 6.39A9.2 9.2 0 1 1 5.84 5.46L7.65 7.47A6.5 6.5 0 1 0 16.98 8.12ZM4.08 4.1L11.72 4.4L9.08 9.28ZM10.2 9 15.4 12.3 10.2 15.6Z"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M2.5 9H6.5L11.5 4.5V19.5L6.5 15H2.5ZM15.79 8.4A5.6 5.6 0 0 1 15.79 15.6L14.18 14.25A3.5 3.5 0 0 0 14.18 9.75ZM18.78 5.44A9.8 9.8 0 0 1 18.78 18.56L17.22 17.15A7.7 7.7 0 0 0 17.22 6.85Z"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M2.5 9H6.5L11.5 4.5V19.5L6.5 15H2.5ZM18 10.52L20.37 8.15L21.85 9.63L19.48 12L21.85 14.37L20.37 15.85L18 13.48L15.63 15.85L14.15 14.37L16.52 12L14.15 9.63L15.63 8.15Z"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5 22 20.5H2ZM10.8 9H13.2L12.8 15H11.2ZM12 16.1L13.3 17.4L12 18.7L10.7 17.4Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 12a9.6 9.6 0 1 0 19.2 0a9.6 9.6 0 1 0 -19.2 0ZM12 5.7L13.6 7.3L12 8.9L10.4 7.3ZM10.7 10.4H13.3V17.6H10.7Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M12 10.02L17.8 4.22L19.78 6.2L13.98 12L19.78 17.8L17.8 19.78L12 13.98L6.2 19.78L4.22 17.8L10.02 12L4.22 6.2L6.2 4.22Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M3.5 12.5 5.6 10.4 9.6 14.4 18.4 5.6 20.5 7.7 9.6 18.6Z"/></symbol>
+    <symbol id="i-flair-solver" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3H16L21 8V21H3ZM6.6 12.3 8.2 10.7 10.7 13.2 15.9 8 17.5 9.6 10.7 16.4Z"/></symbol>
+    <symbol id="i-flair-maker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.5 3.5L9.8 3.5L12 6.1L14.2 3.5L20.5 3.5L20.5 9.8L17.9 12L20.5 14.2L20.5 20.5L14.2 20.5L12 17.9L9.8 20.5L3.5 20.5L3.5 14.2L6.1 12L3.5 9.8ZM13.7 10.3L17.03 9.55L18.51 5.49L14.45 6.97ZM13.7 13.7L14.45 17.03L18.51 18.51L17.03 14.45ZM10.3 13.7L6.97 14.45L5.49 18.51L9.55 17.03ZM10.3 10.3L9.55 6.97L5.49 5.49L6.97 9.55Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="mast on-board">
+  <div class="wrap">
+    <div class="mast__top t-caps"><span>SNIP identity sheet</span><span class="soft">Brand · tokens · icons</span><span class="soft">v1, November 2026</span></div>
+    <div class="mast__body">
+      <div><img class="mast__mark" src="wordmark-on-board.svg" alt="SNIP"><span class="note soft mast__note">the corner off the P, still falling</span></div>
+      <div>
+        <p class="mast__line t-display">Fold it. Snip it. Unfold&nbsp;it.</p>
+        <p class="t-lead soft">A craft table by a window. Everything is cut paper, and the dark board is there only so the lamps can glow.</p>
+        <div class="mast__chips" aria-label="The seven daily sheets">
+          <i class="snipped" data-sheet="oat"></i><i class="snipped" data-sheet="marigold"></i><i class="snipped" data-sheet="poppy"></i><i class="snipped" data-sheet="sage"></i><i class="snipped" data-sheet="sky"></i><i class="snipped" data-sheet="blush"></i><i class="snipped" data-sheet="lilac"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band-raised on-board" style="background:var(--board-raised)">
+  <div class="wrap">
+    <div class="head"><span class="num">01</span><h2>Wordmark</h2>
+      <p class="soft">Four sheets, cut with straight snips only. S and N are two V-notches each, I is an uncut strip, P is one L-cut and a diamond cut on the fold. The corner snipped off the P is still falling.</p></div>
+    <div class="cols cols-2">
+      <figure style="margin:0"><div class="plate plate--paper snipped"><img src="wordmark.svg" alt="SNIP wordmark on paper"></div><span class="cap soft">wordmark.svg · ink on label paper</span></figure>
+      <figure style="margin:0"><div class="plate plate--board snipped"><img src="wordmark-on-board.svg" alt="SNIP wordmark on the board"></div><span class="cap soft">wordmark-on-board.svg · label paper on the board, a lamp through the P</span></figure>
+    </div>
+    <div class="cols cols-3" style="margin-top:44px">
+      <div>
+        <h3>Clear space</h3>
+        <svg viewBox="0 0 342 150" role="img" aria-label="Clear space equals the width of the letter I on every side">
+          <rect x=".75" y=".75" width="340.5" height="148.5" fill="none" stroke="#ACABA9" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <g fill="#E4553B" fill-opacity=".55"><path d="M0 62h25v25H0zM317 62h25v25h-25zM158 0h25v25h-25zM158 125h25v25h-25z"/></g>
+          <image href="wordmark-on-board.svg" x="25" y="25" width="292" height="100"/>
+        </svg>
+        <span class="cap soft">One I-width of nothing on every side. The offcut counts as part of the mark.</span>
+      </div>
+      <div>
+        <h3>Smallest sizes</h3>
+        <div class="row sizes"><img src="wordmark-on-board.svg" alt=""><img src="wordmark-on-board.svg" alt=""><img src="wordmark-on-board.svg" alt=""><img src="wordmark-on-board.svg" alt=""></div>
+        <span class="cap soft">160 · 96 · 64 · 40px wide. Never below 40px; under that, use the app icon.</span>
+      </div>
+      <div>
+        <h3>Two that lost</h3>
+        <div class="cols cols-2 explore" style="gap:12px">
+          <img class="snipped" src="explorations/wordmark-b-one-piece.svg" alt="Direction B: one accordion-folded strip with the letters stencilled out">
+          <img class="snipped" src="explorations/wordmark-c-one-snip.svg" alt="Direction C: one straight cut through all four letters">
+        </div>
+        <span class="cap soft">B, one piece: needs its own ground. C, one snip: the N breaks below 80px.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-board">
+  <div class="wrap">
+    <div class="head"><span class="num">02</span><h2>Icon and banner</h2>
+      <p class="soft">One sheet, one lamp through a hole cut on the fold, one pin, one corner gone. The same four things at every size.</p></div>
+    <div class="cols cols-2" style="align-items:end">
+      <div><h3>App icon</h3>
+        <div class="tiles snipped"><img src="app-icon.svg" width="176" alt="App icon"><img src="app-icon.svg" width="96" alt=""><img src="app-icon.svg" width="64" alt=""><img src="app-icon.svg" width="32" alt=""></div>
+        <span class="cap soft">176 · 96 · 64 · 32px. Square; any rounding is the platform's.</span></div>
+      <div><h3>Subreddit icon</h3>
+        <div class="tiles snipped"><img class="round" src="subreddit-icon.svg" width="176" alt="Subreddit icon in its circle crop"><img class="round" src="subreddit-icon.svg" width="72" alt=""><img class="round" src="subreddit-icon.svg" width="40" alt=""><img class="round" src="subreddit-icon.svg" width="24" alt=""></div>
+        <span class="cap soft">Shown in the circle crop. Everything sits inside 88% of the diameter.</span></div>
+    </div>
+    <div style="margin-top:44px"><h3>Subreddit banner</h3>
+      <div class="banner"><img src="banner.svg" alt="Banner: a row of window panes, each holding a cut-paper flake, with the wordmark in the centre pane and today's pane empty and glowing"></div>
+      <span class="cap soft">1920 × 384. The Window: seven days of flakes, their snip tallies, today's pane waiting. The dashed lines mark the centre pane, which survives every crop.</span></div>
+  </div>
+</section>
+
+<section class="band-paper on-paper">
+  <div class="wrap">
+    <div class="head"><span class="num">03</span><h2>Palette</h2>
+      <p class="soft">Twelve fixed colours. The number on each is its best contrast ratio and where it earns it. Poppy takes only <b>--pin</b> as a text colour; nothing light passes on it.</p></div>
+    <ul class="swatches">
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--board);color:var(--label)">Aa</div>
+          <b>--board</b><code>#1B2330</code><span>Board, background</span><em>14.03 <i>label text</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--board-raised);color:var(--label)">Aa</div>
+          <b>--board-raised</b><code>#26303F</code><span>Board panels, rails</span><em>11.83 <i>label text</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--ink);color:var(--label)">Aa</div>
+          <b>--ink</b><code>#1B2330</code><span>Text on paper</span><em>14.03 <i>on label</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--label);color:var(--ink)">Aa</div>
+          <b>--label</b><code>#F6F1E7</code><span>UI paper: tags, cards</span><em>14.03 <i>ink text</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--label-shade);color:var(--ink)">Aa</div>
+          <b>--label-shade</b><code>#E4DCCB</code><span>Tag edges, dividers</span><em>11.58 <i>ink text</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--lamp-core);color:var(--ink)">Aa</div>
+          <b>--lamp-core</b><code>#FFD166</code><span>Lit lamp core</span><em>10.95 <i>on board</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--lamp-halo);color:var(--ink)">Aa</div>
+          <b>--lamp-halo</b><code>#FF9F1C</code><span>Lamp glow</span><em>7.69 <i>on board</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--pin);color:var(--label)">Aa</div>
+          <b>--pin</b><code>#101622</code><span>Pin head; text on Poppy</span><em>16.08 <i>on label</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--accent);color:var(--pin)">Aa</div>
+          <b>--accent</b><code>#E4553B</code><span>Primary action (Poppy)</span><em>4.88 <i>pin text only</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--brass);color:var(--pin)">Aa</div>
+          <b>--brass</b><code>#C9A227</code><span>Scissors, snip marks</span><em>6.53 <i>on board</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--ok);color:var(--pin)">Aa</div>
+          <b>--ok</b><code>#3E8E6A</code><span>Holding, lit</span><em>3.97 <i>on board, shapes</i></em>
+        </li>
+        <li class="sw">
+          <div class="sw__chip snipped" style="background:var(--warn);color:#FFF">Aa</div>
+          <b>--warn</b><code>#C2452D</code><span>Dropped, fell apart</span><em>3.15 <i>on board, shapes</i></em>
+        </li>
+    </ul>
+    <ul class="pairs">
+      <li><span class="snipped" style="background:var(--label);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--label-shade)">Ink on label</span><b>14.03</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Body text on paper</span></li>
+      <li><span class="snipped" style="background:var(--accent);color:#FFF">White on Poppy</span><b>3.71</b><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Never. Nor label (3.30), nor ink below 24px (4.26)</span></li>
+      <li><span class="snipped" style="background:var(--label);color:var(--ink-soft);box-shadow:inset 0 0 0 1.5px var(--label-shade)">Ink-soft on label</span><b>5.90</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Secondary text. Derived: ink at 72%</span></li>
+      <li><span class="snipped" style="background:var(--label);color:var(--brass);box-shadow:inset 0 0 0 1.5px var(--label-shade)">Brass on label</span><b>2.15</b><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Never. On paper the tally is ink</span></li>
+      <li><span class="snipped" style="background:var(--board);color:var(--label-soft)">Label-soft on board</span><b>6.88</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Secondary text. Derived: label at 66%</span></li>
+      <li><span class="snipped" style="background:var(--label);color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--label-shade)">Warn on label</span><b>4.46</b><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Just short. Warn is a shape colour; word it in ink</span></li>
+      <li><span class="snipped" style="background:var(--accent);color:var(--pin)">Pin on Poppy</span><b>4.88</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The primary button label</span></li>
+      <li><span class="snipped" style="background:var(--board);color:var(--ok)">Ok on board</span><b>3.97</b><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Shapes only (3:1). Same for warn at 3.15</span></li>
+      <li><span class="snipped" style="background:var(--board);color:var(--brass)">Brass on board</span><b>6.53</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Snip tally and par numerals</span></li>
+      <li><span class="snipped" style="background:var(--sheet-sage);color:var(--lamp-core)">Lamp on a sheet</span><b>1.49</b><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>A lamp is only ever seen through a hole</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="on-board">
+  <div class="wrap">
+    <div class="head"><span class="num">04</span><h2>Seven sheets</h2>
+      <p class="soft">One per day, each light enough to sit on the board. A lamp shows through a hole; a pin sits on the paper. Lamp colours never touch a sheet, and state colours never sit straight on one.</p></div>
+    <ul class="sheets">
+        <li data-sheet="oat">
+          <svg viewBox="0 0 120 120" role="img" aria-label="oat sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(-2 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Oat</b><code>#EFE6D2</code><span>Mon · board 12.72 · pin 14.59</span>
+        </li>
+        <li data-sheet="marigold">
+          <svg viewBox="0 0 120 120" role="img" aria-label="marigold sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(1.5 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Marigold</b><code>#F0B63A</code><span>Tue · board 8.62 · pin 9.88</span>
+        </li>
+        <li data-sheet="poppy">
+          <svg viewBox="0 0 120 120" role="img" aria-label="poppy sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(-1 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Poppy</b><code>#E4553B</code><span>Wed · board 4.26 · pin 4.88</span>
+        </li>
+        <li data-sheet="sage">
+          <svg viewBox="0 0 120 120" role="img" aria-label="sage sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(2 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Sage</b><code>#9DB89A</code><span>Thu · board 7.34 · pin 8.41</span>
+        </li>
+        <li data-sheet="sky">
+          <svg viewBox="0 0 120 120" role="img" aria-label="sky sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(-1.5 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Sky</b><code>#8FC1DC</code><span>Fri · board 8.14 · pin 9.34</span>
+        </li>
+        <li data-sheet="blush">
+          <svg viewBox="0 0 120 120" role="img" aria-label="blush sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(1 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Blush</b><code>#F2B5B0</code><span>Sat · board 9.03 · pin 10.36</span>
+        </li>
+        <li data-sheet="lilac">
+          <svg viewBox="0 0 120 120" role="img" aria-label="lilac sheet with a lamp and a pin">
+            <path style="fill:var(--sheet)" fill-rule="evenodd" transform="rotate(-2.5 60 60)" d="M10 10H86L110 34V110H10ZM48 26 74 54 48 82 22 54Z"/>
+            <use href="#i-lamp-lit" x="33" y="39" width="30" height="30" style="fill:var(--lamp-core)"/>
+            <circle cx="85.5" cy="87" r="8" style="fill:var(--ink)" fill-opacity=".28"/>
+            <circle cx="84" cy="84.5" r="8" style="fill:var(--pin)"/>
+            <circle cx="81.4" cy="81.9" r="2" fill="#FFF" fill-opacity=".3"/>
+          </svg>
+          <b>Lilac</b><code>#B9A7DD</code><span>Sun · board 7.25 · pin 8.31</span>
+        </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band-raised on-board" style="background:var(--board-raised)">
+  <div class="wrap">
+    <div class="head"><span class="num">05</span><h2>Icons</h2>
+      <p class="soft">Thirty-three solid shapes on a 24-unit grid, one colour each, shown at 48, 24 and 16px. A paler tone always means "not this one": the unfolded rest of a sheet, a spent sheet, a shadow.</p></div>
+    <div class="stack">
+      <div class="panel snipped" style="--snip:22px;background:var(--board)"><ul class="icons">
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-half"/></svg><span>fold-half</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-quarter"/></svg><span>fold-quarter</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-eighth"/></svg><span>fold-eighth</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-sixth"/></svg><span>fold-sixth</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-twelfth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-twelfth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-twelfth"/></svg><span>fold-twelfth</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-lit"/></svg><span>lamp-lit</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-dim"/></svg><span>lamp-dim</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><span>lamp-ghost</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-holding"/></svg><span>pin-holding</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-dropped"/></svg><span>pin-dropped</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-ghost"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-ghost"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-ghost"/></svg><span>pin-ghost</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-scissors"/></svg><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-scissors"/></svg><span>scissors</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-snip-mark"/></svg><span>snip-mark</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-par-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-par-mark"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-par-mark"/></svg><span>par-mark</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sheet-stack-3"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sheet-stack-3"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sheet-stack-3"/></svg><span>sheet-stack-3</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sheet-stack-2"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sheet-stack-2"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sheet-stack-2"/></svg><span>sheet-stack-2</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sheet-stack-1"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sheet-stack-1"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sheet-stack-1"/></svg><span>sheet-stack-1</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-streak"/></svg><svg class="icon" aria-hidden="true"><use href="#i-streak"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-streak"/></svg><span>streak</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-unfold"/></svg><svg class="icon" aria-hidden="true"><use href="#i-unfold"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-unfold"/></svg><span>unfold</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fresh-sheet"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fresh-sheet"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fresh-sheet"/></svg><span>fresh-sheet</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-one-more"/></svg><svg class="icon" aria-hidden="true"><use href="#i-one-more"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-one-more"/></svg><span>one-more</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-comment"/></svg><svg class="icon" aria-hidden="true"><use href="#i-comment"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-comment"/></svg><span>comment</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-gallery"/></svg><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-gallery"/></svg><span>gallery</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-window"/></svg><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-window"/></svg><span>window</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-replay"/></svg><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-replay"/></svg><span>replay</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sound-on"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sound-on"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sound-on"/></svg><span>sound-on</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sound-off"/></svg><span>sound-off</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-report"/></svg><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-report"/></svg><span>report</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-info"/></svg><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-info"/></svg><span>info</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-close"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-close"/></svg><span>close</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-check"/></svg><span>check</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-flair-solver"/></svg><svg class="icon" aria-hidden="true"><use href="#i-flair-solver"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-flair-solver"/></svg><span>flair-solver</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-flair-maker"/></svg><svg class="icon" aria-hidden="true"><use href="#i-flair-maker"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-flair-maker"/></svg><span>flair-maker</span></li>
+      </ul></div>
+      <div class="panel snipped" style="--snip:22px;background:var(--label);color:var(--ink)"><ul class="icons">
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-half"/></svg><span>fold-half</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-quarter"/></svg><span>fold-quarter</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-eighth"/></svg><span>fold-eighth</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-sixth"/></svg><span>fold-sixth</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-twelfth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-twelfth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-twelfth"/></svg><span>fold-twelfth</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-lit"/></svg><span>lamp-lit</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-dim"/></svg><span>lamp-dim</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><span>lamp-ghost</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-holding"/></svg><span>pin-holding</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-dropped"/></svg><span>pin-dropped</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-ghost"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-ghost"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-ghost"/></svg><span>pin-ghost</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-scissors"/></svg><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-scissors"/></svg><span>scissors</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-snip-mark"/></svg><span>snip-mark</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-par-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-par-mark"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-par-mark"/></svg><span>par-mark</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sheet-stack-3"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sheet-stack-3"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sheet-stack-3"/></svg><span>sheet-stack-3</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sheet-stack-2"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sheet-stack-2"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sheet-stack-2"/></svg><span>sheet-stack-2</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sheet-stack-1"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sheet-stack-1"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sheet-stack-1"/></svg><span>sheet-stack-1</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-streak"/></svg><svg class="icon" aria-hidden="true"><use href="#i-streak"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-streak"/></svg><span>streak</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-unfold"/></svg><svg class="icon" aria-hidden="true"><use href="#i-unfold"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-unfold"/></svg><span>unfold</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-fresh-sheet"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fresh-sheet"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fresh-sheet"/></svg><span>fresh-sheet</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-one-more"/></svg><svg class="icon" aria-hidden="true"><use href="#i-one-more"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-one-more"/></svg><span>one-more</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-comment"/></svg><svg class="icon" aria-hidden="true"><use href="#i-comment"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-comment"/></svg><span>comment</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-gallery"/></svg><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-gallery"/></svg><span>gallery</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-window"/></svg><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-window"/></svg><span>window</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-replay"/></svg><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-replay"/></svg><span>replay</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sound-on"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sound-on"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sound-on"/></svg><span>sound-on</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-sound-off"/></svg><span>sound-off</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-report"/></svg><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-report"/></svg><span>report</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-info"/></svg><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-info"/></svg><span>info</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-close"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-close"/></svg><span>close</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-check"/></svg><span>check</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-flair-solver"/></svg><svg class="icon" aria-hidden="true"><use href="#i-flair-solver"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-flair-solver"/></svg><span>flair-solver</span></li>
+        <li><svg class="icon icon-48" aria-hidden="true"><use href="#i-flair-maker"/></svg><svg class="icon" aria-hidden="true"><use href="#i-flair-maker"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-flair-maker"/></svg><span>flair-maker</span></li>
+      </ul></div>
+      <div class="cols cols-2" style="align-items:start">
+        <div>
+          <h3>Lamp or pin, by shape alone</h3>
+          <div class="grey">
+            <div class="probe probe--board"><span></span><i>lit</i><i>dim</i><i>ghost</i><i>holding</i><i>dropped</i><i>ghost</i>
+              <span>12px</span><svg class="icon icon-12" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-pin-ghost"/></svg>
+              <span>16px</span><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-ghost"/></svg>
+              <span>24px</span><svg class="icon" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pin-ghost"/></svg></div>
+            <div class="probe probe--sheet"><span>12px</span><svg class="icon icon-12" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon icon-12" aria-hidden="true"><use href="#i-pin-ghost"/></svg>
+              <span>16px</span><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-dim"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-lamp-ghost"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-holding"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-dropped"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-pin-ghost"/></svg></div>
+          </div>
+          <span class="cap soft">Greyscale on purpose. A lamp is always hollow, a pin is always filled; a ghost of either is broken into pieces.</span>
+        </div>
+        <div>
+          <h3>The five folds</h3>
+          <div class="probe probe--board" style="grid-template-columns:56px repeat(5,52px)"><span></span><i>half</i><i>quarter</i><i>eighth</i><i>sixth</i><i>twelfth</i>
+            <span>16px</span><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon icon-16" aria-hidden="true"><use href="#i-fold-twelfth"/></svg>
+            <span>24px</span><svg class="icon" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon" aria-hidden="true"><use href="#i-fold-twelfth"/></svg>
+            <span>48px</span><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-half"/></svg><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-quarter"/></svg><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-eighth"/></svg><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-sixth"/></svg><svg class="icon icon-48" aria-hidden="true"><use href="#i-fold-twelfth"/></svg></div>
+          <span class="cap soft">The solid wedge is the packet you cut; the pale sheet, split along its mirrors, is what unfolds. Square sheets fold in 2, 4, 8; round sheets in 6, 12.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-paper on-paper">
+  <div class="wrap">
+    <div class="head"><span class="num">06</span><h2>Type</h2>
+      <p class="soft">Three voices and nothing else. Fraunces counts and names, Atkinson Hyperlegible explains, Caveat is whoever held the pencil.</p></div>
+    <div class="cols cols-3">
+      <div class="spec"><h3>Fraunces · display</h3>
+        <p class="t-numeral">No. 41</p>
+        <p class="t-display">Thursday 3&nbsp;December</p>
+        <p class="t-title">3 snips, par 2. Leave your trap.</p></div>
+      <div class="spec"><h3>Atkinson Hyperlegible · UI</h3>
+        <p class="t-lead">Let every lamp shine through a hole while every pin still holds paper.</p>
+        <p class="t-body">41% of 212 reached par. Changing fold or starting over costs a sheet; a flake that falls apart is confetti.</p>
+        <p class="t-small soft">Yesterday's flake: 38 tried · 12 matched your 3 · 2 beat you</p>
+        <p class="t-caps">Fresh sheet · Keep cutting</p></div>
+      <div class="spec"><h3>Caveat · pencil notes</h3>
+        <p class="t-note" style="font-size:34px">cut by u/papermoth</p>
+        <p class="t-note">try the fold with four mirrors</p>
+        <p class="t-note soft">house puzzle · par ≤ 4 (maker's)</p></div>
+    </div>
+    <table class="scale">
+      <tr><th>Token</th><th>288px wide</th><th>880px wide</th><th>Face</th><th>Role</th></tr>
+      <tr><td><code>--fs-numeral</code></td><td>40</td><td>72</td><td>Fraunces 600</td><td>Score, issue number</td></tr>
+      <tr><td><code>--fs-display</code></td><td>28</td><td>44</td><td>Fraunces 600</td><td>Screen titles</td></tr>
+      <tr><td><code>--fs-title</code></td><td>20</td><td>28</td><td>Fraunces 600</td><td>Card titles</td></tr>
+      <tr><td><code>--fs-lead</code></td><td>17</td><td>20</td><td>Atkinson 400</td><td>One-line description</td></tr>
+      <tr><td><code>--fs-body</code></td><td>15</td><td>17</td><td>Atkinson 400 / 700</td><td>UI, buttons, body</td></tr>
+      <tr><td><code>--fs-small</code></td><td>13</td><td>14</td><td>Atkinson 400</td><td>Stats, attribution</td></tr>
+      <tr><td><code>--fs-micro</code></td><td>12</td><td>12</td><td>Atkinson 700 caps</td><td>Tags only</td></tr>
+      <tr><td><code>--fs-note</code></td><td>18</td><td>24</td><td>Caveat 500</td><td>Maker names, hints. Never below 18</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band-raised on-board" style="background:var(--board-raised)">
+  <div class="wrap">
+    <div class="head"><span class="num">07</span><h2>Tags, buttons, cards</h2>
+      <p class="soft">Everything is a piece of paper with its top right corner snipped. Pressing pushes the sheet flat and the cut bites 4px deeper; the colour does not change. Focus is a ring that follows the cut.</p></div>
+    <div>
+      <div class="ground ground--board on-board">
+        <div><h3>On the board</h3>
+          <div class="row" style="gap:10px;align-items:center"><span class="tag">No. 41</span><span class="tag tag--board">House</span><span class="tag tag--sheet" data-sheet="sky">Friday</span><span class="tag tag--brass">Par 2</span><span class="tag tag--ok"><svg class="icon icon-16" aria-hidden="true"><use href="#i-check"/></svg>Holding</span><span class="tag tag--warn"><svg class="icon icon-16" aria-hidden="true"><use href="#i-close"/></svg>Dropped</span><span class="tag tag--note">u/papermoth</span></div>
+        <div class="states">
+          <button class="btn" type="button">Fold</button><button class="btn is-pressed" type="button">Fold</button><button class="btn" type="button" disabled>Fold</button><button class="btn is-focus" type="button">Fold</button>
+          <button class="btn btn--paper" type="button"><svg class="icon" aria-hidden="true"><use href="#i-unfold"/></svg>Unfold</button><button class="btn btn--paper is-pressed" type="button"><svg class="icon" aria-hidden="true"><use href="#i-unfold"/></svg>Unfold</button><button class="btn btn--paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-unfold"/></svg>Unfold</button><button class="btn btn--paper is-focus" type="button"><svg class="icon" aria-hidden="true"><use href="#i-unfold"/></svg>Unfold</button>
+          <button class="btn btn--quiet btn--icon" type="button" aria-label="Sound on"><svg class="icon" aria-hidden="true"><use href="#i-sound-on"/></svg></button><button class="btn btn--quiet btn--icon is-pressed" type="button" aria-label="Sound on"><svg class="icon" aria-hidden="true"><use href="#i-sound-on"/></svg></button><button class="btn btn--quiet btn--icon" type="button" aria-label="Sound on" disabled><svg class="icon" aria-hidden="true"><use href="#i-sound-on"/></svg></button><button class="btn btn--quiet btn--icon is-focus" type="button" aria-label="Sound on"><svg class="icon" aria-hidden="true"><use href="#i-sound-on"/></svg></button>
+          <small>Default</small><small>Pressed</small><small>Disabled</small><small>Focus</small>
+        </div></div>
+        <div><h3>Cards · leave your trap</h3>
+          <div class="traps">
+            <button class="card" type="button"><b>Trap A</b><br><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span><br><small class="soft">Default</small></button>
+            <button class="card is-pressed" type="button"><b>Trap B</b><br><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span><br><small class="soft">Pressed</small></button>
+            <button class="card is-disabled" type="button" aria-disabled="true"><b>Trap C</b><br><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span><br><small>Disabled</small></button>
+            <button class="card is-focus" type="button"><b>Trap D</b><br><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span><br><small class="soft">Focus</small></button>
+          </div></div>
+      </div>
+      <div class="ground ground--paper on-paper snipped">
+        <div><h3>On paper</h3>
+          <div class="row" style="gap:10px;align-items:center"><span class="tag tag--board">No. 41</span><span class="tag tag--sheet" data-sheet="marigold">Tuesday</span><span class="tag tag--brass">Par 2</span><span class="tag tag--ok"><svg class="icon icon-16" aria-hidden="true"><use href="#i-check"/></svg>Lit</span><span class="tag tag--warn"><svg class="icon icon-16" aria-hidden="true"><use href="#i-close"/></svg>Fell apart</span></div>
+        <div class="states">
+          <button class="btn" type="button">One more</button><button class="btn is-pressed" type="button">One more</button><button class="btn" type="button" disabled>One more</button><button class="btn is-focus" type="button">One more</button>
+          <button class="btn btn--quiet" type="button"><svg class="icon" aria-hidden="true"><use href="#i-comment"/></svg>Comment</button><button class="btn btn--quiet is-pressed" type="button"><svg class="icon" aria-hidden="true"><use href="#i-comment"/></svg>Comment</button><button class="btn btn--quiet" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-comment"/></svg>Comment</button><button class="btn btn--quiet is-focus" type="button"><svg class="icon" aria-hidden="true"><use href="#i-comment"/></svg>Comment</button>
+          <small>Default</small><small>Pressed</small><small>Disabled</small><small>Focus</small>
+        </div></div>
+        <div><h3>In use · result card</h3>
+          <div class="result">
+            <div class="row" style="gap:8px;align-items:center"><span class="tag tag--board">No. 41</span><span class="t-small soft">Thursday 3 December</span></div>
+            <div class="result__score"><span class="t-numeral">3</span><span><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span><br><span class="t-small">snips · par 2 · <svg class="icon icon-16" aria-hidden="true"><use href="#i-streak"/></svg><b style="margin-left:2px">12</b></span></span></div>
+            <hr>
+            <span class="t-small">Yesterday's flake: 38 tried · 12 matched your 3 · 2 beat you</span>
+            <span class="note">one more, cut by u/papermoth</span>
+            <div class="row" style="gap:12px"><button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-one-more"/></svg>One more</button><button class="btn btn--quiet btn--icon" type="button" aria-label="Par replay"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
+          </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-board">
+  <div class="wrap">
+    <div class="head"><span class="num">08</span><h2>Do, don't</h2>
+      <p class="soft">The short version of everything above.</p></div>
+    <div class="rules-grid">
+      <div class="rule">
+        <figure class="yes"><div class="demo"><div class="blank snipped" style="--snip:14px"></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>One 45° snip, top right.</span></figcaption></figure>
+        <figure class="no"><div class="demo"><div class="blank" style="border-radius:12px"></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>Round a corner, or snip two.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo"><div style="filter:var(--contact-board)"><div class="blank snipped" style="--snip:14px"></div></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>Contact shadow: 2px, no float.</span></figcaption></figure>
+        <figure class="no"><div class="demo"><div style="filter:drop-shadow(0 14px 14px rgb(0 0 0 / .6))"><div class="blank snipped" style="--snip:14px"></div></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>Lift paper off the table.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo"><div class="row" style="gap:18px;align-items:center;color:var(--label)"><svg class="icon icon-48" aria-hidden="true"><use href="#i-lamp-lit"/></svg><svg class="icon icon-48" aria-hidden="true"><use href="#i-pin-holding"/></svg></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>Lamp hollow, pin solid.</span></figcaption></figure>
+        <figure class="no"><div class="demo"><div class="row" style="gap:26px;align-items:center"><i class="dot" style="background:var(--lamp-core)"></i><i class="dot" style="background:var(--sheet-sky)"></i></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>Tell them apart by hue.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo"><span class="btn" style="pointer-events:none">Fold</span></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>--pin on Poppy, 4.88.</span></figcaption></figure>
+        <figure class="no"><div class="demo"><span class="btn" style="--on-face:#FFF;pointer-events:none">Fold</span></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>White on Poppy, 3.71.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo" style="color:var(--brass)"><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>Brass tally on the board.</span></figcaption></figure>
+        <figure class="no"><div class="demo demo--paper" style="color:var(--brass)"><span class="tally"><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-snip-mark"/></svg></span></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>Brass on paper, 2.15. Use ink.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo"><div class="blank snipped" style="--snip:14px;background:var(--sheet-lilac)"></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>Flat colour. Light only from lamps.</span></figcaption></figure>
+        <figure class="no"><div class="demo"><div class="blank snipped" style="--snip:14px;background:linear-gradient(135deg,#D8CCF5,#8E78C8)"></div></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>Gradients, gloss, glass, neon.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo"><span class="tag tag--warn"><svg class="icon icon-16" aria-hidden="true"><use href="#i-close"/></svg>Dropped</span></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>State colour with a shape and a word.</span></figcaption></figure>
+        <figure class="no"><div class="demo" style="background:var(--sheet-sage)"><i class="dot" style="background:var(--warn);width:16px;height:16px"></i></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>A bare red dot on a sheet, 2.33.</span></figcaption></figure>
+      </div>
+      <div class="rule">
+        <figure class="yes"><div class="demo"><img src="wordmark-on-board.svg" width="132" alt=""></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Do</b>The mark as drawn, offcut included.</span></figcaption></figure>
+        <figure class="no"><div class="demo"><img src="wordmark-on-board.svg" width="132" alt="" style="transform:scaleX(1.35) skewX(-12deg);filter:hue-rotate(160deg) saturate(2)"></div><figcaption><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><b>Don't</b>Stretch, slant, recolour or outline it.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="on-board">
+  <div class="wrap soft">assets/tokens.css · assets/brand/ · assets/icons/ (33 files, inlined above as a sprite for this page only). Sample handles are fictional.</div>
+</footer>
+
+</body>
+</html>

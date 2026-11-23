@@ -1,0 +1,42 @@
+{{head 04 Unfolded check}}
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <img class="bar__mark" src="../brand/wordmark-on-board.svg" alt="SNIP">
+    <div class="bar__side">
+      <p class="meta">{{ic sheet-stack-3}} Sheet 1 of 3</p>
+      <button class="iconbtn" aria-label="Sound is on. Turn it off">{{ic sound-on}}</button>
+    </div>
+  </header>
+
+  <!-- Sheet 1, four snips in. The triangle let four lamps through; the greedy corner cut
+       took the paper out from under one pin. The middle lamp is still under paper. -->
+  <div class="flakeview">
+    <img src="art/today-check.svg" alt="The flake unfolded on the board. Four lamps shine through holes. The middle lamp is still covered and shows as an ink ring. One pin at the lower right has fallen off the paper.">
+    <span class="tag callout" style="left:50%;top:57%;transform:translateX(-50%)">{{ic lamp-dim icon-16}} Still covered</span>
+    <span class="tag tag--warn callout" style="right:10px;top:80.5%">{{ic pin-dropped icon-16}} Pin dropped</span>
+  </div>
+
+  <ul class="readout" aria-label="Where this sheet stands">
+    <li>
+      <span class="readout__marks" aria-hidden="true"><span class="is-lit">{{ic lamp-lit}}</span><span class="is-lit">{{ic lamp-lit}}</span><span class="is-lit">{{ic lamp-lit}}</span><span class="is-lit">{{ic lamp-lit}}</span><span class="is-dim">{{ic lamp-dim}}</span></span>
+      4 of 5 lamps through
+    </li>
+    <li>
+      <span class="readout__marks" aria-hidden="true"><span class="is-held">{{ic pin-holding}}</span><span class="is-held">{{ic pin-holding}}</span><span class="is-held">{{ic pin-holding}}</span><span class="is-dropped">{{ic pin-dropped}}</span></span>
+      3 of 4 pins holding
+    </li>
+  </ul>
+
+  <section class="verdict">
+    <h1 class="t-title">Four lamps through. One pin let go.</h1>
+    <p class="t-body soft">Paper doesn’t grow back, so that pin stays dropped on this sheet. Start clean, or keep cutting for the look of it.</p>
+  </section>
+
+  <div class="actions">
+    <button class="btn btn--lg btn--block">{{ic fresh-sheet}} Fresh sheet <span class="btn__sub">· 2 left</span></button>
+    <button class="btn btn--quiet btn--block">{{ic scissors}} Keep cutting</button>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP — motion demo</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  html, body { margin: 0; background: var(--board, #1B2330); color: var(--label, #F6F1E7); font: 400 15px/1.45 var(--font-ui, Verdana, sans-serif); }
+  main { max-width: 1040px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  h1 { font: 600 28px/1.05 var(--font-display, Georgia, serif); margin: 4px 0 0; justify-self: start; }
+  h1 small { font: 500 20px/1 var(--font-note, cursive); color: var(--label-soft, #ACABA9); margin-left: 10px; }
+  #stage { display: block; width: var(--stage, 600px); height: var(--stage, 600px); max-width: 100%; background: var(--board, #1B2330); }
+  .caption { font: 700 12px/1.2 var(--font-ui, Verdana, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--label-soft, #ACABA9); min-height: 15px; }
+  /* the control strip: one long cut-paper tag, one corner snipped */
+  .strip { width: 100%; box-sizing: border-box; background: var(--label, #F6F1E7); color: var(--ink, #1B2330); padding: 12px 16px 14px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); box-shadow: inset 0 -3px 0 var(--label-shade, #E4DCCB);
+    display: grid; gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row > label { font: 700 12px/1.2 var(--font-ui, Verdana, sans-serif); letter-spacing: .08em; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center; }
+  .cut { appearance: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 16px 1px 12px; cursor: pointer;
+    font: 700 15px/1 var(--font-ui, Verdana, sans-serif); color: var(--label, #F6F1E7); background: var(--board, #1B2330);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); transition: transform 90ms cubic-bezier(.2,.7,.2,1); }
+  .cut:active { transform: translateY(1px); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+  .cut:focus-visible, select:focus-visible, input:focus-visible { outline: 2.5px solid var(--ink, #1B2330); outline-offset: 2.5px; }
+  .cut.hero { background: var(--accent, #E4553B); color: var(--pin, #101622); }
+  .cut[aria-pressed="true"] { background: var(--brass, #C9A227); color: var(--pin, #101622); }
+  .cut[aria-pressed="true"]::before { content: "\2713\00a0"; }   /* state is a shape as well as a colour */
+  select { min-height: 44px; border: 0; padding: 0 12px; font: 700 15px/1 var(--font-ui, Verdana, sans-serif); color: var(--ink, #1B2330);
+    background: var(--label-shade, #E4DCCB); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+  input[type=range] { flex: 1 1 260px; min-height: 44px; accent-color: var(--accent, #E4553B); }
+  output { font: 600 20px/1 var(--font-display, Georgia, serif); font-variant-numeric: tabular-nums; min-width: 8.5ch; text-align: right; }
+  #report { width: 100%; white-space: pre-wrap; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--label-soft, #ACABA9); margin: 0; }
+  #log { font: 500 18px/1.1 var(--font-note, cursive); color: var(--ink-soft, #585D63); min-height: 20px; }
+  body.shot h1, body.shot .strip { display: none; }
+  body.shot main { padding: 8px; gap: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Motion <small>fold · snip · unfold</small></h1>
+  <canvas id="stage" aria-label="Animation stage"></canvas>
+  <div class="caption" id="caption"></div>
+  <section class="strip" aria-label="Controls">
+    <div class="row">
+      <label>Fixture <select id="fixture"></select></label>
+      <label>Fold <select id="fold"></select></label>
+      <button class="cut" id="reduced" aria-pressed="false">Reduced motion</button>
+      <button class="cut" id="sound" aria-pressed="false">Sound</button>
+      <button class="cut" id="speed" aria-pressed="false">0.25×</button>
+    </div>
+    <div class="row" id="seqs">
+      <button class="cut hero" data-seq="unfold">Unfold</button>
+      <button class="cut" data-seq="fold">Fold</button>
+      <button class="cut" data-seq="snip">Snip</button>
+      <button class="cut" data-seq="lamps">Lamps catch</button>
+      <button class="cut" data-seq="pintick">Pin tick</button>
+      <button class="cut" data-seq="pindrop">Pin drop</button>
+      <button class="cut" data-seq="lock">Score lock</button>
+      <button class="cut" data-seq="sheet">Fresh sheet</button>
+      <button class="cut" data-seq="confetti">Confetti</button>
+      <button class="cut" data-seq="fallapart">Falls apart</button>
+    </div>
+    <div class="row">
+      <button class="cut" id="play">Play</button>
+      <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Scrub the timeline">
+      <output id="time">0.000 s</output>
+    </div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+  <pre id="report"></pre>
+</main>
+<script type="module">
+import { createMotion } from './fold-anim.js';
+import { getFixtures } from '../materials/flake-fixtures.js';
+import { FOLDS } from '../materials/flake-geometry.js';
+import { renderFlake } from '../materials/paper-render.js';
+
+const q = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+const shot = q.has('shot') || q.has('t');
+if (shot) document.body.classList.add('shot');
+const size = +q.get('size') || (shot ? Math.min(innerWidth, innerHeight) - 44 : Math.min(600, innerWidth - 32));
+document.documentElement.style.setProperty('--stage', size + 'px');
+
+const fixtures = getFixtures().map((f) => ({ ...f }));
+// one deliberately ruined sheet, for the confetti ending
+fixtures.push({ name: 'fell-apart', fold: 'half', sheet: 'poppy', seed: 9, snips: [['g1_-4', 'g1_4']], lamps: [], pins: [], log: ['cut'] });
+for (const f of fixtures) $('fixture').add(new Option(f.name, f.name));
+$('fold').add(new Option('(fixture’s)', ''));
+for (const f of FOLDS) $('fold').add(new Option(`${f.name} · ${f.layers} layers`, f.id));
+
+const canvas = $('stage');
+// ?maxDpr= and ?motionScale= are for measuring on devices; window.snipDemo is the handle the bench scripts use.
+const opt = (k) => (q.has(k) ? +q.get(k) : undefined);
+const motion = createMotion(canvas, { width: size, height: size, maxDpr: opt('maxDpr'), motionScale: opt('motionScale'), flapSprites: q.get('flapSprites') !== '0' });
+const tl = motion.timeline;
+window.snipDemo = { motion, tl };
+let current = 'unfold', audio = null;
+
+const fixture = () => fixtures.find((f) => f.name === $('fixture').value) || fixtures[0];
+function sceneFor(seq) {
+  const f = seq === 'fallapart' ? fixtures[fixtures.length - 1] : fixture();
+  const fold = $('fold').value || f.fold, own = fold === f.fold;
+  // a different fold cannot reuse the fixture's lattice ids: show it as a fresh sheet
+  return { f, scene: { fold, sheet: f.sheet, seed: f.seed, snips: own ? f.snips : [], lamps: own ? f.lamps : [], pins: own ? f.pins : [] } };
+}
+function build(seq, autoplay) {
+  current = seq;
+  const { f, scene } = sceneFor(seq), o = { autoplay };
+  motion.setScene(scene);
+  switch (seq) {
+    case 'fold': motion.setScene({ snips: [] }); motion.fold(scene.fold, o); break;
+    case 'snip': {
+      let i = scene.snips.length - 1;
+      if (f.log) for (let k = scene.snips.length - 1; k >= 0; k--) if (f.log[k] === 'cut') { i = k; break; }
+      if (i < 0) { motion.setScene({ snips: [] }); const L = FOLDS.find((x) => x.id === scene.fold).lattice; motion.snipCut(L[1].id, L[L.length - 2].id, undefined, o); break; }
+      motion.setScene({ snips: scene.snips.slice(0, i) });
+      motion.snipCut(scene.snips[i][0], scene.snips[i][1], FOLDS.find((x) => x.id === scene.fold).layers, o);
+      break;
+    }
+    case 'lamps': motion.lampsCatch(null, o); break;
+    case 'pintick': motion.pinTick(0, o); break;
+    case 'pindrop': motion.pinDrop(0, o); break;
+    case 'pins': motion.pinsCheck(o); break;
+    case 'lock': motion.scoreLock({ ...o, text: `${scene.snips.length} snips`, note: 'PAR · LOCKED' }); break;
+    case 'sheet': motion.sheetIn(o); break;
+    case 'confetti': motion.confetti(o); break;
+    case 'still-folded': motion.still('folded'); break;
+    case 'still-unfolded': motion.still('unfolded'); break;
+    case 'fallapart':
+    default: motion.unfold(null, null, { ...o, lock: q.has('lock'), tail: q.get('tail') !== '0' }); break;
+  }
+  motion.prepareIdle();   // warm the sprites while the player is still looking, not when they tap
+  $('scrub').max = tl.duration || 1;
+  $('caption').textContent = `${seq} · ${f.name}${$('fold').value ? ' as ' + $('fold').value : ''} · ${tl.duration.toFixed(2)} s${motion.reducedMotion ? ' · reduced motion' : ''}`;
+}
+
+tl.on('tick', ({ t }) => { $('scrub').value = t; $('time').textContent = t.toFixed(3) + ' s'; $('play').textContent = tl.playing ? 'Pause' : 'Play'; });
+tl.on('end', () => { $('play').textContent = 'Play'; });
+tl.on('cue', (e) => { $('log').textContent = `${e.t.toFixed(2)} s  ${e.name}`; });
+
+$('seqs').addEventListener('click', (e) => { const b = e.target.closest('[data-seq]'); if (b) build(b.dataset.seq, true); });
+$('fixture').addEventListener('change', () => build(current === 'fallapart' ? 'unfold' : current, false));
+$('fold').addEventListener('change', () => build(current, false));
+$('scrub').addEventListener('input', () => { tl.pause(); tl.seek(+$('scrub').value); });
+$('play').addEventListener('click', () => { if (tl.playing) { tl.pause(); $('play').textContent = 'Play'; } else tl.play(); });
+$('speed').addEventListener('click', () => { const slow = tl.speed === 1; tl.speed = slow ? 0.25 : 1; $('speed').setAttribute('aria-pressed', slow); });
+$('reduced').addEventListener('click', () => { motion.reducedMotion = !motion.reducedMotion; $('reduced').setAttribute('aria-pressed', motion.reducedMotion); build(current, false); });
+$('sound').addEventListener('click', async () => {
+  const on = $('sound').getAttribute('aria-pressed') !== 'true';
+  try {
+    if (!audio) { audio = await import('../sound/snip-audio.js'); motion.bindAudio(audio); }
+    if (on && audio.init) audio.init();
+    if (audio.setMuted) audio.setMuted(!on);
+    $('sound').setAttribute('aria-pressed', on);
+  } catch (err) { $('log').textContent = 'Sound unavailable — the demo carries on muted.'; }
+});
+$('reduced').setAttribute('aria-pressed', motion.reducedMotion);
+
+// ── URL parameters: ?seq=unfold&fixture=<name|index>&fold=<id>&t=<seconds|end>&reduced=1&speed=0.25&check=1&bench=1 ──
+const fx = q.get('fixture');
+if (fx != null) $('fixture').value = fixtures[+fx] ? fixtures[+fx].name : fx;
+if (q.get('fold')) $('fold').value = q.get('fold');
+if (q.has('reduced')) { motion.reducedMotion = q.get('reduced') !== '0'; $('reduced').setAttribute('aria-pressed', motion.reducedMotion); }
+if (q.get('speed')) { tl.speed = +q.get('speed'); $('speed').setAttribute('aria-pressed', tl.speed !== 1); }
+const seq0 = q.get('seq') || 'unfold';
+build(seq0, false);
+if (q.has('t')) tl.seek(q.get('t') === 'end' ? tl.duration : +q.get('t'));
+if (q.has('play')) { const seen = []; let frames = 0; tl.on('cue', (e) => seen.push(e.name)); tl.on('tick', () => { frames++; $('report').textContent = `play: ${frames} frames, reached ${tl.time.toFixed(2)} s of ${tl.duration.toFixed(2)} s${tl.playing ? '' : ' (ended)'}; cues in order: ${seen.join(' ')}`; }); tl.play(); }
+
+const report = [];
+const ctx = canvas.getContext('2d');
+if (q.has('check')) {
+  // does the last frame of the sequence equal the static renderer's own unfolded render, pixel for pixel?
+  const grab = () => ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const ref = document.createElement('canvas'); ref.width = canvas.width; ref.height = canvas.height;
+  const rc = ref.getContext('2d'); rc.scale(motion.dpr, motion.dpr);
+  const s = motion.scene;
+  renderFlake(rc, { fold: s.fold, snips: s.snips, sheetColour: s.sheet, lamps: s.lamps, pins: s.pins, seed: s.seed, state: 'unfolded', width: size, height: size });
+  const want = rc.getImageData(0, 0, ref.width, ref.height).data;
+  const cmp = (label) => { const got = grab(); let max = 0, n = 0; for (let i = 0; i < got.length; i++) { const d = Math.abs(got[i] - want[i]); if (d > max) max = d; if (d > 2 && i % 4 !== 3) n++; } report.push(`${label}: max channel diff ${max}, channels off by >2: ${n} of ${got.length * 0.75}`); };
+  tl.seek(tl.duration); cmp(`final frame (t=${tl.duration.toFixed(2)}) vs static render`);
+  const m = tl.sequence.marks.unfold;
+  if (m) { tl.seek(m.end); cmp(`paper landed, lamps still dim (t=${m.end.toFixed(2)}) vs static render`); }
+  if (q.has('t')) tl.seek(q.get('t') === 'end' ? tl.duration : +q.get('t'));
+  // ?check&checkplay: the same comparison after a real, clock-driven playback, which drops the canvas
+  // resolution while the sheet is in flight. The canvas must come back whole and identical.
+  if (q.has('checkplay')) {
+    let minW = canvas.width; const off = tl.on('tick', () => { minW = Math.min(minW, canvas.width); });
+    tl.seek(0); tl.play().then(() => {
+      off(); cmp(`after real playback (canvas ${canvas.width}px, lowest in flight ${minW}px, flight scale ${motion.motionScale})`);
+      tl.seek(tl.duration * 0.3); tl.play(); tl.pause(); report.push(`paused mid-flight: canvas ${canvas.width}px (must be full)`);
+      $('report').textContent = report.join('\n'); document.documentElement.dataset.played = '1';
+    });
+  }
+}
+if (q.has('bench')) {
+  const flush = () => ctx.getImageData(0, 0, 1, 1);
+  const N = 120, D = tl.duration, ms = [];
+  const sc = motion.scene, p0 = performance.now(); motion.setScene({ seed: sc.seed + 1000 }); motion.prepare(); const first = performance.now() - p0; motion.setScene({ seed: sc.seed });
+  for (let i = 0; i < N; i++) { const a = performance.now(); tl.seek((D * i) / (N - 1)); flush(); ms.push(performance.now() - a); }
+  ms.sort((a, b) => a - b);
+  report.push(`bench ${seq0} · ${fixture().name} · ${size}px @${motion.dpr}x: sprite build (prepare, once per scene) ${first.toFixed(1)} ms; per frame mean ${(ms.reduce((a, b) => a + b, 0) / N).toFixed(2)} ms, p95 ${ms[Math.floor(N * 0.95)].toFixed(2)} ms, max ${ms[N - 1].toFixed(2)} ms (seek + raster, ${N} frames)`);
+}
+if (report.length) $('report').textContent = report.join('\n');
+document.documentElement.dataset.ready = '1';
+</script>
+</body>
+</html>

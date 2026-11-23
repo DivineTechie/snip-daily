@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP · 03 Play</title>
+<!-- Preview only: the shipped post bundles these three families as woff2 (see ../brand/README.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <img class="bar__mark" src="../brand/wordmark-on-board.svg" alt="SNIP">
+    <div class="bar__side">
+      <span class="tag tag--sheet">No. 41 · Thursday</span>
+      <button class="iconbtn" aria-label="Sound is on. Turn it off"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9H6.5L11.5 4.5V19.5L6.5 15H2.5ZM15.79 8.4A5.6 5.6 0 0 1 15.79 15.6L14.18 14.25A3.5 3.5 0 0 0 14.18 9.75ZM18.78 5.44A9.8 9.8 0 0 1 18.78 18.56L17.22 17.15A7.7 7.7 0 0 0 17.22 6.85Z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- State shown: one snip made (a slit so far), first tap of the second snip placed,
+       finger resting on the candidate second point. Nothing is cut until that tap lands. -->
+  <div class="stage">
+    <img src="art/today-wedge-play.svg" alt="The sheet folded in eighths, standing on its tip. One slit is cut. Pencil ghosts show where the lamps and pins fall on the wedge.">
+    <button class="tick" style="left:44.85%;top:69.52%" aria-label="First point, placed. Tap to lift it"></button>
+    <button class="tick tick--under-finger" style="left:32.43%;top:48.17%" aria-label="Second point. Tap to cut"></button>
+    <p class="note stage__note" style="left:28.7%;top:39.05%">tap to cut</p>
+
+    <button class="mini" aria-label="The sheet so far, unfolded. Tap to unfold">
+      <span class="frame"><span class="pane"><img src="art/today-mini.svg" alt=""></span></span>
+      <span class="mini__cap">so far</span>
+    </button>
+  </div>
+
+  <div class="playbar">
+    <p class="tally" aria-label="1 snip so far"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.13 1.63L10.5 10.64L10.62 16.9L12.7 17.22L14.53 12.13ZM13.6 13.24L7.41 14.21L6.74 12.22L11.43 9.53L21.49 6.13Z"/><path fill-rule="evenodd" d="M7.56 19.73a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0ZM9.51 19.73a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM0.82 14.07a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0ZM2.77 14.07a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z"/></svg><span class="num tally__n">1</span><span class="t-caps tally__label">snip</span></p>
+    <p class="meta sheets"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9H12L15 12V21H3ZM6 6H15L18 9V18H16V11.59L12.41 8H6ZM9 3H18L21 6V15H19V8.59L15.41 5H9Z"/></svg> Sheet 1 of 3</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn--lg btn--block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.65 18.07L4.65 3.51A17 17 0 0 1 11.93 5.46Z"/><path opacity=".6" d="M5.78 18.72L13.06 6.11A17 17 0 0 1 18.39 11.44Z"/><path opacity=".3" d="M6.43 19.85L19.04 12.57A17 17 0 0 1 20.99 19.85Z"/></svg> Unfold</button>
+  </div>
+</main>
+</body>
+</html>

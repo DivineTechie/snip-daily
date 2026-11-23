@@ -1,0 +1,11 @@
+{
+  "name": "snip-solver",
+  "private": true,
+  "type": "module",
+  "description": "SNIP offline par solver, daily generator and player-flake deriver. No dependencies.",
+  "scripts": {
+    "measure": "node measure.mjs",
+    "generate": "node generate.mjs",
+    "test": "node test.mjs"
+  }
+}

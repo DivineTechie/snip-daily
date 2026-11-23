@@ -1,0 +1,19 @@
+{{head 01 Inline post}}
+<body>
+<!-- The in-feed post. Height is fixed at 512px; one component, four container widths
+     (layout switches on container queries, not the viewport).
+     Row 1: a choose-a-fold day. The uncut sheet is the hero: the feed shows the puzzle itself.
+     Row 2: Monday, fixed fold. The sheet arrives folded and the first snip can be made in the feed. -->
+<main class="feed">
+{{post 288 Narrowest feed column}}
+{{post 360 Small phone feed}}
+{{post 412 Phone feed}}
+{{post 640 Desktop feed}}
+<div class="feed__break"></div>
+{{postwedge 288 Monday · first snip in the feed}}
+{{postwedge 360 Monday · small phone}}
+{{postwedge 412 Monday · phone feed}}
+{{postwedge 640 Monday · desktop feed}}
+</main>
+</body>
+</html>

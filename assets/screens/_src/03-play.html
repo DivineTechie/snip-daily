@@ -1,0 +1,36 @@
+{{head 03 Play}}
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <img class="bar__mark" src="../brand/wordmark-on-board.svg" alt="SNIP">
+    <div class="bar__side">
+      <span class="tag tag--sheet">No. 41 · Thursday</span>
+      <button class="iconbtn" aria-label="Sound is on. Turn it off">{{ic sound-on}}</button>
+    </div>
+  </header>
+
+  <!-- State shown: one snip made (a slit so far), first tap of the second snip placed,
+       finger resting on the candidate second point. Nothing is cut until that tap lands. -->
+  <div class="stage">
+    <img src="art/today-wedge-play.svg" alt="The sheet folded in eighths, standing on its tip. One slit is cut. Pencil ghosts show where the lamps and pins fall on the wedge.">
+    <button class="tick" style="left:44.85%;top:69.52%" aria-label="First point, placed. Tap to lift it"></button>
+    <button class="tick tick--under-finger" style="left:32.43%;top:48.17%" aria-label="Second point. Tap to cut"></button>
+    <p class="note stage__note" style="left:28.7%;top:39.05%">tap to cut</p>
+
+    <button class="mini" aria-label="The sheet so far, unfolded. Tap to unfold">
+      <span class="frame"><span class="pane"><img src="art/today-mini.svg" alt=""></span></span>
+      <span class="mini__cap">so far</span>
+    </button>
+  </div>
+
+  <div class="playbar">
+    <p class="tally" aria-label="1 snip so far">{{ic scissors}}<span class="num tally__n">1</span><span class="t-caps tally__label">snip</span></p>
+    <p class="meta sheets">{{ic sheet-stack-3}} Sheet 1 of 3</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn--lg btn--block">{{ic unfold}} Unfold</button>
+  </div>
+</main>
+</body>
+</html>

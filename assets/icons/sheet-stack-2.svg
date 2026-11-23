@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <title>Two sheets left</title>
+  <path d="M3 9H12L15 12V21H3ZM6 6H15L18 9V18H16V11.59L12.41 8H6Z"/>
+  <path opacity=".3" d="M9 3H18L21 6V15H19V8.59L15.41 5H9Z"/>
+</svg>

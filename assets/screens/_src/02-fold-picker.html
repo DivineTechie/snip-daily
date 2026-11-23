@@ -1,0 +1,47 @@
+{{head 02 Fold picker}}
+<body>
+<main class="screen" data-sheet="sage">
+  <header class="bar">
+    <img class="bar__mark" src="../brand/wordmark-on-board.svg" alt="SNIP">
+    <div class="bar__side">
+      <span class="tag tag--sheet">No. 41 · Thursday</span>
+      <button class="iconbtn" aria-label="Sound is on. Turn it off">{{ic sound-on}}</button>
+    </div>
+  </header>
+
+  <section class="lede">
+    <h1 class="t-display">Pick a fold.</h1>
+    <p class="t-body soft">One snip goes through every layer. You get three sheets. The fold is yours to change until the first snip.</p>
+  </section>
+
+  <!-- the board, read before any scissors: lamps under the sheet, pins through it -->
+  <figure class="sheetview">
+    <img src="art/today-sheet.svg" alt="Today's sage sheet, uncut. Five lamps lie under it, drawn as ink rings. Four pins go through it.">
+    <figcaption>
+      <ul class="legend">
+        <li>{{ic lamp-dim}} 5 lamps want holes</li>
+        <li>{{ic pin-holding}} 4 pins want paper</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <div class="folds">
+      <button class="card fold" aria-label="Fold in half, 2 layers">
+        {{ic fold-half}}
+        <span class="fold__count"><span class="num">2</span> layers</span>
+        <span class="t-caps fold__name">Half</span>
+      </button>
+      <button class="card fold" aria-label="Fold in quarters, 4 layers">
+        {{ic fold-quarter}}
+        <span class="fold__count"><span class="num">4</span> layers</span>
+        <span class="t-caps fold__name">Quarter</span>
+      </button>
+      <button class="card fold" aria-label="Fold in eighths, 8 layers">
+        {{ic fold-eighth}}
+        <span class="fold__count"><span class="num">8</span> layers</span>
+        <span class="t-caps fold__name">Eighth</span>
+      </button>
+  </div>
+</main>
+</body>
+</html>

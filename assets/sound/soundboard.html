@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP soundboard</title>
+<style>
+  :root {
+    --board: #1B2330; --board-raised: #26303F; --ink: #1B2330;
+    --label: #F6F1E7; --label-shade: #E4DCCB;
+    --lamp-core: #FFD166; --lamp-halo: #FF9F1C; --pin: #101622;
+    --accent: #E4553B; --brass: #C9A227; --ok: #3E8E6A; --warn: #C2452D;
+    --oat: #EFE6D2; --marigold: #F0B63A; --sage: #9DB89A; --sky: #8FC1DC; --blush: #F2B5B0; --lilac: #B9A7DD;
+    --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui: "Atkinson Hyperlegible", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --pencil: "Caveat", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+    --snip: 14px;
+    --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .19 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--board); }
+  body {
+    margin: 0; padding: 20px 16px 48px; background: var(--board); color: var(--label);
+    font: 16px/1.4 var(--ui); -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font: 600 44px/1 var(--display); margin: 0; letter-spacing: 0.01em; }
+  h1 small { font: 400 22px/1 var(--pencil); color: var(--label-shade); margin-left: 10px; letter-spacing: 0; }
+  .lede { margin: 8px 0 18px; color: var(--label-shade); max-width: 60ch; }
+
+  /* The signature motif: one 45° corner cut off everything made of paper. */
+  .cut { clip-path: polygon(0 0, calc(100% - var(--snip)) 0, 100% var(--snip), 100% 100%, 0 100%); }
+  .shadow { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
+
+  .rail { background: var(--board-raised); padding: 14px; margin-bottom: 18px; }
+  .rail-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .scope-wrap { position: relative; margin-top: 12px; background: var(--board); }
+  #scope { display: block; width: 100%; height: 96px; }
+  .meter-row { display: flex; gap: 12px; align-items: center; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  #meter { flex: 1; height: 16px; display: block; background: var(--board); }
+  .readout { min-width: 9.5em; text-align: right; font-size: 14px; color: var(--label-shade); }
+  #status { margin-top: 8px; font: 20px/1.2 var(--pencil); color: var(--lamp-core); min-height: 24px; }
+
+  button, .tag, label.tag { font: inherit; }
+  .paper {
+    background-color: var(--label); background-image: var(--fibre); color: var(--ink);
+    border: 0; padding: 10px 14px; min-height: 44px; cursor: pointer; text-align: left;
+  }
+  .paper:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--lamp-core); outline-offset: 3px; }
+  .paper:active, .paper.is-playing { transform: translateY(2px); }
+  .btn-wrap { display: block; }
+  .btn-wrap:has(.paper:active), .btn-wrap:has(.is-playing) { filter: none; }
+
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  .toggle svg { width: 26px; height: 22px; flex: none; }
+  .toggle[aria-pressed="true"] { background-color: var(--label-shade); }
+  .primary { background-color: var(--accent); color: var(--ink); font: 700 20px/1.1 var(--ui); padding: 12px 22px 12px 16px; min-height: 52px; }
+  .slider { display: inline-flex; align-items: center; gap: 8px; color: var(--label); font-size: 15px; }
+  input[type=range] { accent-color: var(--brass); width: 150px; height: 44px; margin: 0; }
+  select { font: inherit; min-height: 44px; background: var(--label); color: var(--ink); border: 0; padding: 0 8px; }
+
+  .timeline { position: relative; height: 26px; margin-top: 12px; background: var(--board); }
+  .timeline i { position: absolute; top: 5px; width: 4px; height: 16px; background: var(--label-shade); opacity: 0.45; transform: translateX(-2px); }
+  .timeline i.fired { background: var(--lamp-core); opacity: 1; top: 1px; height: 24px; }
+  .timeline i.tone { width: 8px; height: 8px; top: 9px; transform: translateX(-4px) rotate(45deg); }
+  .timeline i.tone.fired { width: 12px; height: 12px; top: 7px; transform: translateX(-6px) rotate(45deg); }
+
+  section { margin-top: 22px; }
+  .tag {
+    display: inline-block; color: var(--ink); padding: 4px 22px 4px 10px; font: 600 20px/1.2 var(--display);
+    --snip: 10px;
+  }
+  .hint { font: 19px/1.2 var(--pencil); color: var(--label-shade); margin-left: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 12px; margin-top: 12px; }
+  .grid .btn-wrap { display: flex; }
+  .cue { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 8px; }
+  .cue canvas { margin-top: auto; }
+  .cue-name { font-weight: 700; font-size: 16px; padding-right: 10px; overflow-wrap: break-word; }
+  .cue-note { font: 18px/1.1 var(--pencil); color: #3d4656; min-height: 38px; }
+  .cue canvas { width: 100%; height: 30px; flex: none; display: block; }
+  .cue-meta { font-size: 12.5px; color: #3d4656; font-variant-numeric: tabular-nums; }
+  .cue.is-playing .cue-name::after { content: " ✂"; color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+
+  .lamps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .lamp { background: none; border: 0; padding: 0; width: 56px; cursor: pointer; color: var(--label-shade); font-size: 13px; text-align: center; }
+  .lamp svg { width: 56px; height: 56px; display: block; }
+  .lamp .ring { fill: none; stroke: var(--label-shade); stroke-width: 3; }
+  .lamp .rays { stroke: var(--label-shade); stroke-width: 2.5; stroke-linecap: round; opacity: 0.5; }
+  .lamp .core, .lamp .halo { opacity: 0; }
+  .lamp.lit .ring { stroke: var(--lamp-core); }
+  .lamp.lit .core { opacity: 1; fill: var(--lamp-core); }
+  .lamp.lit .halo { opacity: 1; }
+  .lamp.lit .rays { stroke: var(--lamp-core); opacity: 1; stroke-width: 3.5; }
+  .lamp.lit { color: var(--lamp-core); }
+  .lamp:focus-visible { outline: 3px solid var(--lamp-core); outline-offset: 2px; }
+
+  footer { margin-top: 28px; color: var(--label-shade); font-size: 14px; }
+  code { font: 13px ui-monospace, Menlo, monospace; background: var(--board-raised); padding: 1px 5px; }
+  #loadfail { display: none; background: var(--warn); color: var(--label); padding: 12px 14px; margin-bottom: 14px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .paper:active, .paper.is-playing { transform: none; } }
+</style>
+</head>
+<body>
+<main id="board">
+  <h1>SNIP <small>soundboard</small></h1>
+  <p class="lede">Every sound below is synthesised in the browser from oscillators and one noise buffer. Nothing is sampled. The page is silent until your first tap.</p>
+  <div id="loadfail" class="cut">The sound module could not be loaded. ES modules do not load from file:// — run <code>node render-check.mjs --serve</code> in this folder and open the address it prints.</div>
+
+  <div class="rail cut">
+    <div class="rail-row">
+      <span class="btn-wrap shadow"><button id="mute" class="paper cut toggle" aria-pressed="false">
+        <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8h5l6-6v18l-6-6H2z" fill="#1B2330"/><g id="mute-waves"><path d="M16 7q3 4 0 8M19 4q5 7 0 14" fill="none" stroke="#1B2330" stroke-width="2.4" stroke-linecap="round"/></g><path id="mute-cut" d="M15 5l9 12" stroke="#C2452D" stroke-width="3.2" stroke-linecap="round" style="display:none"/></svg>
+        <span id="mute-text">Sound on</span></button></span>
+      <label class="slider">Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Master volume"></label>
+      <span class="btn-wrap shadow"><button id="reduced" class="paper cut toggle" aria-pressed="false">Reduced sound: off</button></span>
+      <span class="btn-wrap shadow" style="margin-left:auto"><button id="session" class="paper cut primary">Play a full session</button></span>
+    </div>
+    <div id="timeline" class="timeline" aria-hidden="true"></div>
+    <div class="scope-wrap"><canvas id="scope" aria-label="Oscilloscope of the engine output"></canvas></div>
+    <div class="meter-row">
+      <canvas id="meter" aria-label="Output level meter"></canvas>
+      <span class="readout" id="readout">peak — dBFS</span>
+    </div>
+    <div id="status" role="status" aria-live="polite">Tap anything. Sound stays off until you do.</div>
+  </div>
+
+  <div id="sections"></div>
+
+  <footer>
+    <p>The strip on each button is that cue rendered offline (OfflineAudioContext, fixed seed), so the page can be checked without ears. Live playback varies a little every time on purpose.</p>
+    <p>Numbers for every cue: <code>node render-check.mjs</code> · written up in <code>sound-spec.md</code>.</p>
+  </footer>
+</main>
+
+<script>
+  // If the module below never runs (file:// or a syntax error), say so on the page.
+  setTimeout(function () { if (!window.__snipLoaded) document.getElementById('loadfail').style.display = 'block'; }, 1200);
+</script>
+<script type="module">
+import * as snd from './snip-audio.js';
+import { createEngine, sessionScript, lampDegree } from './snip-audio.js';
+window.__snipLoaded = true;
+
+const $ = (id) => document.getElementById(id);
+const NOTE_NAMES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6', 'G6', 'A6', 'C7'];
+const FOLDS = { 2: 'Half', 4: 'Quarter', 6: 'Sixth', 8: 'Eighth', 12: 'Twelfth' };
+const ui = { layers: 8, steps: 3, lamps: 5, perfect: true, streak: 12 };
+
+// ── board definition ────────────────────────────────────────────────────────
+const SECTIONS = [
+  { title: 'Scissors', colour: 'var(--marigold)', hint: 'brass blades through the wedge',
+    controls: 'layers',
+    cues: [
+      { id: 'snip', name: 'snip(layers)', note: 'slide, then the click — never twice alike', fn: (e, o) => e.snip(ui.layers, o), dep: 'layers', win: 0.5 },
+      { id: 'snip0', name: 'snip · crisp', note: 'variant 0', fn: (e, o) => e.snip(ui.layers, { ...o, variant: 0 }), dep: 'layers', win: 0.5 },
+      { id: 'snip1', name: 'snip · draw', note: 'variant 1, a longer pull', fn: (e, o) => e.snip(ui.layers, { ...o, variant: 1 }), dep: 'layers', win: 0.5 },
+      { id: 'snip2', name: 'snip · double', note: 'variant 2, blade chatter', fn: (e, o) => e.snip(ui.layers, { ...o, variant: 2 }), dep: 'layers', win: 0.5 },
+      { id: 'snip3', name: 'snip · short', note: 'variant 3, springs back', fn: (e, o) => e.snip(ui.layers, { ...o, variant: 3 }), dep: 'layers', win: 0.5 },
+    ] },
+  { title: 'Paper', colour: 'var(--oat)', hint: 'folding, opening, falling',
+    controls: 'steps',
+    cues: [
+      { id: 'fold1', name: 'foldCrease(1)', note: 'first fold', fn: (e, o) => e.foldCrease(1, o), win: 0.5 },
+      { id: 'fold2', name: 'foldCrease(2)', note: 'a little higher', fn: (e, o) => e.foldCrease(2, o), win: 0.5 },
+      { id: 'fold3', name: 'foldCrease(3)', note: 'stiffer still', fn: (e, o) => e.foldCrease(3, o), win: 0.5 },
+      { id: 'fold4', name: 'foldCrease(4)', note: 'thick wedge', fn: (e, o) => e.foldCrease(4, o), win: 0.5 },
+      { id: 'unfold', name: 'unfold\u200BRustle(steps)', note: 'the hero moment, 1.2 s', fn: (e, o) => e.unfoldRustle(ui.steps, o), dep: 'steps', win: 1.5 },
+      { id: 'flutter', name: 'offcutFlutter()', note: 'barely there', fn: (e, o) => e.offcutFlutter(o), win: 0.8 },
+      { id: 'fresh', name: 'freshSheet()', note: 'slid on, patted flat', fn: (e, o) => e.freshSheet(o), win: 0.5 },
+    ] },
+  { title: 'Lamps', colour: 'var(--sky)', hint: 'a tiny music box, one tine per lamp',
+    controls: 'lamps',
+    cues: [
+      { id: 'catchall', name: 'catch every lamp', note: 'one by one, then the chord', custom: 'catchAll', fn: (e, o) => { for (let i = 0; i < ui.lamps; i++) e.lampCatch(i, ui.lamps, { when: (o.when || 0) + i * 0.24, perfect: ui.perfect && i === ui.lamps - 1 }); }, dep: 'lamps', win: 5.5 },
+      { id: 'chord', name: 'perfectChord()', note: 'rolled, gentle, the only long one', fn: (e, o) => e.perfectChord(o), win: 3 },
+    ] },
+  { title: 'Pins', colour: 'var(--sage)', hint: 'holding, or not',
+    cues: [
+      { id: 'pintick', name: 'pinTick()', note: 'a pin still holds paper', fn: (e, o) => e.pinTick(o), win: 0.4 },
+      { id: 'pindrop', name: 'pinDrop()', note: 'tips over and bounces', fn: (e, o) => e.pinDrop(o), win: 0.8 },
+    ] },
+  { title: 'Points and score', colour: 'var(--lilac)', hint: 'small and sure',
+    cues: [
+      { id: 'tap1', name: 'tap(first)', note: 'first lattice point — sol', fn: (e, o) => e.tap(false, o), win: 0.4 },
+      { id: 'tap2', name: 'tap(second)', note: 'second point — do, the cut is armed', fn: (e, o) => e.tap(true, o), win: 0.4 },
+      { id: 'par', name: 'parChime()', note: 'par reached', fn: (e, o) => e.parChime(o), win: 1.6 },
+      { id: 'under', name: 'underPar\u200BFlourish()', note: 'a run up the comb', fn: (e, o) => e.underParFlourish(o), win: 1.8 },
+      { id: 'streak', name: 'streakTick(n)', note: 'the winding key, then one tine', fn: (e, o) => e.streakTick(ui.streak, o), win: 1.0, after: () => { ui.streak++; } },
+    ] },
+  { title: 'Fell apart', colour: 'var(--blush)', hint: 'funny, not punishing',
+    cues: [
+      { id: 'confetti', name: 'confetti()', note: 'scraps patter, the box runs down', fn: (e, o) => e.confetti(o), win: 1.8 },
+    ] },
+];
+const byId = {};
+
+// ── build ───────────────────────────────────────────────────────────────────
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v); }
+  kids.forEach((k) => n.append(k));
+  return n;
+}
+function buildControls(kind) {
+  const row = el('div', { class: 'controls' });
+  if (kind === 'layers') {
+    const out = el('span', { class: 'hint', id: 'layers-out' });
+    const r = el('input', { type: 'range', min: 2, max: 12, step: 1, value: ui.layers, id: 'layers', 'aria-label': 'Layers under the blades' });
+    const show = () => { out.textContent = ui.layers + ' layers' + (FOLDS[ui.layers] ? ' · ' + FOLDS[ui.layers] + ' fold' : ''); };
+    r.addEventListener('input', () => { ui.layers = +r.value; show(); refresh('layers'); });
+    show();
+    row.append(el('label', { class: 'slider' }, 'Layers ', r), out);
+  }
+  if (kind === 'steps') {
+    const s = el('select', { id: 'steps', 'aria-label': 'Fold steps to open' });
+    [1, 2, 3, 4].forEach((n) => s.append(el('option', { value: n, text: n + (n === 1 ? ' fold' : ' folds') })));
+    s.value = ui.steps;
+    s.addEventListener('change', () => { ui.steps = +s.value; refresh('steps'); });
+    row.append(el('label', { class: 'slider' }, 'Unfold opens ', s));
+  }
+  if (kind === 'lamps') {
+    const out = el('span', { class: 'hint', id: 'lamps-out' });
+    const r = el('input', { type: 'range', min: 1, max: 11, step: 1, value: ui.lamps, id: 'lampcount', 'aria-label': 'Lamps in the puzzle' });
+    r.addEventListener('input', () => { ui.lamps = +r.value; buildLamps(); refresh('lamps'); });
+    const p = el('button', { class: 'paper cut toggle', id: 'perfect', 'aria-pressed': 'true', text: 'Perfect flake: chord on' });
+    p.addEventListener('click', () => { ui.perfect = !ui.perfect; p.setAttribute('aria-pressed', ui.perfect); p.textContent = 'Perfect flake: chord ' + (ui.perfect ? 'on' : 'off'); refresh('lamps'); });
+    row.append(el('label', { class: 'slider' }, 'Lamps ', r), out, el('span', { class: 'btn-wrap shadow' }, p));
+  }
+  return row;
+}
+function lampSvg() {
+  let rays = '';
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4, c = Math.cos(a), s = Math.sin(a);
+    rays += '<line x1="' + (28 + c * 17).toFixed(1) + '" y1="' + (28 + s * 17).toFixed(1) + '" x2="' + (28 + c * 23).toFixed(1) + '" y2="' + (28 + s * 23).toFixed(1) + '"/>';
+  }
+  return '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#FF9F1C" stop-opacity=".7"/><stop offset="1" stop-color="#FF9F1C" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle class="halo" cx="28" cy="28" r="27" fill="url(#glow)"/><g class="rays">' + rays + '</g><circle class="ring" cx="28" cy="28" r="11"/><circle class="core" cx="28" cy="28" r="6"/></svg>';
+}
+function buildLamps() {
+  const row = $('lamps');
+  row.textContent = '';
+  for (let i = 0; i < ui.lamps; i++) {
+    const name = NOTE_NAMES[lampDegree(i, ui.lamps)];
+    const b = el('button', { class: 'lamp', 'aria-label': 'Lamp ' + (i + 1) + ' of ' + ui.lamps + ', note ' + name });
+    b.innerHTML = lampSvg() + name;
+    b.addEventListener('click', () => { snd.init(); const d = snd.lampCatch(i, ui.lamps); light(i); say('lampCatch(' + i + ', ' + ui.lamps + ')', d); });
+    row.append(b);
+  }
+  $('lamps-out').textContent = ui.lamps + (ui.lamps === 1 ? ' lamp' : ' lamps') + ' · rises to ' + NOTE_NAMES[lampDegree(ui.lamps - 1, ui.lamps)];
+}
+function light(i, ms = 900) {
+  const b = $('lamps').children[i];
+  if (!b) return;
+  b.classList.add('lit');
+  clearTimeout(b._t);
+  b._t = setTimeout(() => b.classList.remove('lit'), ms);
+}
+
+const host = $('sections');
+for (const sec of SECTIONS) {
+  const s = el('section');
+  s.append(el('span', { class: 'shadow btn-wrap', style: 'display:inline-block' }, el('span', { class: 'tag cut', style: 'background:' + sec.colour, text: sec.title })), el('span', { class: 'hint', text: sec.hint }));
+  if (sec.controls) s.append(buildControls(sec.controls));
+  if (sec.controls === 'lamps') s.append(el('div', { class: 'lamps', id: 'lamps' }));
+  const grid = el('div', { class: 'grid' });
+  for (const c of sec.cues) {
+    const canvas = el('canvas');
+    const meta = el('span', { class: 'cue-meta', text: 'rendering…' });
+    const btn = el('button', { class: 'paper cut cue', 'data-cue': c.id },
+      el('span', { class: 'cue-name', text: c.name }), el('span', { class: 'cue-note', text: c.note }), canvas, meta);
+    btn.addEventListener('click', () => play(c));
+    c.btn = btn; c.canvas = canvas; c.meta = meta;
+    byId[c.id] = c;
+    grid.append(el('span', { class: 'btn-wrap shadow' }, btn));
+  }
+  s.append(grid);
+  host.append(s);
+}
+buildLamps();
+
+// ── playing ─────────────────────────────────────────────────────────────────
+function say(text, dur) {
+  const st = snd.getState();
+  let why = '';
+  if (!dur) why = st.muted ? ' — muted, nothing played' : !st.visible ? ' — hidden, nothing played' : st.reduced ? ' — dropped in reduced sound' : ' — not played';
+  $('status').textContent = text + (dur ? ' · ' + dur.toFixed(2) + ' s' : why);
+}
+function flash(btn, dur) {
+  if (!btn) return;
+  btn.classList.add('is-playing');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => btn.classList.remove('is-playing'), Math.max(140, Math.min(1200, (dur || 0.15) * 1000)));
+}
+function play(c) {
+  snd.init();
+  let dur;
+  if (c.custom === 'catchAll') {
+    for (let i = 0; i < ui.lamps; i++) {
+      setTimeout(() => { dur = snd.lampCatch(i, ui.lamps, { perfect: ui.perfect && i === ui.lamps - 1 }); light(i, 1100); }, i * 240);
+    }
+    dur = ui.lamps * 0.24 + (ui.perfect ? 2.6 : 0.9);
+    say('lampCatch × ' + ui.lamps + (ui.perfect ? ' + chord' : ''), dur);
+  } else {
+    dur = c.fn(snd, {});
+    say(c.name.replace('layers', ui.layers).replace('steps', ui.steps).replace('(n)', '(' + ui.streak + ')'), dur);
+    if (c.after) c.after();
+  }
+  flash(c.btn, dur);
+}
+
+// ── controls ────────────────────────────────────────────────────────────────
+function syncControls() {
+  const st = snd.getState();
+  $('mute').setAttribute('aria-pressed', st.muted);
+  $('mute-text').textContent = st.muted ? 'Muted' : 'Sound on';
+  $('mute-waves').style.display = st.muted ? 'none' : '';
+  $('mute-cut').style.display = st.muted ? '' : 'none';
+  $('reduced').setAttribute('aria-pressed', st.reduced);
+  $('reduced').textContent = 'Reduced sound: ' + (st.reduced ? 'on' : 'off');
+  $('vol').value = st.volume;
+}
+$('mute').addEventListener('click', () => { snd.init(); snd.toggleMuted(); });
+$('vol').addEventListener('input', (e) => { snd.setMasterVolume(+e.target.value); });
+$('reduced').addEventListener('click', () => { snd.setReducedSound(!snd.getState().reduced); refresh(); });
+snd.onChange(syncControls);
+syncControls();
+snd.unlockOn(document);
+snd.observeVisibility($('board'), { threshold: 0.05 });
+
+// ── full session ────────────────────────────────────────────────────────────
+const script = sessionScript();
+const total = script[script.length - 1].t + 1.2;
+const CUE_BTN = { snip: 'snip', foldCrease: (a) => 'fold' + a[0], unfoldRustle: 'unfold', offcutFlutter: 'flutter', freshSheet: 'fresh', pinTick: 'pintick', tap: (a) => (a[0] ? 'tap2' : 'tap1'), parChime: 'par', streakTick: 'streak', lampCatch: 'catchall' };
+const marks = script.map((s) => {
+  const m = el('i', { class: /lamp|par|streak/.test(s.cue) ? 'tone' : '' });
+  m.style.left = (2 + (s.t / total) * 96) + '%';
+  $('timeline').append(m);
+  return m;
+});
+let timers = [];
+function stopSession() {
+  timers.forEach(clearTimeout); timers = [];
+  $('session').textContent = 'Play a full session';
+}
+function startSession() {
+  snd.init();
+  stopSession();
+  marks.forEach((m) => m.classList.remove('fired'));
+  ui.lamps = 5; ui.layers = 8; ui.steps = 3;
+  $('lampcount').value = 5; $('layers').value = 8; $('steps').value = 3;
+  $('layers').dispatchEvent(new Event('input')); buildLamps();
+  $('session').textContent = 'Stop';
+  script.forEach((s, i) => {
+    timers.push(setTimeout(() => {
+      const d = snd[s.cue](...s.args);
+      marks[i].classList.add('fired');
+      const key = CUE_BTN[s.cue], id = typeof key === 'function' ? key(s.args) : key;
+      flash(byId[id] && byId[id].btn, d);
+      if (s.cue === 'lampCatch') light(s.args[0], 2600);
+      say('session · ' + s.cue + '(' + s.args.filter((a) => typeof a !== 'object').join(', ') + ')', d);
+    }, s.t * 1000));
+  });
+  timers.push(setTimeout(stopSession, total * 1000 + 1500));
+}
+$('session').addEventListener('click', () => { if (timers.length) stopSession(); else startSession(); });
+
+// ── offline thumbnails: each button shows its own rendered waveform ────────
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+async function thumb(c) {
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OAC) { c.meta.textContent = 'offline render unavailable'; return; }
+  const sr = 44100;
+  const off = new OAC(1, Math.ceil(sr * c.win), sr);
+  const eng = createEngine({ context: off, random: mulberry32(7) });
+  eng.setMasterVolume(1);
+  eng.setReducedSound(snd.getState().reduced);
+  c.fn(eng, {});
+  const x = (await off.startRendering()).getChannelData(0);
+  let peak = 0, last = 0;
+  for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > peak) peak = a; if (a > 0.001) last = i; }
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(60, c.canvas.clientWidth), h = 30;
+  c.canvas.width = w * dpr; c.canvas.height = h * dpr;
+  const g = c.canvas.getContext('2d');
+  g.scale(dpr, dpr);
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#E4DCCB'; g.fillRect(0, h / 2 - 0.5, w, 1);
+  g.fillStyle = '#1B2330';
+  const scale = (h / 2 - 1) / Math.max(0.05, peak);
+  const per = x.length / w;
+  for (let px = 0; px < w; px++) {
+    let lo = 0, hi = 0;
+    for (let i = Math.floor(px * per), e = Math.floor((px + 1) * per); i < e; i++) { if (x[i] < lo) lo = x[i]; if (x[i] > hi) hi = x[i]; }
+    if (hi - lo > 0.0005) g.fillRect(px, h / 2 - hi * scale, 1, Math.max(1, (hi - lo) * scale));
+  }
+  c.meta.textContent = peak < 0.0005 ? 'silent in this mode' : (last / sr).toFixed(2) + ' s · peak ' + (20 * Math.log10(peak)).toFixed(1) + ' dBFS';
+}
+let thumbQueue = Promise.resolve();
+function refresh(dep) {
+  for (const sec of SECTIONS) for (const c of sec.cues) {
+    if (dep && c.dep !== dep) continue;
+    thumbQueue = thumbQueue.then(() => thumb(c)).catch((e) => { c.meta.textContent = 'render failed'; console.error(e); });
+  }
+}
+refresh();
+thumbQueue.then(() => { document.documentElement.dataset.thumbs = 'done'; });
+
+// ── oscilloscope + level meter ──────────────────────────────────────────────
+const scope = $('scope'), meter = $('meter');
+let buf = null, hold = 0, holdAt = 0, sessionPeak = 0;
+function fit(cv) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [g, w, h];
+}
+function draw(now) {
+  const an = snd.getAnalyser();
+  const [g, w, h] = fit(scope);
+  g.clearRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(228,220,203,0.18)'; g.lineWidth = 1;
+  g.beginPath();
+  for (const y of [0.25, 0.5, 0.75]) { g.moveTo(0, h * y); g.lineTo(w, h * y); }
+  g.stroke();
+  let peak = 0;
+  g.strokeStyle = '#FFD166'; g.lineWidth = 2; g.lineJoin = 'round';
+  g.beginPath();
+  if (an) {
+    if (!buf || buf.length !== an.fftSize) buf = new Float32Array(an.fftSize);
+    an.getFloatTimeDomainData(buf);
+    for (let i = 0; i < buf.length; i++) {
+      const v = buf[i], a = Math.abs(v);
+      if (a > peak) peak = a;
+      const x = (i / (buf.length - 1)) * w, y = h / 2 - v * (h / 2 - 2) * 1.6;
+      if (i) g.lineTo(x, y); else g.moveTo(x, y);
+    }
+  } else { g.moveTo(0, h / 2); g.lineTo(w, h / 2); }
+  g.stroke();
+
+  if (peak > hold || now - holdAt > 1400) { hold = peak; holdAt = now; }
+  if (peak > sessionPeak) sessionPeak = peak;
+  const [m, mw, mh] = fit(meter);
+  m.clearRect(0, 0, mw, mh);
+  const pos = (lin) => Math.max(0, Math.min(1, (20 * Math.log10(Math.max(lin, 1e-5)) + 60) / 60)) * mw;   // −60…0 dBFS
+  m.fillStyle = '#C9A227'; m.fillRect(0, 3, pos(peak), mh - 6);
+  m.fillStyle = '#FFD166'; m.fillRect(pos(hold) - 1.5, 0, 3, mh);
+  m.fillStyle = 'rgba(228,220,203,0.5)';
+  for (let d = -48; d <= 0; d += 12) m.fillRect(pos(Math.pow(10, d / 20)) - 0.5, 0, 1, d === 0 ? mh : 4);
+  const st = snd.getState();
+  const fmt = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(1) : '−∞');
+  $('readout').textContent = !st.ready ? 'engine asleep' : 'peak ' + fmt(hold) + ' · max ' + fmt(sessionPeak) + ' dBFS · ' + st.voices + ' voices';
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// Verification only: ?auto=session starts the session without a tap. Browsers block this
+// for real visitors; headless Chrome allows it with --autoplay-policy=no-user-gesture-required.
+const auto = new URLSearchParams(location.search).get('auto');
+if (auto === 'session') startSession();
+</script>
+</body>
+</html>

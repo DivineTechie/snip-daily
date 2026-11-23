@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIP · Key screens</title>
+<!-- Preview only: the shipped post bundles these three families as woff2 (see ../brand/README.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body class="board-page">
+<div class="sheet">
+  <header class="sheet__head">
+    <div>
+      <img src="../brand/wordmark.svg" alt="SNIP">
+      <h1 class="t-display">Key screens</h1>
+    </div>
+    <p>One day of SNIP from start to finish: No. 41, Thursday 3 December, a sage sheet. The player misjudges the first sheet, takes a fresh one, lands on par and leaves a trap for tomorrow. Every frame below is live DOM on <code>tokens.css</code>. The paper comes out of the materials renderer; none of it was redrawn for these screens.</p>
+  </header>
+
+  <section class="act">
+    <header class="act__head">
+      <h2 class="num">01 · In the feed</h2>
+      <p>512px tall at every width, and paper first. Top row, a choose-a-fold day: the feed shows the uncut sheet and asks the day's question, and a fold tile both answers it and opens the game. Bottom row, Monday: the sheet arrives folded and the first snip can be made without opening anything.</p>
+    </header>
+    <iframe class="trio" src="01-inline-post.html" title="Inline post at 288, 360, 412 and 640 pixels wide, on a choose-a-fold day and on Monday" scrolling="no"></iframe>
+  </section>
+
+  <section class="act">
+    <header class="act__head">
+      <h2 class="num">02 to 08 · Expanded</h2>
+      <p>390 × 844, in the order a player meets them. One primary action each.</p>
+    </header>
+    <div class="flow">
+      <figure class="shot">
+        <div class="shot__device"><iframe src="02-fold-picker.html" title="Fold picker" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">02</span><span class="shot__name">Fold picker</span><span class="shot__does">Reads the lamps and pins on the open sheet, then commits to one of three folds.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="03-play.html" title="Play" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">03</span><span class="shot__name">Play</span><span class="shot__does">Taps two marks to snip through every layer, and unfolds whenever curiosity wins.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="04-unfolded-check.html" title="Unfolded check" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">04</span><span class="shot__name">Unfolded check</span><span class="shot__does">Sees what the cuts did, then takes a fresh sheet or carries on with this one.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="05-leave-your-trap.html" title="Leave your trap" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">05</span><span class="shot__name">Leave your trap</span><span class="shot__does">Taps one of three puzzle versions of their own flake. That one goes out tonight.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="06-result-card.html" title="Result card" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">06</span><span class="shot__name">Result card</span><span class="shot__does">Takes the screenshot, then plays one more, cut by somebody else.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="07-todays-flakes.html" title="Today’s flakes" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">07</span><span class="shot__name">Today’s flakes</span><span class="shot__does">Looks over what everyone made from the same sheet and taps one to try it.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="07-todays-flakes.html#gated" title="Today’s flakes, before finishing" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">07</span><span class="shot__name">Today’s flakes, before finishing</span><span class="shot__does">Hasn’t cut today’s yet, so every flake stays folded. The only way in is to play.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__device"><iframe src="08-the-window.html" title="The Window" scrolling="no"></iframe></div>
+        <figcaption><span class="num shot__n">08</span><span class="shot__name">The Window</span><span class="shot__does">Scrolls back through the days to see whose flake held each pane.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="sheet__foot">
+    <p>SNIP · key screens · built on assets/tokens.css, assets/icons and assets/materials</p>
+    <p>Handles and numbers are placeholders. Fonts load from Google for preview only.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+  <section class="feed__col" style="width:{{w}}px">
+    <h2 class="feed__label">{{w}} × 512 <span>{{what}}</span></h2>
+    <article class="post post--sheet" aria-label="SNIP No. 41">
+      <div class="post__in">
+
+        <ol class="strip" aria-label="The Window: recent days">
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-compass-poppy.svg" alt="Wednesday's flake"></div><span class="strip__date">25</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-fern-sage.svg" alt="Thursday's flake"></div><span class="strip__date">26</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-kite-sky.svg" alt="Friday's flake"></div><span class="strip__date">27</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-sunburst-blush.svg" alt="Saturday's flake"></div><span class="strip__date">28</span></li>
+          <li class="strip__day"><div class="pane pane--snip strip__pane"><img src="art/f-fern-sage.svg" alt="Sunday's Snip"></div><span class="strip__date">29</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-rosette-oat.svg" alt="Monday's flake"></div><span class="strip__date">30</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-star-marigold.svg" alt="Tuesday's flake"></div><span class="strip__date">1 Dec</span></li>
+          <li class="strip__day"><div class="pane strip__pane"><img src="art/f-mask-poppy.svg" alt="Yesterday's flake"></div><span class="strip__date">2</span></li>
+          <li class="strip__day strip__day--today"><div class="pane pane--today strip__pane" role="img" aria-label="Today's pane, empty"></div><span class="strip__date">Today</span></li>
+        </ol>
+
+        <header class="card post__head">
+          <h1 class="post__title num"><span class="post__no">No. 41</span><span class="vh"> · </span><span class="post__date"><span class="post__long">Thursday</span><span class="post__short" aria-hidden="true">Thu</span> 3 December</span></h1>
+          <img class="post__mark" src="../brand/wordmark.svg" alt="SNIP">
+          <p class="post__credit">by u/deckle_edge</p>
+          <p class="post__headstat"><b class="num">41%</b> of 212 at par</p>
+          <p class="post__desc">Light the lamps. Keep the pins.</p>
+        </header>
+
+        <div class="post__stage">
+          <div class="post__paper">
+            <img src="art/today-sheet.svg" alt="Today's sage sheet, uncut. Five lamps glow under it and four pins go through it.">
+          </div>
+        </div>
+
+        <aside class="post__yours" aria-label="Your flake from yesterday, and today's crowd">
+          <p class="post__yours-h">yours, yesterday</p>
+          <div class="pane post__yours-pane"><img src="art/f-mask-poppy.svg" alt=""></div>
+          <ul class="post__yours-list">
+            <li><b class="num">38</b> tried it</li>
+            <li><b class="num">12</b> matched</li>
+            <li><b class="num">2</b> beat you</li>
+          </ul>
+          <div class="post__crowd">
+            <p class="post__stat"><span class="num">41%</span> <span class="post__stat-t">of 212 reached par</span></p>
+            <p class="post__you">{{ic streak}}<span><b class="num">12</b> <span class="post__you-t">days</span></span></p>
+          </div>
+        </aside>
+
+        <!-- The day's real question, asked in the feed. A tile both picks the fold and opens the
+             game (the tap is the trusted click expanded mode needs). Nothing is spent until the first snip. -->
+        <div class="post__folds" role="group" aria-label="Pick a fold">
+          <p class="post__ask" aria-hidden="true">pick a<br>fold</p>
+          <button class="btn fold-tile" aria-label="Fold in half. Each snip cuts 2 layers.">{{ic fold-half}}<span class="num">×2</span></button>
+          <button class="btn fold-tile" aria-label="Fold in quarters. Each snip cuts 4 layers.">{{ic fold-quarter}}<span class="num">×4</span></button>
+          <button class="btn fold-tile" aria-label="Fold in eighths. Each snip cuts 8 layers.">{{ic fold-eighth}}<span class="num">×8</span></button>
+        </div>
+
+        <p class="post__foot"><span>by u/deckle_edge</span><span>Yours yesterday: 2 beat you</span></p>
+      </div>
+    </article>
+  </section>

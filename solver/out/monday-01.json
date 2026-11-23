@@ -1,0 +1,82 @@
+{
+  "id": "w01-mon",
+  "weekday": "mon",
+  "sheet": "square",
+  "lamps": [
+    [
+      -0.0037,
+      0.6429
+    ],
+    [
+      -0.0037,
+      -0.6429
+    ],
+    [
+      -0.03,
+      0
+    ]
+  ],
+  "pins": [
+    [
+      0.0991,
+      -0.2696
+    ],
+    [
+      0.3886,
+      0.8085
+    ]
+  ],
+  "folds": [
+    {
+      "id": "quarter",
+      "par": 3,
+      "role": "par",
+      "legal": true
+    }
+  ],
+  "fixedFold": "quarter",
+  "ghosts": true,
+  "par": 3,
+  "solution": {
+    "fold": "quarter",
+    "snips": [
+      [
+        "g1_0",
+        "g0_1"
+      ],
+      [
+        "g0_2",
+        "g2_3"
+      ],
+      [
+        "g2_3",
+        "g0_3"
+      ]
+    ]
+  },
+  "features": {
+    "lamps": 3,
+    "pins": 2,
+    "par": 3,
+    "designedFold": "quarter",
+    "designedSnips": 3,
+    "lampSpotsOnParFold": 2,
+    "holesInSolution": 3,
+    "minLampMargin": 0.0571,
+    "minPinMargin": 0.0235,
+    "parGap": null,
+    "legalFolds": 1,
+    "parFolds": 1,
+    "solutionSetsAtPar": 282,
+    "tight": false,
+    "guardPins": 2,
+    "crossFoldPins": 0,
+    "clashPins": 0,
+    "proofNodes": {
+      "quarter": 0
+    },
+    "proofMs": 65
+  },
+  "proven": true,
+  "seed": 20784761
+}

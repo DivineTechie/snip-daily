@@ -1,0 +1,19 @@
+{{head 01 Inline post, on a phone}}
+<body class="phonefeed">
+<!-- Device test page: the post takes the full feed width of whatever phone opens it.
+     ?state=wedge shows Monday's folded sheet. -->
+<main class="phonefeed__col">
+<div data-state="sheet">
+{{post 0 phone}}
+</div>
+<div data-state="wedge" hidden>
+{{postwedge 0 phone}}
+</div>
+</main>
+<script>
+  const s = new URLSearchParams(location.search).get('state') === 'wedge' ? 'wedge' : 'sheet';
+  document.querySelectorAll('[data-state]').forEach((d) => { d.hidden = d.dataset.state !== s; });
+  document.querySelectorAll('.feed__col').forEach((c) => { c.style.width = '100%'; });
+</script>
+</body>
+</html>

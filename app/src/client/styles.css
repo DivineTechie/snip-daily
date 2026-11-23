@@ -1,0 +1,474 @@
+/* ==========================================================================
+   SNIP — the shipped client.
+   Everything visual comes from the design kit: tokens.css (colour, type, the
+   snipped corner) and screens.css (the screen layouts the mockups were built
+   with). This file only adds what a living game needs and the mockups did not:
+   the canvas stack, states, and the fixed block under the stage.
+   ========================================================================== */
+@import url("../../../assets/screens/screens.css");
+@import url("./fonts.css");
+
+html, body, #root { height: 100%; }
+/* one board under everything: the renderer's own tile, sized and placed by the stage (stage.ts matchBoard) */
+html { background: var(--board) var(--mat); background-size: var(--mat-size, 256px); background-position: var(--mat-x, 0px) var(--mat-y, 0px); }
+.screen, .post { background: none; }
+body { overflow-x: hidden; overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; touch-action: manipulation; }   /* no double-tap zoom while tapping marks; scrolling and pinch are left alone */
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+
+/* icons arrive wrapped in a span from React; the wrapper must not take part in layout */
+.ic { display: contents; }
+.btn > .ic > svg { width: 20px; height: 20px; flex: none; }
+
+/* ---- the stage ------------------------------------------------------------ */
+.screen { height: 100dvh; min-height: 560px; }
+/* full width always; the height is what gives on a short phone, and the stage draws for whatever box it gets */
+.stage { aspect-ratio: auto; align-self: stretch; width: auto; max-width: none; }
+.stage--pick { flex: 0 1 346px; aspect-ratio: 1; align-self: center; max-height: 346px; min-height: 150px; margin: 14px 0 0; }
+.stage__host { position: absolute; inset: 0; }
+.stage__paper, .stage__over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__over { pointer-events: none; }
+.stage__ticks { position: absolute; inset: 0; }
+.stage-host[data-input="touch"] { touch-action: none; cursor: crosshair; }
+
+/* the tap targets are everywhere; a ring shows only where something is happening */
+.stage-host .tick { -webkit-tap-highlight-color: transparent; touch-action: inherit; }
+.stage-host .tick::after { display: none; }
+.stage-host .tick--pulse::after,
+.stage-host .tick--under-finger::after { display: block; }
+.stage-host .tick--pulse::after { border-color: var(--on-sheet); }
+.stage-host .tick:disabled { pointer-events: none; }
+.stage-host[data-input="touch"] .tick { cursor: crosshair; }
+
+/* words over the free bands of board above and below the sheet */
+.stage__top, .stage__bottom { position: absolute; left: var(--gutter); right: var(--gutter); pointer-events: none; animation: settle .28s var(--ease-paper) both; }
+.stage__top { top: 4px; }
+.stage__bottom { bottom: 6px; }
+.stage .readout { gap: 2px; }
+.stage .readout li { font-size: 14px; gap: 10px; }
+.stage .readout .icon { width: 20px; height: 20px; }
+.stage .readout__marks { width: auto; min-width: 104px; }
+.stage .callout { pointer-events: none; animation: settle .28s var(--ease-paper) both; }
+.stage .callout .icon { width: 16px; height: 16px; }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- the block under the stage: same height in every phase, so the paper never jumps ---- */
+.below { flex: none; display: flex; flex-direction: column; justify-content: flex-end; height: 184px; }
+.below--pick { height: auto; flex: 1 0 auto; justify-content: space-between; }
+.below--pick .folds { margin-top: 16px; padding-top: 0; }
+.below .actions { margin-top: 0; padding-top: 12px; }
+.below .playbar { margin-top: 0; align-items: center; }
+.below .playbar + .actions { padding-top: 12px; }
+.hintline { min-height: 22px; margin-bottom: 2px; color: var(--label); text-align: center; white-space: nowrap; }
+.verdict__title { margin-bottom: auto; padding-top: 6px; font-size: 19px; }
+.verdict__body { margin-bottom: auto; padding-top: 8px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.tally .icon { width: 38px; height: 38px; }
+.tally__n { font-size: 52px; }
+.playbar__side { display: flex; align-items: center; gap: 10px; }
+.playbar .sheets { white-space: nowrap; }
+.playbar .tally { gap: 8px; }
+.playbar .mini { position: static; width: auto; }
+.playbar .mini .frame { padding: 4px; }
+.playbar .mini .pane { width: 60px; height: 60px; }
+.mini canvas { display: block; }
+.below--pick .legend { margin-top: 8px; }
+
+/* ---- result ---------------------------------------------------------------- */
+.result__pane { position: relative; }
+.result__pane canvas { grid-area: 1 / 1; display: block; }
+.result__replay { pointer-events: none; }
+.replay:disabled { opacity: 1; color: var(--label-soft); }
+.screen[data-phase="result"] { height: auto; min-height: 100dvh; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__top, .stage__bottom, .stage .callout { animation: none; }
+}
+
+/* ---- the post in the feed --------------------------------------------------- */
+/* Reddit sets the box (512px tall at most, 288 to 880px wide). The post fills it and
+   never scrolls. Three rows: the day's card, the paper, the controls. Under 600px the
+   card steps aside once play begins, so the paper has the room; from 600px the card
+   and the controls keep a column of their own beside it. */
+body.inline { overflow: hidden; }
+body.inline #root { height: 100%; }
+.post { position: relative; height: 100dvh; min-height: 280px; }
+.post .post__in {
+  height: 100%; padding: 12px; display: grid; gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "head" "bar" "stage" "ctl";
+}
+.post .post__head { grid-area: head; }
+.post .post__credit { display: block; }
+.post--play .post__head { display: none; }
+
+/* the slim bar of a game in play: which sheet, and hint / sound / full size. Off the paper on purpose. */
+.post__bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; min-height: 40px; min-width: 0; }
+.post--posed .post__bar { display: none; }
+.post__bar .post__tag { min-width: 0; overflow: hidden; }
+.post__tools { display: flex; flex: none; margin-right: -6px; }
+.post__tools .iconbtn { width: 40px; height: 40px; }
+.post__ctl-tools { display: flex; margin-left: auto; grid-area: you; }
+.post--play .post__ctl-tools { display: none; }
+
+.post .post__stage { grid-area: stage; position: relative; min-height: 0; min-width: 0; display: block; container-type: normal; }
+.post .post__stage .stage__host { position: absolute; inset: 0; touch-action: pan-y; }
+.post .post__hint { pointer-events: none; left: 2%; top: auto; bottom: 4%; }
+.hintline--over { position: absolute; left: 0; right: 0; bottom: 2px; margin: 0; pointer-events: none; }
+
+.post__ctl { grid-area: ctl; display: grid; gap: 8px; align-content: end; min-width: 0; }
+.post--play .post__ctl { min-height: 92px; }
+.post .post__act { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.post .post__act .post__stat, .post .post__act .post__said { min-width: 0; overflow: hidden; }
+.post__said { grid-area: stat; font: 400 13px/1.2 var(--font-ui); color: var(--label-soft); white-space: nowrap; }
+.post .post__folds { grid-area: auto; grid-template-columns: 56px repeat(var(--tiles, 3), minmax(0, 1fr)); }
+.post__crowd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; }
+.post__crowd-row:empty { display: none; }
+.post__crowd-row .post__stat { flex-direction: row; align-items: baseline; gap: 6px; }
+
+/* the compact controls of a game in play */
+.ctl-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ctl-row .btn { min-height: 48px; padding: 0 14px 1px 12px; font-size: 15px; white-space: nowrap; }
+.ctl-row .ctl-main { flex: 1 1 auto; }
+.ctl-row--even .btn { flex: 1 1 0; min-width: 0; padding: 0 8px 1px; gap: 6px; }
+.ctl-title { font: 600 18px/1.2 var(--font-display); font-variation-settings: "SOFT" 0, "WONK" 1; letter-spacing: -.01em; color: var(--label); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.tally--sm { gap: 6px; align-items: center; flex: none; }
+.tally--sm .icon { width: 28px; height: 28px; }
+.tally--sm .tally__n { font-size: 36px; line-height: .9; }
+.tally--sm .tally__label { padding-bottom: 0; }
+.ctl-row .mini { position: static; width: auto; flex: none; }
+.ctl-row .mini .frame { padding: 3px; }
+.ctl-row .mini .pane { width: 42px; height: 42px; display: grid; place-items: center; }
+.ctl-result { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+.ctl-result__n { font-size: 52px; line-height: .85; color: var(--brass); }
+.ctl-result .btn { min-height: 48px; font-size: 15px; padding: 0 14px 1px 12px; white-space: nowrap; }
+
+@container post (max-width: 339px) {
+  .post__tools .iconbtn { width: 36px; }
+  .post__bar .post__tag { padding-right: 8px; letter-spacing: .04em; }
+  .tally--sm .tally__label { display: none; }
+  .ctl-row .btn { padding: 0 10px 1px 8px; font-size: 14px; }
+  .ctl-row .mini { display: none; }
+}
+@container post (min-width: 600px) {
+  .post .post__in {
+    padding: 16px; gap: 12px 20px;
+    grid-template-columns: 268px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "head stage" "bar stage" ". stage" "ctl stage";
+  }
+  .post--play .post__head { display: grid; }
+  /* room for a column of its own: the bar is always there, and the card already says which sheet */
+  .post--posed .post__bar { display: flex; }
+  .post__ctl-tools { display: none; }
+  .post__bar .post__tag { visibility: hidden; }
+  .post--play .post__bar .post__tag { visibility: visible; }
+  .post__tag-name { display: none; }   /* the card beside it already says which sheet */
+  .post .post__folds { grid-template-columns: 50px repeat(var(--tiles, 3), minmax(0, 1fr)); gap: 6px; }
+  .post__ask { font-size: 19px; }
+  .fold-tile { gap: 3px; padding: 0 2px 1px; }
+  .fold-tile .icon { width: 24px; height: 24px; }
+  .fold-tile .num { font-size: 19px; }
+  .post__desc { white-space: normal; }
+  .post .post__hint { font-size: 24px; }
+  .ctl-row { flex-wrap: wrap; }
+  .ctl-result { grid-template-columns: auto minmax(0, 1fr); row-gap: 10px; }
+  .ctl-result .btn { grid-column: 1 / -1; }
+}
+.post .hintcard { top: 12px; left: 12px; right: 12px; max-width: 420px; }
+
+.folds { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+.result__wait { min-height: 96px; display: grid; align-content: center; gap: 10px; margin-top: 14px; }
+.result__note { margin-top: 6px; }
+/* the facts row wraps instead of running off the card (fold, sheet, streak, help and the house label together are too long for a phone) */
+.facts { flex-wrap: wrap; gap: 6px 14px; }
+
+/* ---- result actions: a lone button in a pair takes the whole row ---- */
+.pair > .btn:only-child { grid-column: 1 / -1; }
+.actions .btn:disabled { opacity: 1; }
+
+/* ---- today's board ---------------------------------------------------------- */
+.screen[data-phase="board"] { height: auto; min-height: 100dvh; overflow: visible; }
+.board { display: grid; gap: 8px; margin-top: 18px; }
+.board__row { --snip: var(--snip-sm); display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 8px 14px 9px 12px; }
+.board__rank { font-size: 24px; line-height: 1; color: var(--brass); }
+.board__row--me .board__rank { color: var(--ink); }   /* no brass on paper */
+.board__who { display: grid; min-width: 0; }
+.board__name { font-size: 22px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board__meta { font: 400 12.5px/1.3 var(--font-ui); color: var(--label-soft); }
+.board__row--me .board__meta { color: var(--ink-soft); }
+.board__score { display: flex; align-items: center; gap: 8px; }
+.board__score .marks .icon { width: 15px; height: 15px; }
+.board__n { font-size: 24px; line-height: 1; }
+.board__empty, .board__you { margin-top: 18px; }
+.board__foot { margin-top: 12px; }
+
+/* ---- hint ------------------------------------------------------------------ */
+.iconbtn--on { color: var(--lamp-core); }
+.hintcard { position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); top: 56px; padding: 16px 16px 14px; display: grid; gap: 10px; }
+.hintcard .t-title { padding-right: 36px; }
+.hintcard__close { position: absolute; right: 2px; top: 2px; color: var(--ink-soft); }
+.hintcard__lines { display: grid; gap: 4px; }
+.hintcard__lines li { padding-left: 14px; position: relative; }
+.hintcard__lines li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.hintcard .btn--quiet { --face: var(--label-shade); --on-face: var(--ink); }
+
+/* ---- one more, by level ---------------------------------------------------- */
+.more { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.more__ask { font: 500 20px/.95 var(--font-note); color: var(--label); transform: rotate(-4deg); white-space: nowrap; padding-right: 2px; }
+.more .btn { padding: 4px 6px 5px; min-height: 52px; font-size: 15px; flex-direction: column; gap: 2px; }
+.more__count { font: 400 12.5px/1 var(--font-ui); letter-spacing: 0; }
+
+/* ---- leave your trap, and how a flake has done -------------------------------- */
+.trap__wait { margin-top: 24px; color: var(--label); }
+.traps .pane canvas { display: block; }
+.trap { -webkit-tap-highlight-color: transparent; }
+.trap .trap__goals .icon { width: 20px; height: 20px; }
+.screen[data-phase="trap"] { height: auto; min-height: 100dvh; overflow: visible; }
+.screen[data-phase="trap"] .traps { --trap: 136px; }
+.result__trap { margin-top: 8px; font-size: 14px; }
+/* a maker's name can be 20 characters: the tag gives way, the buttons beside it do not */
+.bar { min-width: 0; }
+.bar__side { min-width: 0; flex: 0 1 auto; }
+.bar__side .tag--sheet { min-width: 0; flex: 0 1 auto; }
+.tag__clip { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the narrowest phones: everything in the row a little smaller, so the little flake stays on screen */
+@media (max-width: 350px) {
+  .playbar .tally { gap: 5px; } .playbar .tally .icon { width: 30px; height: 30px; } .playbar .tally__n { font-size: 46px; }
+  .playbar__side { gap: 6px; } .playbar .sheets { font-size: 13px; } .playbar .mini .pane { width: 52px; height: 52px; }
+}
+.bar__side .iconbtn { flex: none; }
+.result .btn .note, .actions .btn .note { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+
+/* ---- help: the back arrow, the help card, and How to play ------------------ */
+.bar__start { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.bar__back { margin-left: -10px; }
+.hintcard__back { position: absolute; left: 2px; top: 2px; color: var(--ink-soft); }
+.hintcard:has(.hintcard__back) .t-title { padding-left: 40px; }
+.hintcard .btn .icon { width: 20px; height: 20px; }
+
+.howto {
+  position: fixed; inset: 0; z-index: 20; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 8px; padding: 8px 16px 16px; background: var(--board); color: var(--label);
+  max-width: 560px; margin: 0 auto;
+}
+.howto__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.howto__head .soft { color: var(--label-soft); }
+.howto__stage { position: relative; min-height: 0; }
+.howto__stage .stage__host { position: absolute; inset: 0; }
+.howto__fail { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.howto__words { display: grid; gap: 4px; min-height: 96px; align-content: start; }
+.howto__words .t-title { margin: 0; color: var(--label); }
+.howto__words .t-body { margin: 0; color: var(--label-soft); }
+.howto__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding: 0; list-style: none; font: 700 14px/1.2 var(--font-ui); }
+.howto__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.howto__legend .icon { width: 24px; height: 24px; }
+.howto__nav { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; }
+.howto__arrow { min-width: 52px; padding: 0; }
+.howto__next { min-width: 132px; }
+.howto__next .icon, .howto__arrow .icon { width: 20px; height: 20px; }
+.howto__dots { display: flex; justify-content: center; gap: 6px; }
+.howto__dots span { width: 8px; height: 8px; background: var(--label-soft); opacity: .35; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.howto__dots .is-done { opacity: .7; }
+.howto__dots .is-on { opacity: 1; background: var(--label); width: 18px; clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%); }
+/* in the feed the post is short: smaller words, so the paper keeps its room */
+.post .howto { padding: 4px 12px 12px; gap: 6px; }
+.post .howto__words { min-height: 78px; }
+.post .howto__words .t-title { font-size: 18px; }
+.post .howto__words .t-body { font-size: 14px; line-height: 1.35; }
+.howto { grid-template-columns: minmax(0, 1fr); }
+.howto__nav { grid-template-columns: 52px minmax(0, 1fr) auto; }
+.post .howto__next { min-width: 0; padding-left: 14px; padding-right: 14px; }
+.post .howto__dots { gap: 4px; }
+.post .howto__dots span { width: 6px; height: 6px; }
+.post .howto__dots .is-on { width: 14px; }
+.post .howto__legend { font-size: 13px; gap: 4px 12px; }
+.post .howto__legend .icon { width: 20px; height: 20px; }
+.post__tag { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post__bar { min-width: 0; }
+.post__tools { flex: none; }
+.howto__skip { min-height: 44px; padding: 0 12px; gap: 6px; }
+.howto__skip .icon { width: 18px; height: 18px; }
+.howto__try { justify-self: start; min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--label); font: 700 15px/1.2 var(--font-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.post .howto__try { font-size: 14px; }
+/* the starter's first-move row carries Skip as well: the Snip button gives way, never the tools */
+.post .post__act .post__fold { flex: 1 1 auto; min-width: 0; }
+.post .post__act .post__skip { flex: none; padding-left: 12px; padding-right: 12px; }
+.post .post__act .post__ctl-tools { flex: none; margin-left: auto; }
+@media (max-width: 340px) { .post .post__act { gap: 8px; } }
+
+/* ---- Help as a paper label, the callout that points at it, and Start over ----- */
+.helpbtn {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 2px; border: 0; background: none;
+  cursor: pointer; flex: none; -webkit-tap-highlight-color: transparent;
+}
+.helpbtn__face { gap: 5px; padding-left: 7px; }
+.helpbtn__face .ic { display: inline-flex; line-height: 0; }
+.helpbtn__face .icon { width: 14px; height: 14px; }
+.helpbtn__face .icon { display: block; }
+/* exactly the sheet tag's height (its min-height), whatever the icon's line box would add */
+.helpbtn__face { height: 24px; padding-top: 0; padding-bottom: 0; }
+.helpbtn--on .helpbtn__face { --face: var(--brass); --on-face: var(--pin); }
+.helpbtn:focus-visible { outline: none; }
+.helpbtn:focus-visible .helpbtn__face { outline: var(--ring-w, 3px) solid var(--label); outline-offset: 2px; }
+/* ringing: the tag lifts and settles while a callout points at it */
+@keyframes help-call { 0%, 60%, 100% { transform: translateY(0); } 15% { transform: translateY(-3px) rotate(-2deg); } 30% { transform: translateY(0); } 45% { transform: translateY(-2px) rotate(1.5deg); } }
+.helpbtn--call .helpbtn__face { animation: help-call 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .helpbtn--call .helpbtn__face { animation: none; outline: 2px solid var(--label); outline-offset: 3px; } }
+/* the word goes on the narrowest posts and screens, the tag stays */
+@media (max-width: 340px) { .helpbtn__t { display: none; } .helpbtn__face { padding-right: 9px; } }
+
+.coach { position: fixed; z-index: 15; width: min(300px, calc(100vw - 16px)); filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
+.coach__card { position: relative; padding: 14px 14px 12px; display: grid; gap: 6px; }
+.coach__arrow { position: absolute; width: 18px; height: 11px; background: var(--label); }
+.coach--below .coach__arrow { top: -10px; left: calc(var(--arrow) - 9px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.coach--above .coach__arrow { bottom: -10px; left: calc(var(--arrow) - 9px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.coach--left .coach__arrow { right: -10px; top: calc(var(--arrow) - 9px); width: 11px; height: 18px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.coach__close { position: absolute; right: 0; top: 0; color: var(--ink-soft); }
+.coach__title { margin: 0; padding-right: 36px; font-size: 18px; }
+.coach__body { margin: 0; color: var(--ink-soft); }
+.coach__acts { display: flex; gap: 8px; margin-top: 4px; }
+.coach__btn { min-height: 44px; }
+.coach__btn .icon { width: 20px; height: 20px; }
+/* the feed's bubble: one tap target that says it all, and its × */
+.coach--side .coach__card { display: flex; align-items: center; gap: 0; padding: 0 0 0 12px; min-height: 48px; }
+.coach--side .coach__go { flex: 1; min-width: 0; min-height: 48px; padding: 6px 0; border: 0; background: none; color: var(--ink); text-align: left; font: 700 14px/1.25 var(--font-ui); cursor: pointer; }
+.coach--side .coach__close { position: static; flex: none; }
+.pair--one { grid-template-columns: 1fr; }
+.ctl-restart { gap: 4px; padding-left: 10px; padding-right: 10px; }
+.ctl-restart .icon { width: 20px; height: 20px; }
+@media (max-width: 340px) { .ctl-restart__t { display: none; } }
+/* Start over, waiting for its second tap: it turns to paper so the change is seen, not only read */
+.btn--armed { --face: var(--label); --on-face: var(--ink); }
+
+/* ---- what the marks on the folded sheet mean ------------------------------- */
+.legend--wedge { justify-content: center; gap: 6px 18px; margin: 0 0 6px; font-size: 13px; color: var(--label-soft); }
+.legend--wedge .icon { width: 20px; height: 20px; color: var(--label-soft); }
+/* the wedge's own pin mark: a pencil dot, as paper-render draws it */
+.pin-dot { display: inline-block; width: 13px; height: 13px; margin: 0 3px; border-radius: 50%; background: var(--label-soft); vertical-align: -2px; }
+/* Under the paper while cutting: the note, the legend, the counts and two rows of buttons. One height for
+   cutting, checking and the locked screen alike, so the paper never resizes as the phase changes */
+.below--cut, .below--check, .below--locked { height: 240px; }
+@media (max-height: 680px) {
+  .legend--wedge { display: none; }
+  .below--cut, .below--check, .below--locked { height: 214px; }
+}
+/* a fold that can never work: said in the warn colour's ink on the board, and allowed to wrap */
+.hintline--warn { color: #F08A73; white-space: normal; line-height: 1.2; }
+.below .hintline, .below .legend { flex-shrink: 0; }
+/* in the feed the line sits over the stage: on a fold that can never work it gets the board behind it */
+.hintline--over.hintline--warn { left: 10px; right: 10px; width: auto; margin: 0 auto; padding: 3px 8px; background: var(--board); }
+
+/* ---- festive days: a cut-paper garland --------------------------------------- */
+.garland { position: relative; height: 34px; pointer-events: none; }
+.garland__thread { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 10px; overflow: visible; }
+.garland__thread path { stroke: var(--label-soft); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .7; }
+.garland__row { position: absolute; inset: 0 6px; display: flex; justify-content: space-between; }
+.garland__item { width: 22px; height: 32px; overflow: visible; filter: var(--contact); }
+.garland__string { stroke: var(--label-soft); stroke-width: .8; opacity: .7; }
+/* fewer on narrow screens, so the shapes keep their size */
+@media (max-width: 420px) { .garland__item:nth-child(n+8) { display: none; } }
+@media (max-width: 330px) { .garland__item:nth-child(n+7) { display: none; } }
+/* full size: hung across the board just under the bar, over empty board */
+/* full size: in the flow just under the bar, so nothing below is covered; the stage gives up the room */
+.garland--bar { flex: none; height: 28px; margin: -4px 0 2px; }
+/* the feed: pinned along the top of the day's card */
+.post .garland--card { position: absolute; left: 22px; right: 22px; top: 6px; z-index: 2; height: 30px; }
+.post__head--festive { padding-top: 26px; }
+
+/* ---- the calendar ----------------------------------------------------------- */
+.calendar { grid-template-rows: auto auto auto 1fr; align-content: start; }
+.caltiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.caltile {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 92px; padding: 6px 2px;
+  border: 0; background: var(--board-raised); color: var(--label); cursor: pointer; font: 700 12px/1.1 var(--font-ui);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); -webkit-tap-highlight-color: transparent;
+}
+.caltile.is-on { outline: 2px solid var(--label); outline-offset: -2px; background: var(--board); }
+.caltile__day { font-size: 13px; white-space: nowrap; }
+.caltile__day .t-caps { display: block; font-size: 10px; color: var(--label-soft); }
+.caltile__sheet { width: 30px; height: 30px; background: var(--sheet); filter: var(--contact); }
+.caltile__sheet--round { border-radius: 50%; }
+/* not open yet: folded in half along the diagonal, the fold toward the board */
+.caltile--soon .caltile__sheet--square { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.caltile--soon .caltile__sheet--round { clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+.caltile__motif { position: absolute; top: 30px; right: 4px; width: 14px; height: 14px; filter: var(--contact); }
+.caltile__status { font-weight: 400; font-size: 10.5px; color: var(--label-soft); text-align: center; }
+.caltile--today .caltile__status { color: var(--label); font-weight: 700; }
+.caldetail { display: grid; gap: 6px; padding: 14px; margin-top: 4px; }
+.caldetail .t-title { margin: 0; }
+.caldetail .t-body, .caldetail .t-small { margin: 0; }
+/* the feed: two rows of seven would be cramped, so the tiles get shorter */
+.post .caltile { min-height: 76px; }
+.post .caltile__sheet { width: 24px; height: 24px; }
+@media (max-width: 340px) { .caltile__status { display: none; } .caltile { min-height: 64px; } }
+.result__soon { justify-content: flex-start; gap: 10px; text-align: left; }
+.result__soon > span:nth-child(2) { flex: 1; min-width: 0; }
+.result__soon-sheet { flex: none; width: 22px; height: 22px; background: var(--sheet); clip-path: polygon(0 0, 100% 0, 0 100%); filter: var(--contact); }
+.result__soon-sheet[data-shape="round"] { border-radius: 50%; clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+.more__new { font-weight: 700; }
+/* a callout that had to move away from Help to keep every button clear hangs from it on a thread */
+.coach__string { position: absolute; left: calc(var(--arrow) - 1px); width: 2px; height: var(--string, 0px); background: var(--label); opacity: .8; }
+.coach--below .coach__string { bottom: 100%; margin-bottom: 9px; }
+.coach--above .coach__string { top: 100%; margin-top: 9px; }
+.coach--left .coach__string { display: none; }
+.coach__string { pointer-events: none; }
+
+/* ---- today's flakes and the Window: full-screen sheets of their own that scroll ---- */
+.overlay { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: var(--board) var(--mat, none); }
+.overlay .screen { height: auto; min-height: 100%; margin: 0 auto; padding-bottom: 28px; }
+.overlay .spec__flake:disabled { cursor: default; opacity: 1; }
+.overlay .spec__flake canvas { display: block; }
+.gal-lead__label { grid-column: 2; margin: 0; }
+.overlay .pane canvas { display: block; }
+/* ---- the postcard -------------------------------------------------------------- */
+.postcard { grid-template-rows: auto minmax(0, 1fr) auto; }
+/* the picture takes the room between the head and the buttons, and scales down to fit it, never past it */
+.postcard__pic { position: relative; min-height: 0; }
+.postcard__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
+.postcard__pic .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
+.postcard__acts { display: grid; gap: 8px; }
+.postcard__acts a.btn { text-decoration: none; }
+.challenge { margin: 0 0 4px; text-align: center; color: var(--label); }
+.challenge-card { display: grid; gap: 10px; padding: 14px; }
+.challenge-card .t-body { margin: 0; }
+
+/* ---- badges: paper rosettes ---------------------------------------------------- */
+.badge { position: relative; display: inline-grid; place-items: center; flex: none; filter: var(--contact); }
+.badge > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.badge__disc { fill: var(--label); }
+.badge__mark { position: relative; display: grid; place-items: center; color: var(--ink); width: 42%; height: 42%; }
+.badge__mark .icon { width: 100%; height: 100%; }
+.badge__mark--text { width: auto; height: auto; font-size: calc(0.3em + 8px); font-weight: 700; line-height: 1; }
+.badge--new { animation: badge-in .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes badge-in { from { transform: scale(.4) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .badge--new { animation: none; } }
+.badges { display: grid; gap: 8px; margin-top: 10px; }
+.badges__new { display: flex; align-items: center; gap: 10px; }
+.badges__new .t-small { margin: 0; }
+.badges__held { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+/* Header tags at phone width: the weekday gives way first, then the sheet's number, never the buttons.
+   Full size: "No. 13 · Saturday" becomes "No. 13 · Sat" and the wordmark keeps its room. */
+.bar { gap: 8px; }
+.bar__start { flex: none; }
+.bar__short { display: none; }
+@media (max-width: 479px) { .bar__long { display: none; } .bar__short { display: inline; } }
+/* in the feed the card above already said the day; with a back arrow in the bar the number goes too */
+@container post (max-width: 479px) {
+  .post__bar .post__long { display: none; }
+  .post__bar--crowded .post__tag-name { display: none; }
+}
+/* full size under 420px: Help keeps its icon and gives its word to the sheet's tag */
+@media (max-width: 419px) { .bar .helpbtn__t { display: none; } .bar .helpbtn__face { padding-right: 9px; } }
+/* the narrowest phones: the tag keeps only the sheet's number */
+@media (max-width: 359px) { .bar__day { display: none; } }
+/* the narrowest feed posts: the bar says only which sheet of three */
+@container post (max-width: 339px) { .post__bar .post__tag-name { display: none; } }
+/* a festive sheet: what its par answer unfolds into, under the result's title */
+.result__reveal { margin: 4px 0 0; font: 400 20px/1.25 var(--font-note); color: var(--ink-soft); }
+/* the board's way on to today's flakes and the Window */
+.board__more { margin-top: 12px; }
+/* paired buttons on a phone: a label like "Comment my score" with its icon fits its half */
+.actions .pair .btn { min-width: 0; padding-left: 10px; padding-right: 10px; gap: 6px; white-space: normal; line-height: 1.15; text-align: center; }
