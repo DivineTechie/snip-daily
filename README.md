@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.reddit.com/r/SnipDaily/s/UcUatzCKae"><b>▶ Play the starter</b></a> ·
   <a href="https://www.reddit.com/r/SnipDaily">r/SnipDaily</a> ·
-  <a href="https://youtu.be/rCObbpFBbm0">53-second video</a> ·
+  <a href="https://youtu.be/rCObbpFBbm0">Watch the demo</a> ·
   <a href="https://developers.reddit.com/apps/snip-daily">App listing</a>
 </p>
 
